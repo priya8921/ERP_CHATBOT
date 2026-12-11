@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procurement Database ER Diagram</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .info {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .mermaid {
+            text-align: center;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Procurement Database Schema</h1>
+        
+        <div class="info">
+            <strong>Database:</strong> procurement_db<br>
+            <strong>Total Tables:</strong> 10<br>
+            <strong>Total Rows:</strong> ~100,000 (10,000 per table)<br>
+            <strong>Database Size:</strong> ~15 MB
+        </div>
+
+        <h2>Entity Relationship Diagram</h2>
+        <div class="mermaid">
+erDiagram
+    SUPPLIERS ||--o{ PURCHASE_ORDERS : "supplies"
+    SUPPLIERS ||--o{ INVOICES : "bills"
+    SUPPLIERS ||--o{ CONTRACTS : "has"
+    
+    CATEGORIES ||--o{ PRODUCTS : "contains"
+    PRODUCTS ||--o{ PURCHASE_ORDER_ITEMS : "ordered_in"
+    PRODUCTS ||--o{ INVOICE_ITEMS : "invoiced_in"
+    
+    DEPARTMENTS ||--o{ EMPLOYEES : "employs"
+    DEPARTMENTS ||--o{ PURCHASE_ORDERS : "requests"
+    
+    EMPLOYEES ||--o{ PURCHASE_ORDERS : "requests"
+    
+    PURCHASE_ORDERS ||--o{ PURCHASE_ORDER_ITEMS : "contains"
+    PURCHASE_ORDERS ||--o{ INVOICES : "generates"
+    
+    INVOICES ||--o{ INVOICE_ITEMS : "contains"
+    
+    SUPPLIERS {
+        uuid supplier_id PK
+        string supplier_code UK
+        string company_name
+        string contact_name
+        string email
+        string phone
+        string city
+        string state
+        string country
+        string supplier_type
+        string status
+        decimal credit_limit
+        string payment_terms
+        decimal rating
+        timestamp created_at
+    }
+    
+    CATEGORIES {
+        uuid category_id PK
+        string category_code UK
+        string category_name
+        uuid parent_category_id FK
+        text description
+        timestamp created_at
+    }
+    
+    PRODUCTS {
+        uuid product_id PK
+        string product_code UK
+        string product_name
+        text description
+        uuid category_id FK
+        string unit_of_measure
+        decimal standard_cost
+        decimal list_price
+        string status
+        timestamp created_at
+    }
+    
+    DEPARTMENTS {
+        uuid department_id PK
+        string department_code UK
+        string department_name
+        string cost_center
+        string manager_name
+        decimal budget_allocated
+        timestamp created_at
+    }
+    
+    EMPLOYEES {
+        uuid employee_id PK
+        string employee_code UK
+        string first_name
+        string last_name
+        string email UK
+        uuid department_id FK
+        string job_title
+        string status
+        timestamp created_at
+    }
+    
+    PURCHASE_ORDERS {
+        uuid po_id PK
+        string po_number UK
+        uuid supplier_id FK
+        uuid department_id FK
+        uuid requested_by FK
+        date order_date
+        date expected_delivery_date
+        string status
+        decimal total_amount
+        timestamp created_at
+    }
+    
+    PURCHASE_ORDER_ITEMS {
+        uuid po_item_id PK
+        uuid po_id FK
+        uuid product_id FK
+        integer quantity
+        decimal unit_price
+        decimal line_total
+        timestamp created_at
+    }
+    
+    INVOICES {
+        uuid invoice_id PK
+        string invoice_number UK
+        uuid supplier_id FK
+        uuid po_id FK
+        date invoice_date
+        date due_date
+        decimal total_amount
+        string status
+        timestamp created_at
+    }
+    
+    INVOICE_ITEMS {
+        uuid invoice_item_id PK
+        uuid invoice_id FK
+        uuid product_id FK
+        integer quantity
+        decimal unit_price
+        decimal line_total
+        timestamp created_at
+    }
+    
+    CONTRACTS {
+        uuid contract_id PK
+        string contract_number UK
+        uuid supplier_id FK
+        date start_date
+        date end_date
+        decimal total_value
+        string status
+        timestamp created_at
+    }
+        </div>
+
+        <h2>📋 Tables Overview</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Table Name</th>
+                    <th>Description</th>
+                    <th>Rows</th>
+                    <th>Key Columns</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>suppliers</strong></td>
+                    <td>Supplier information and contact details</td>
+                    <td>10,000</td>
+                    <td>supplier_id, supplier_code</td>
+                </tr>
+                <tr>
+                    <td><strong>categories</strong></td>
+                    <td>Product categories with hierarchy</td>
+                    <td>10,000</td>
+                    <td>category_id, category_code</td>
+                </tr>
+                <tr>
+                    <td><strong>products</strong></td>
+                    <td>Product catalog</td>
+                    <td>10,000</td>
+                    <td>product_id, product_code</td>
+                </tr>
+                <tr>
+                    <td><strong>departments</strong></td>
+                    <td>Organizational departments</td>
+                    <td>10,000</td>
+                    <td>department_id, department_code</td>
+                </tr>
+                <tr>
+                    <td><strong>employees</strong></td>
+                    <td>Employee information</td>
+                    <td>10,000</td>
+                    <td>employee_id, employee_code</td>
+                </tr>
+                <tr>
+                    <td><strong>purchase_orders</strong></td>
+                    <td>Purchase orders</td>
+                    <td>10,000</td>
+                    <td>po_id, po_number</td>
+                </tr>
+                <tr>
+                    <td><strong>purchase_order_items</strong></td>
+                    <td>Purchase order line items</td>
+                    <td>10,000</td>
+                    <td>po_item_id</td>
+                </tr>
+                <tr>
+                    <td><strong>invoices</strong></td>
+                    <td>Supplier invoices</td>
+                    <td>10,000</td>
+                    <td>invoice_id, invoice_number</td>
+                </tr>
+                <tr>
+                    <td><strong>invoice_items</strong></td>
+                    <td>Invoice line items</td>
+                    <td>10,000</td>
+                    <td>invoice_item_id</td>
+                </tr>
+                <tr>
+                    <td><strong>contracts</strong></td>
+                    <td>Supplier contracts</td>
+                    <td>10,000</td>
+                    <td>contract_id, contract_number</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🔗 Key Relationships</h2>
+        <ul>
+            <li><strong>Suppliers</strong> → Purchase Orders, Invoices, Contracts</li>
+            <li><strong>Categories</strong> → Products</li>
+            <li><strong>Products</strong> → Purchase Order Items, Invoice Items</li>
+            <li><strong>Departments</strong> → Employees, Purchase Orders</li>
+            <li><strong>Employees</strong> → Purchase Orders (requested_by)</li>
+            <li><strong>Purchase Orders</strong> → Purchase Order Items, Invoices</li>
+            <li><strong>Invoices</strong> → Invoice Items</li>
+        </ul>
+    </div>
+</body>
+</html>
+

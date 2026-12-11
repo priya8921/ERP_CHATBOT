@@ -1,0 +1,128 @@
+.message-input-container {
+  padding: 20px;
+  background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  border-radius: 0 0 20px 20px;
+}
+
+.message-input-wrapper {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.message-input {
+  flex: 1;
+  padding: 12px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 25px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  background: #ffffff;
+  color: #333333;
+}
+
+.message-input:focus {
+  transform: scale(1.01);
+  border-color: hsl(240, 50%, 25%);
+}
+
+.message-input::placeholder {
+  color: #999999;
+}
+
+.message-input:focus {
+  border-color: hsl(240, 50%, 25%);
+  box-shadow: 0 0 0 3px hsla(240, 50%, 25%, 0.1);
+  background: #ffffff;
+}
+
+.message-input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.send-button {
+  background: hsl(240, 50%, 25%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 50px;
+  box-shadow: 0 2px 8px hsla(240, 50%, 25%, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.send-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.send-button:hover:not(:disabled)::before {
+  width: 300px;
+  height: 300px;
+}
+
+.send-button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 16px hsla(240, 50%, 25%, 0.4);
+  background: hsl(240, 50%, 20%);
+}
+
+.send-button:active:not(:disabled) {
+  transform: translateY(0) scale(1);
+  box-shadow: 0 2px 8px hsla(240, 50%, 25%, 0.3);
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .message-input-container {
+    padding: 16px;
+  }
+
+  .message-input {
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+
+  .send-button {
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .message-input-container {
+    padding: 12px;
+  }
+
+  .message-input-wrapper {
+    gap: 8px;
+  }
+
+  .message-input {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}

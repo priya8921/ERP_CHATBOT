@@ -1,0 +1,202 @@
+.user-form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.user-form-modal {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out;
+  overflow: hidden;
+}
+
+.user-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 1px solid #e0e0e0;
+  background: #fafafa;
+}
+
+.user-form-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.user-form-close {
+  background: none;
+  border: none;
+  font-size: 32px;
+  line-height: 1;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.user-form-close:hover {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.user-form {
+  padding: 30px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.user-form-error-message {
+  background-color: #fee;
+  color: #c33;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.user-form-group {
+  margin-bottom: 20px;
+}
+
+.user-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.required {
+  color: #c33;
+}
+
+.optional {
+  color: #999;
+  font-weight: normal;
+  font-size: 12px;
+}
+
+.user-form-group input,
+.user-form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.user-form-group input:focus,
+.user-form-group select:focus {
+  outline: none;
+  border-color: hsl(240, 50%, 25%);
+  box-shadow: 0 0 0 3px hsla(240, 50%, 25%, 0.1);
+}
+
+.user-form-group input:disabled,
+.user-form-group select:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.user-form-group input.error,
+.user-form-group select.error {
+  border-color: #c33;
+}
+
+.user-form-field-error {
+  display: block;
+  color: #c33;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.user-form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.user-form-cancel,
+.user-form-submit {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-form-cancel {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.user-form-cancel:hover:not(:disabled) {
+  background-color: #e0e0e0;
+}
+
+.user-form-submit {
+  background-color: hsl(240, 50%, 25%);
+  color: white;
+}
+
+.user-form-submit:hover:not(:disabled) {
+  background-color: hsl(240, 50%, 20%);
+}
+
+.user-form-cancel:disabled,
+.user-form-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .user-form-modal {
+    width: 95%;
+  }
+
+  .user-form {
+    padding: 20px;
+  }
+
+  .user-form-actions {
+    flex-direction: column;
+  }
+
+  .user-form-cancel,
+  .user-form-submit {
+    width: 100%;
+  }
+}
+

@@ -1,0 +1,80 @@
+digraph ManufacturingERPDatabase {
+    rankdir=TB;
+    node [shape=box, style=rounded];
+    
+    %% ==========================================
+    %% PROCUREMENT TABLES
+    %% ==========================================
+    suppliers [label="SUPPLIERS\n(supplier_id, company_name,\ncontact_name, email, ...)"];
+    categories [label="CATEGORIES\n(category_id, category_name,\nparent_category_id, ...)"];
+    products [label="PRODUCTS\n(product_id, product_name,\nproduct_type, finished_good_id,\ncategory_id, price, ...)"];
+    departments [label="DEPARTMENTS\n(department_id, department_name,\nbudget_allocated, ...)"];
+    employees [label="EMPLOYEES\n(employee_id, first_name,\ndepartment_id, ...)"];
+    purchase_orders [label="PURCHASE_ORDERS\n(po_id, po_number,\nsupplier_id, department_id, ...)"];
+    purchase_order_items [label="PURCHASE_ORDER_ITEMS\n(po_item_id, po_id,\nproduct_id, finished_good_id, ...)"];
+    invoices [label="INVOICES\n(invoice_id, invoice_number,\nsupplier_id, po_id, ...)"];
+    invoice_items [label="INVOICE_ITEMS\n(invoice_item_id, invoice_id,\nproduct_id, finished_good_id, ...)"];
+    contracts [label="CONTRACTS\n(contract_id, contract_number,\nsupplier_id, dates, ...)"];
+    
+    %% ==========================================
+    %% SALES TABLES
+    %% ==========================================
+    customers [label="CUSTOMERS\n(customer_id, customer_code,\ncompany_name, contact_name, ...)"];
+    sales_orders [label="SALES_ORDERS\n(so_id, so_number,\ncustomer_id, sales_rep_id, ...)"];
+    sales_order_items [label="SALES_ORDER_ITEMS\n(so_item_id, so_id,\nproduct_id, quantity, ...)"];
+    sales_invoices [label="SALES_INVOICES\n(sales_invoice_id, invoice_number,\ncustomer_id, so_id, ...)"];
+    sales_invoice_items [label="SALES_INVOICE_ITEMS\n(sales_invoice_item_id,\nsales_invoice_id, so_item_id, ...)"];
+    
+    %% ==========================================
+    %% PROCUREMENT RELATIONSHIPS
+    %% ==========================================
+    suppliers -> purchase_orders [label="1:N"];
+    suppliers -> invoices [label="1:N"];
+    suppliers -> contracts [label="1:N"];
+    
+    categories -> products [label="1:N"];
+    products -> products [label="N:1\n(raw_material → finished_product)"];
+    products -> purchase_order_items [label="1:N"];
+    products -> invoice_items [label="1:N"];
+    products -> sales_order_items [label="1:N\n(Finished Products only)"];
+    products -> sales_invoice_items [label="1:N"];
+    
+    departments -> employees [label="1:N"];
+    departments -> purchase_orders [label="1:N"];
+    
+    employees -> purchase_orders [label="1:N (requested_by)"];
+    employees -> purchase_orders [label="1:N (approved_by)"];
+    employees -> sales_orders [label="1:N (sales_rep_id)"];
+    
+    purchase_orders -> purchase_order_items [label="1:N"];
+    purchase_orders -> invoices [label="1:N"];
+    
+    invoices -> invoice_items [label="1:N"];
+    purchase_order_items -> invoice_items [label="1:N"];
+    
+    %% ==========================================
+    %% SALES RELATIONSHIPS
+    %% ==========================================
+    customers -> sales_orders [label="1:N"];
+    customers -> sales_invoices [label="1:N"];
+    
+    sales_orders -> sales_order_items [label="1:N"];
+    sales_orders -> sales_invoices [label="1:N"];
+    
+    sales_order_items -> sales_invoice_items [label="1:N"];
+    
+    sales_invoices -> sales_invoice_items [label="1:N"];
+    
+    %% ==========================================
+    %% STYLING
+    %% ==========================================
+    {rank=same; suppliers; customers}
+    {rank=same; purchase_orders; sales_orders}
+    {rank=same; invoices; sales_invoices}
+    
+    suppliers [fillcolor=lightblue, style="rounded,filled"];
+    customers [fillcolor=lightgreen, style="rounded,filled"];
+    products [fillcolor=lightyellow, style="rounded,filled"];
+    purchase_orders [fillcolor=lightblue, style="rounded,filled"];
+    sales_orders [fillcolor=lightgreen, style="rounded,filled"];
+}

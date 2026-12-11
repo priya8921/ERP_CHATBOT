@@ -1,0 +1,6 @@
+customer_id,customer_code,company_name,contact_name,email,phone,billing_address,shipping_address,city,state,country,customer_type,credit_limit,payment_terms,status,created_at
+fd4516e6-9af8-41a7-96a0-6ad47f33bbe0,CUST000001,Corporate Supplies Ltd Ltd,Contact 1,contact0@corporatesuppliesltdltd.com,+1-325-558-8802,5533 Main St,Suite 238,San Antonio,TX,USA,Wholesale,399560.73,Net 60,Active,2021-10-19 17:02:36.588885
+03a77560-7329-46c4-aece-e2d5de46c7fd,CUST000002,Tech Retail Corp Inc,Contact 2,contact1@techretailcorpinc.com,+1-940-639-9174,366 Main St,Suite 921,New York,GA,USA,Wholesale,330038.22,Net 30,Active,2023-01-28 17:02:36.588905
+a85cc33c-e747-4eb9-a676-036698029534,CUST000003,Corporate Supplies Ltd Inc,Contact 3,contact2@corporatesuppliesltdinc.com,+1-415-479-4795,4170 Main St,Suite 295,New York,OH,USA,B2B,174173.88,Net 30,Active,2023-05-20 17:02:36.588915
+3bba844a-f1ee-46a6-a2ec-5e9d6c5cfbb1,CUST000004,Enterprise Tech LLC,Contact 4,contact3@enterprisetechllc.com,+1-329-698-4020,6790 Main St,Suite 826,Houston,AZ,USA,OEM,30619.01,Net 15,Inactive,2024-06-18 17:02:36.588924
+3e914468-e3de-4742-afbd-f379c316d1a2,CUST000005,Business Pro Corp,Contact 5,contact4@businessprocorp.com,+1-474-473-1088,6169 Main St,Suite 913,San Antonio,OH,USA,Retail,38486.87,Net 30,Inactive,2023-04-12 17:02:36.588933

@@ -1,0 +1,93 @@
+groups:
+  - name: procurement_chatbot_alerts
+    interval: 30s
+    rules:
+      # High error rate
+      - alert: HighErrorRate
+        expr: rate(query_total{status="error"}[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value }} errors/second"
+
+      # High query latency
+      - alert: HighQueryLatency
+        expr: histogram_quantile(0.95, query_latency_seconds_bucket) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High query latency detected"
+          description: "95th percentile query latency is {{ $value }}s"
+
+      # Database connection pool exhausted
+      - alert: DatabasePoolExhausted
+        expr: (db_connection_pool_active / db_connection_pool_size) > 0.9
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Database connection pool nearly exhausted"
+          description: "{{ $labels.pool_name }} pool is {{ $value | humanizePercentage }} full"
+
+      # LLM API failures
+      - alert: LLMAPIFailures
+        expr: rate(llm_api_calls_total{status="error"}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LLM API failures detected"
+          description: "{{ $value }} errors/second for {{ $labels.provider }}/{{ $labels.model }}"
+
+      # High LLM costs
+      - alert: HighLLMCosts
+        expr: increase(llm_cost_usd_total[1h]) > 10
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: "High LLM costs detected"
+          description: "LLM costs increased by ${{ $value }} in the last hour"
+
+      # Cache hit rate too low
+      - alert: LowCacheHitRate
+        expr: (rate(cache_hits_total[5m]) / (rate(cache_hits_total[5m]) + rate(cache_misses_total[5m]))) < 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low cache hit rate"
+          description: "Cache hit rate is {{ $value | humanizePercentage }}"
+
+      # System resource alerts
+      - alert: HighCPUUsage
+        expr: cpu_usage_percent > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is {{ $value }}%"
+
+      - alert: HighMemoryUsage
+        expr: memory_usage_bytes{type="rss"} / memory_usage_bytes{type="total"} > 0.9
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is {{ $value | humanizePercentage }}"
+
+      # Service unavailable
+      - alert: ServiceUnavailable
+        expr: up{job="procurement-chatbot"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service unavailable"
+          description: "Procurement chatbot service is down"
+

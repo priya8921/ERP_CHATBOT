@@ -1,0 +1,90 @@
+.message-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid hsla(240, 50%, 25%, 0.1);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.message-content:hover .message-actions {
+  opacity: 1;
+}
+
+.actions-left,
+.actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid hsla(240, 50%, 25%, 0.2);
+  border-radius: 6px;
+  color: #666666;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.action-button:hover {
+  background: hsla(240, 50%, 25%, 0.1);
+  border-color: hsla(240, 50%, 25%, 0.4);
+  color: hsl(240, 50%, 25%);
+  transform: translateY(-1px);
+}
+
+.action-button:active {
+  transform: translateY(0);
+}
+
+.action-button.active {
+  background: hsla(240, 50%, 25%, 0.2);
+  border-color: hsla(240, 50%, 25%, 0.5);
+  color: hsl(240, 50%, 20%);
+}
+
+.feedback-button {
+  padding: 6px 10px;
+  min-width: 36px;
+}
+
+.action-icon {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.action-text {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.action-copy {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .message-actions {
+    opacity: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .actions-left,
+  .actions-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+

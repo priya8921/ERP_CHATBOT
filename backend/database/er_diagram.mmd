@@ -1,0 +1,244 @@
+erDiagram
+    %% ==========================================
+    %% RELATIONSHIPS - PROCUREMENT
+    %% ==========================================
+    SUPPLIERS ||--o{ PURCHASE_ORDERS : "supplies"
+    SUPPLIERS ||--o{ INVOICES : "bills"
+    SUPPLIERS ||--o{ CONTRACTS : "has"
+    
+    CATEGORIES ||--o{ CATEGORIES : "parent_category"
+    CATEGORIES ||--o{ PRODUCTS : "contains"
+    
+    PRODUCTS ||--o{ PRODUCTS : "raw_material_to_finished"
+    PRODUCTS ||--o{ PURCHASE_ORDER_ITEMS : "ordered_in"
+    PRODUCTS ||--o{ INVOICE_ITEMS : "invoiced_in"
+    PRODUCTS ||--o{ SALES_ORDER_ITEMS : "sold_as"
+    PRODUCTS ||--o{ SALES_INVOICE_ITEMS : "invoiced_in"
+    PRODUCTS ||--o{ PURCHASE_ORDER_ITEMS : "finished_good_link"
+    PRODUCTS ||--o{ INVOICE_ITEMS : "finished_good_link"
+    
+    DEPARTMENTS ||--o{ EMPLOYEES : "employs"
+    DEPARTMENTS ||--o{ PURCHASE_ORDERS : "requests"
+    
+    EMPLOYEES ||--o{ PURCHASE_ORDERS : "requested_by"
+    EMPLOYEES ||--o{ SALES_ORDERS : "sales_rep"
+    
+    PURCHASE_ORDERS ||--o{ PURCHASE_ORDER_ITEMS : "contains"
+    PURCHASE_ORDERS ||--o{ INVOICES : "generates"
+    
+    INVOICES ||--o{ INVOICE_ITEMS : "contains"
+    
+    %% ==========================================
+    %% RELATIONSHIPS - SALES
+    %% ==========================================
+    CUSTOMERS ||--o{ SALES_ORDERS : "places"
+    CUSTOMERS ||--o{ SALES_INVOICES : "receives"
+    
+    SALES_ORDERS ||--o{ SALES_ORDER_ITEMS : "contains"
+    SALES_ORDERS ||--o{ SALES_INVOICES : "generates"
+    
+    SALES_ORDER_ITEMS ||--o{ SALES_INVOICE_ITEMS : "invoiced"
+    
+    SALES_INVOICES ||--o{ SALES_INVOICE_ITEMS : "contains"
+    
+    %% ==========================================
+    %% TABLE DEFINITIONS - PROCUREMENT
+    %% ==========================================
+    SUPPLIERS {
+        uuid supplier_id PK
+        string supplier_code UK
+        string company_name
+        string contact_name
+        string email
+        string phone
+        string city
+        string state
+        string country
+        string supplier_type
+        string status
+        decimal credit_limit
+        string payment_terms
+        decimal rating
+        timestamp created_at
+    }
+    
+    CATEGORIES {
+        uuid category_id PK
+        string category_code UK
+        string category_name
+        uuid parent_category_id FK
+        text description
+        timestamp created_at
+    }
+    
+    PRODUCTS {
+        uuid product_id PK
+        string product_code UK
+        string product_name
+        text description
+        uuid category_id FK
+        string unit_of_measure
+        decimal standard_cost
+        decimal list_price
+        string status
+        string product_type "Raw Material | Finished Product"
+        uuid finished_good_id FK "Links raw materials to finished products"
+        timestamp created_at
+    }
+    
+    DEPARTMENTS {
+        uuid department_id PK
+        string department_code UK
+        string department_name
+        string cost_center
+        string manager_name
+        decimal budget_allocated
+        timestamp created_at
+    }
+    
+    EMPLOYEES {
+        uuid employee_id PK
+        string employee_code UK
+        string first_name
+        string last_name
+        string email UK
+        uuid department_id FK
+        string job_title
+        string status
+        timestamp created_at
+    }
+    
+    PURCHASE_ORDERS {
+        uuid po_id PK
+        string po_number UK
+        uuid supplier_id FK
+        uuid department_id FK
+        uuid requested_by FK
+        date order_date
+        date expected_delivery_date
+        string status
+        decimal total_amount
+        timestamp created_at
+    }
+    
+    PURCHASE_ORDER_ITEMS {
+        uuid po_item_id PK
+        uuid po_id FK
+        uuid product_id FK
+        integer quantity
+        decimal unit_price
+        decimal line_total
+        uuid finished_good_id FK "Links procurement to finished product"
+        timestamp created_at
+    }
+    
+    INVOICES {
+        uuid invoice_id PK
+        string invoice_number UK
+        uuid supplier_id FK
+        uuid po_id FK
+        date invoice_date
+        date due_date
+        decimal total_amount
+        string status
+        timestamp created_at
+    }
+    
+    INVOICE_ITEMS {
+        uuid invoice_item_id PK
+        uuid invoice_id FK
+        uuid product_id FK
+        integer quantity
+        decimal unit_price
+        decimal line_total
+        uuid finished_good_id FK "Links procurement to finished product"
+        timestamp created_at
+    }
+    
+    CONTRACTS {
+        uuid contract_id PK
+        string contract_number UK
+        uuid supplier_id FK
+        date start_date
+        date end_date
+        decimal total_value
+        string status
+        timestamp created_at
+    }
+    
+    %% ==========================================
+    %% TABLE DEFINITIONS - SALES
+    %% ==========================================
+    CUSTOMERS {
+        uuid customer_id PK
+        string customer_code UK
+        string company_name
+        string contact_name
+        string email
+        string phone
+        text billing_address
+        text shipping_address
+        string city
+        string state
+        string country
+        string customer_type
+        decimal credit_limit
+        string payment_terms
+        string status
+        timestamp created_at
+    }
+    
+    SALES_ORDERS {
+        uuid so_id PK
+        string so_number UK
+        uuid customer_id FK
+        date order_date
+        date required_date
+        date shipped_date
+        string status
+        uuid sales_rep_id FK "References employees"
+        decimal total_amount
+        decimal discount_amount
+        decimal tax_amount
+        decimal shipping_cost
+        decimal grand_total
+        string currency
+        timestamp created_at
+    }
+    
+    SALES_ORDER_ITEMS {
+        uuid so_item_id PK
+        uuid so_id FK
+        uuid product_id FK "Only Finished Products"
+        integer quantity
+        decimal unit_price
+        decimal discount_percent
+        decimal line_total
+        string status
+        timestamp created_at
+    }
+    
+    SALES_INVOICES {
+        uuid sales_invoice_id PK
+        string invoice_number UK
+        uuid customer_id FK
+        uuid so_id FK
+        date invoice_date
+        date due_date
+        decimal total_amount
+        decimal amount_paid
+        string status
+        string payment_method
+        timestamp created_at
+    }
+    
+    SALES_INVOICE_ITEMS {
+        uuid sales_invoice_item_id PK
+        uuid sales_invoice_id FK
+        uuid so_item_id FK
+        uuid product_id FK
+        integer quantity
+        decimal unit_price
+        decimal line_total
+        timestamp created_at
+    }

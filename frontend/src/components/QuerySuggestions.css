@@ -1,0 +1,97 @@
+.query-suggestions {
+  padding: 20px;
+  background: hsla(240, 50%, 25%, 0.05);
+  border-top: 1px solid hsla(240, 50%, 25%, 0.2);
+  border-bottom: 1px solid hsla(240, 50%, 25%, 0.2);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.suggestions-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #666666;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.suggestions-icon {
+  font-size: 16px;
+}
+
+.suggestions-title {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.suggestions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.suggestion-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: hsla(240, 50%, 25%, 0.1);
+  border: 1px solid hsla(240, 50%, 25%, 0.3);
+  border-radius: 20px;
+  color: hsl(240, 50%, 25%);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestion-chip:hover {
+  background: hsla(240, 50%, 25%, 0.2);
+  border-color: hsla(240, 50%, 25%, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px hsla(240, 50%, 25%, 0.2);
+}
+
+.suggestion-chip:active {
+  transform: translateY(0);
+}
+
+.chip-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .suggestions-grid {
+    flex-direction: column;
+  }
+  
+  .suggestion-chip {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+

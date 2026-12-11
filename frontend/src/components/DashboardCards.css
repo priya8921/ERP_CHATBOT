@@ -1,0 +1,281 @@
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  padding: 0 20px;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.5s ease-out backwards;
+}
+
+.dashboard-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.dashboard-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dashboard-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dashboard-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: hsl(240, 50%, 25%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #d0d0d0;
+}
+
+.dashboard-card.clickable {
+  cursor: pointer;
+}
+
+.dashboard-card.clickable:hover {
+  border-color: hsl(240, 50%, 25%);
+  box-shadow: 0 4px 12px hsla(240, 50%, 25%, 0.2);
+}
+
+.dashboard-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Card Types - All use same color scheme */
+.spend-card {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  color: #333333;
+}
+
+.savings-card {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  color: #333333;
+}
+
+.sales-card {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  color: #333333;
+}
+
+.card-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+  opacity: 0.8;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+.card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.card-value {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 2px;
+  word-break: break-word;
+  color: #333333;
+}
+
+.card-value.positive {
+  color: hsl(240, 50%, 25%);
+}
+
+.card-value.negative {
+  color: #cc0000;
+}
+
+.card-month {
+  font-size: 10px;
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+/* Loading State */
+.dashboard-card.loading {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  min-height: 80px;
+}
+
+.card-skeleton {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #f5f5f5 25%,
+    #e0e0e0 50%,
+    #f5f5f5 75%
+  );
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Error State */
+.dashboard-card.error {
+  background: #fff5f5;
+  border: 1px solid #ffcccc;
+  color: #cc0000;
+  grid-column: 1 / -1;
+}
+
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.error-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.error-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.error-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.error-details {
+  font-size: 13px;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.retry-button {
+  margin-top: 8px;
+  padding: 8px 16px;
+  background: hsl(240, 50%, 25%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  align-self: flex-start;
+}
+
+.retry-button:hover:not(:disabled) {
+  background: hsl(240, 50%, 20%);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px hsla(240, 50%, 25%, 0.3);
+}
+
+.retry-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.retry-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .dashboard-card {
+    padding: 14px;
+  }
+
+  .card-icon {
+    font-size: 28px;
+  }
+
+  .card-value {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .card-icon {
+    font-size: 24px;
+  }
+
+  .card-value {
+    font-size: 16px;
+  }
+  
+  .card-label {
+    font-size: 10px;
+  }
+}
+

@@ -1,0 +1,521 @@
+category_id,category_code,category_name,parent_category_id,description,created_at
+2c865c51-ce9f-4e5a-a93d-4716477e4784,OFF-000,Office & Workplace,,Parent category for Office & Workplace products and services,2026-01-02T19:29:06.120168
+3c52eb16-d77b-469a-a6e4-300b1e83a359,IT-000,IT & Electronics,,Parent category for IT & Electronics products and services,2026-01-02T19:29:06.120619
+a050e775-880e-493d-b8eb-8ab639b08364,IND-000,Industrial & Manufacturing,,Parent category for Industrial & Manufacturing products and services,2026-01-02T19:29:06.121015
+7cad669e-a860-408e-87bf-5ce2f1658c74,FAC-000,Facilities & Infrastructure,,Parent category for Facilities & Infrastructure products and services,2026-01-02T19:29:06.121408
+ab160b60-e9ae-4315-855b-a7efdf4235a0,LOG-000,Logistics & Transportation,,Parent category for Logistics & Transportation products and services,2026-01-02T19:29:06.121797
+acdcfa77-f7c7-4353-9f29-41e39ef7796c,MED-000,Healthcare & Medical,,Parent category for Healthcare & Medical products and services,2026-01-02T19:29:06.122243
+35a1fd85-4094-4d2f-bb0f-fc22807881da,RET-000,Retail & Consumer,,Parent category for Retail & Consumer products and services,2026-01-02T19:29:06.122682
+d9a085f2-d904-465b-89fb-2d698f317493,SRV-000,Services & Operations,,Parent category for Services & Operations products and services,2026-01-02T19:29:06.123078
+d73c864a-72b3-44cf-b748-fb0afeb6ae20,ENV-000,Energy & Environment,,Parent category for Energy & Environment products and services,2026-01-02T19:29:06.123472
+f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,SPC-000,Specialized & Emerging,,Parent category for Specialized & Emerging products and services,2026-01-02T19:29:06.123862
+be51a8b8-ccb5-4589-bf1c-209cef187709,OFF-001,Office Supplies,2c865c51-ce9f-4e5a-a93d-4716477e4784,Office Supplies under Office & Workplace,2026-01-02T19:29:06.124253
+3fb66062-406b-487e-bb00-5d5051168fbc,OFF-001-01,Writing Instruments,be51a8b8-ccb5-4589-bf1c-209cef187709,Writing Instruments under Office Supplies,2026-01-02T19:29:06.124645
+cd38080c-be3d-4710-bde3-c9c7dc7a818e,OFF-001-02,Paper Products,be51a8b8-ccb5-4589-bf1c-209cef187709,Paper Products under Office Supplies,2026-01-02T19:29:06.125039
+2befa9c6-cbbd-4e27-aae8-5bbcfe9f914b,OFF-001-03,Desk Accessories,be51a8b8-ccb5-4589-bf1c-209cef187709,Desk Accessories under Office Supplies,2026-01-02T19:29:06.125428
+5a2179a1-eb3f-49d7-8960-fbd0b58bad2c,OFF-001-04,Organizers,be51a8b8-ccb5-4589-bf1c-209cef187709,Organizers under Office Supplies,2026-01-02T19:29:06.125819
+8bb6ab2d-94ac-41db-8741-1120bcf3673b,OFF-002,Stationery,2c865c51-ce9f-4e5a-a93d-4716477e4784,Stationery under Office & Workplace,2026-01-02T19:29:06.126208
+88604106-cae4-412b-a1e2-0033d69f6652,OFF-002-01,Notebooks & Pads,8bb6ab2d-94ac-41db-8741-1120bcf3673b,Notebooks & Pads under Stationery,2026-01-02T19:29:06.126597
+b9d87adb-1322-496d-9b76-b27e8fc2aa37,OFF-002-02,Filing Supplies,8bb6ab2d-94ac-41db-8741-1120bcf3673b,Filing Supplies under Stationery,2026-01-02T19:29:06.126987
+47179781-71a2-4fd1-97e2-3980b5d656ed,OFF-002-03,Binders & Folders,8bb6ab2d-94ac-41db-8741-1120bcf3673b,Binders & Folders under Stationery,2026-01-02T19:29:06.127377
+45c65b14-3a9e-40aa-b1d9-742fdd0bbc09,OFF-002-04,Labels & Tags,8bb6ab2d-94ac-41db-8741-1120bcf3673b,Labels & Tags under Stationery,2026-01-02T19:29:06.127767
+e60895a2-c58e-4b3b-86b4-d0aabb4aeec5,OFF-003,Printers & Scanners,2c865c51-ce9f-4e5a-a93d-4716477e4784,Printers & Scanners under Office & Workplace,2026-01-02T19:29:06.128157
+139e45ff-94c8-4c85-89fa-e993ffbcb228,OFF-003-01,Inkjet Printers,e60895a2-c58e-4b3b-86b4-d0aabb4aeec5,Inkjet Printers under Printers & Scanners,2026-01-02T19:29:06.128547
+37dca400-5675-4594-abed-3a60c03b4f10,OFF-003-02,Laser Printers,e60895a2-c58e-4b3b-86b4-d0aabb4aeec5,Laser Printers under Printers & Scanners,2026-01-02T19:29:06.128937
+ebca314a-a357-41b1-91eb-02e2433fc869,OFF-003-03,Multifunction Devices,e60895a2-c58e-4b3b-86b4-d0aabb4aeec5,Multifunction Devices under Printers & Scanners,2026-01-02T19:29:06.129328
+8dd00736-0e69-4b0b-85fc-f01de888bb57,OFF-003-04,Scanners,e60895a2-c58e-4b3b-86b4-d0aabb4aeec5,Scanners under Printers & Scanners,2026-01-02T19:29:06.129718
+99dd7843-2dd6-4313-afae-1f600f62e06d,OFF-004,Paper & Printing Materials,2c865c51-ce9f-4e5a-a93d-4716477e4784,Paper & Printing Materials under Office & Workplace,2026-01-02T19:29:06.130108
+16b8719e-d134-498e-ba2b-f7c70dec7919,OFF-004-01,Copy Paper,99dd7843-2dd6-4313-afae-1f600f62e06d,Copy Paper under Paper & Printing Materials,2026-01-02T19:29:06.130508
+6017087a-5cf6-4f19-92e8-f551f892377c,OFF-004-02,Photo Paper,99dd7843-2dd6-4313-afae-1f600f62e06d,Photo Paper under Paper & Printing Materials,2026-01-02T19:29:06.130903
+f6ca7db1-f734-4959-b1bb-d9c56baab3d9,OFF-004-03,Envelopes,99dd7843-2dd6-4313-afae-1f600f62e06d,Envelopes under Paper & Printing Materials,2026-01-02T19:29:06.131296
+8ffc9963-3acc-478c-aba4-19b7c500e373,OFF-004-04,Labels,99dd7843-2dd6-4313-afae-1f600f62e06d,Labels under Paper & Printing Materials,2026-01-02T19:29:06.131694
+9aee7690-bb66-4412-bfaf-8a8cb06d5ed5,OFF-005,Furniture,2c865c51-ce9f-4e5a-a93d-4716477e4784,Furniture under Office & Workplace,2026-01-02T19:29:06.132089
+c41b2f1a-b905-434e-a0fa-87746feb4a5c,OFF-005-01,Office Chairs,9aee7690-bb66-4412-bfaf-8a8cb06d5ed5,Office Chairs under Furniture,2026-01-02T19:29:06.132484
+80b400bb-b7b0-4a43-8d98-4a5aa92dadd4,OFF-005-02,Desks,9aee7690-bb66-4412-bfaf-8a8cb06d5ed5,Desks under Furniture,2026-01-02T19:29:06.132881
+fafcc597-e2ae-414e-8943-d543cc7a2f34,OFF-005-03,Filing Cabinets,9aee7690-bb66-4412-bfaf-8a8cb06d5ed5,Filing Cabinets under Furniture,2026-01-02T19:29:06.133275
+244f9062-0471-421f-bbb5-cd24f0a22da4,OFF-005-04,Conference Tables,9aee7690-bb66-4412-bfaf-8a8cb06d5ed5,Conference Tables under Furniture,2026-01-02T19:29:06.133663
+7c0681dd-5f9c-468a-8b34-11cd4af82215,OFF-005-05,Storage Units,9aee7690-bb66-4412-bfaf-8a8cb06d5ed5,Storage Units under Furniture,2026-01-02T19:29:06.134055
+59a6f089-87d6-4323-8a70-c8a085152c33,OFF-006,Storage & Filing Systems,2c865c51-ce9f-4e5a-a93d-4716477e4784,Storage & Filing Systems under Office & Workplace,2026-01-02T19:29:06.134445
+04292c4a-8418-4eac-8f56-54aef11a6032,OFF-006-01,File Cabinets,59a6f089-87d6-4323-8a70-c8a085152c33,File Cabinets under Storage & Filing Systems,2026-01-02T19:29:06.134837
+dcea219d-cc7e-40ac-83c7-7adf8a0cb28c,OFF-006-02,Storage Boxes,59a6f089-87d6-4323-8a70-c8a085152c33,Storage Boxes under Storage & Filing Systems,2026-01-02T19:29:06.135230
+4a153d5c-0405-4948-917d-f11e7680f9ef,OFF-006-03,Shelving Units,59a6f089-87d6-4323-8a70-c8a085152c33,Shelving Units under Storage & Filing Systems,2026-01-02T19:29:06.135620
+ec810b45-7b46-4548-8236-5bc226b686ac,OFF-006-04,Archive Systems,59a6f089-87d6-4323-8a70-c8a085152c33,Archive Systems under Storage & Filing Systems,2026-01-02T19:29:06.136009
+254460d8-62a0-4737-9d5b-c54e0f7fea95,OFF-007,Cleaning & Janitorial Supplies,2c865c51-ce9f-4e5a-a93d-4716477e4784,Cleaning & Janitorial Supplies under Office & Workplace,2026-01-02T19:29:06.136400
+62c1403e-60ed-4cbc-8778-9f28ca2c6b2a,OFF-007-01,Cleaning Chemicals,254460d8-62a0-4737-9d5b-c54e0f7fea95,Cleaning Chemicals under Cleaning & Janitorial Supplies,2026-01-02T19:29:06.136790
+7420bb74-294a-4cc5-80f5-061f45da98da,OFF-007-02,Mops & Brooms,254460d8-62a0-4737-9d5b-c54e0f7fea95,Mops & Brooms under Cleaning & Janitorial Supplies,2026-01-02T19:29:06.137185
+551469b9-f296-4f6a-a02e-55967597ddb2,OFF-007-03,Trash Bags,254460d8-62a0-4737-9d5b-c54e0f7fea95,Trash Bags under Cleaning & Janitorial Supplies,2026-01-02T19:29:06.137579
+6efe0539-0190-4b41-b36c-1538609f6dfe,OFF-007-04,Paper Towels,254460d8-62a0-4737-9d5b-c54e0f7fea95,Paper Towels under Cleaning & Janitorial Supplies,2026-01-02T19:29:06.137971
+24af932f-2f7c-4039-b5c8-61acebb936a6,OFF-008,Breakroom & Pantry Supplies,2c865c51-ce9f-4e5a-a93d-4716477e4784,Breakroom & Pantry Supplies under Office & Workplace,2026-01-02T19:29:06.138362
+a85e3d25-f18b-4e50-aa16-f4683e1bdffd,OFF-008-01,Coffee & Tea,24af932f-2f7c-4039-b5c8-61acebb936a6,Coffee & Tea under Breakroom & Pantry Supplies,2026-01-02T19:29:06.138853
+6a62f107-bd54-4ed6-a500-e3d91376597a,OFF-008-02,Disposable Tableware,24af932f-2f7c-4039-b5c8-61acebb936a6,Disposable Tableware under Breakroom & Pantry Supplies,2026-01-02T19:29:06.139244
+0477081e-4113-4728-9eba-f198537f1ceb,OFF-008-03,Snacks,24af932f-2f7c-4039-b5c8-61acebb936a6,Snacks under Breakroom & Pantry Supplies,2026-01-02T19:29:06.139711
+62607be1-fcc2-4251-bbbc-6046ce59d56a,OFF-008-04,Water Coolers,24af932f-2f7c-4039-b5c8-61acebb936a6,Water Coolers under Breakroom & Pantry Supplies,2026-01-02T19:29:06.140112
+8a058893-e951-4933-8f13-17754b9c4efa,OFF-009,Lighting & Electrical Fixtures,2c865c51-ce9f-4e5a-a93d-4716477e4784,Lighting & Electrical Fixtures under Office & Workplace,2026-01-02T19:29:06.140507
+f417f487-a75e-4b37-96df-39d86ffc0cff,OFF-009-01,LED Lights,8a058893-e951-4933-8f13-17754b9c4efa,LED Lights under Lighting & Electrical Fixtures,2026-01-02T19:29:06.140902
+f571551a-9c66-4776-aac9-8b73e3633ef0,OFF-009-02,Desk Lamps,8a058893-e951-4933-8f13-17754b9c4efa,Desk Lamps under Lighting & Electrical Fixtures,2026-01-02T19:29:06.141300
+4f4f4154-1193-482b-bf13-d2baa7b55377,OFF-009-03,Ceiling Lights,8a058893-e951-4933-8f13-17754b9c4efa,Ceiling Lights under Lighting & Electrical Fixtures,2026-01-02T19:29:06.141695
+65165c65-e873-42e5-9963-a71818b25148,OFF-009-04,Emergency Lighting,8a058893-e951-4933-8f13-17754b9c4efa,Emergency Lighting under Lighting & Electrical Fixtures,2026-01-02T19:29:06.142091
+a45daebb-24eb-4311-abdd-493394cbe67c,OFF-010,Security & Surveillance Equipment,2c865c51-ce9f-4e5a-a93d-4716477e4784,Security & Surveillance Equipment under Office & Workplace,2026-01-02T19:29:06.142484
+0696e0b2-684d-4e18-80d5-301d7cb8945a,OFF-010-01,Security Cameras,a45daebb-24eb-4311-abdd-493394cbe67c,Security Cameras under Security & Surveillance Equipment,2026-01-02T19:29:06.142877
+29267a9a-235a-4b14-9c71-438a912e01cd,OFF-010-02,Access Control Systems,a45daebb-24eb-4311-abdd-493394cbe67c,Access Control Systems under Security & Surveillance Equipment,2026-01-02T19:29:06.143273
+8a088915-a54f-4d7a-aa27-56f193a56846,OFF-010-03,Alarms,a45daebb-24eb-4311-abdd-493394cbe67c,Alarms under Security & Surveillance Equipment,2026-01-02T19:29:06.143670
+60171207-ee36-420e-a682-1a09034fea16,OFF-010-04,Safes,a45daebb-24eb-4311-abdd-493394cbe67c,Safes under Security & Surveillance Equipment,2026-01-02T19:29:06.144063
+c70317fc-ff90-45ec-aa30-f8b6a30c06e7,IT-001,Laptops & Computers,3c52eb16-d77b-469a-a6e4-300b1e83a359,Laptops & Computers under IT & Electronics,2026-01-02T19:29:06.144455
+49e1c57f-e797-48fb-a3c3-c3b72824593a,IT-001-01,Business Laptops,c70317fc-ff90-45ec-aa30-f8b6a30c06e7,Business Laptops under Laptops & Computers,2026-01-02T19:29:06.144847
+19911b58-042e-4a50-a080-8217949800cc,IT-001-02,Desktop Computers,c70317fc-ff90-45ec-aa30-f8b6a30c06e7,Desktop Computers under Laptops & Computers,2026-01-02T19:29:06.145243
+2e295c88-e399-4149-963d-8b2fc53c48fc,IT-001-03,Workstations,c70317fc-ff90-45ec-aa30-f8b6a30c06e7,Workstations under Laptops & Computers,2026-01-02T19:29:06.145635
+8d0ddd88-eaa0-4440-ba49-e8a995662b7a,IT-001-04,All-in-One PCs,c70317fc-ff90-45ec-aa30-f8b6a30c06e7,All-in-One PCs under Laptops & Computers,2026-01-02T19:29:06.146028
+e0702763-4f2e-4e46-95a1-2459f83bb8fb,IT-002,Servers & Networking Equipment,3c52eb16-d77b-469a-a6e4-300b1e83a359,Servers & Networking Equipment under IT & Electronics,2026-01-02T19:29:06.146420
+19750ffa-6d02-4153-add0-6b251d4f4270,IT-002-01,Rack Servers,e0702763-4f2e-4e46-95a1-2459f83bb8fb,Rack Servers under Servers & Networking Equipment,2026-01-02T19:29:06.146815
+5a6d2283-ad01-4461-ab61-9fb4410e79d5,IT-002-02,Network Switches,e0702763-4f2e-4e46-95a1-2459f83bb8fb,Network Switches under Servers & Networking Equipment,2026-01-02T19:29:06.147209
+f5ffd836-c7cc-4abc-95db-db69d9224435,IT-002-03,Routers,e0702763-4f2e-4e46-95a1-2459f83bb8fb,Routers under Servers & Networking Equipment,2026-01-02T19:29:06.147601
+54f3a7be-66cf-4251-9656-392f5e521fe3,IT-002-04,Firewalls,e0702763-4f2e-4e46-95a1-2459f83bb8fb,Firewalls under Servers & Networking Equipment,2026-01-02T19:29:06.147996
+1b33cd85-7c05-41c4-91bb-4099066841cd,IT-003,Mobile Phones & Accessories,3c52eb16-d77b-469a-a6e4-300b1e83a359,Mobile Phones & Accessories under IT & Electronics,2026-01-02T19:29:06.148390
+a7868d31-f3ef-4970-8350-171bda6ad73f,IT-003-01,Smartphones,1b33cd85-7c05-41c4-91bb-4099066841cd,Smartphones under Mobile Phones & Accessories,2026-01-02T19:29:06.148787
+d953acb1-03b6-4424-8bc9-83fd75a4496b,IT-003-02,Tablets,1b33cd85-7c05-41c4-91bb-4099066841cd,Tablets under Mobile Phones & Accessories,2026-01-02T19:29:06.149181
+564916ae-c8c3-41a6-a2a7-b16b235a3313,IT-003-03,Cases & Covers,1b33cd85-7c05-41c4-91bb-4099066841cd,Cases & Covers under Mobile Phones & Accessories,2026-01-02T19:29:06.149574
+b80b73c1-8d06-4491-b8cb-d9df7a615c90,IT-003-04,Chargers,1b33cd85-7c05-41c4-91bb-4099066841cd,Chargers under Mobile Phones & Accessories,2026-01-02T19:29:06.149969
+164be001-59e0-4a63-8f75-e247963154e0,IT-004,Computer Accessories,3c52eb16-d77b-469a-a6e4-300b1e83a359,Computer Accessories under IT & Electronics,2026-01-02T19:29:06.150360
+4058aebf-43d3-4419-8e44-a7dbf63c94a7,IT-004-01,Keyboards,164be001-59e0-4a63-8f75-e247963154e0,Keyboards under Computer Accessories,2026-01-02T19:29:06.150756
+15480ba5-0a17-48d5-a060-5ae04c839bf1,IT-004-02,Mice,164be001-59e0-4a63-8f75-e247963154e0,Mice under Computer Accessories,2026-01-02T19:29:06.151151
+f86db6b2-3016-47e5-b895-f20ab2ea02c2,IT-004-03,Monitors,164be001-59e0-4a63-8f75-e247963154e0,Monitors under Computer Accessories,2026-01-02T19:29:06.151543
+696c3ca9-65ff-4f1a-b1cf-289175f11e91,IT-004-04,Webcams,164be001-59e0-4a63-8f75-e247963154e0,Webcams under Computer Accessories,2026-01-02T19:29:06.151939
+a368f7d8-991a-4c28-b2c9-e495536d0444,IT-004-05,USB Hubs,164be001-59e0-4a63-8f75-e247963154e0,USB Hubs under Computer Accessories,2026-01-02T19:29:06.152334
+50781205-7dca-44b3-a5c6-c7a012feb02e,IT-005,Software Licenses,3c52eb16-d77b-469a-a6e4-300b1e83a359,Software Licenses under IT & Electronics,2026-01-02T19:29:06.152727
+4cd94554-e853-4a32-903e-2b096976760b,IT-005-01,Operating Systems,50781205-7dca-44b3-a5c6-c7a012feb02e,Operating Systems under Software Licenses,2026-01-02T19:29:06.153118
+d315db91-92e0-4189-b431-c233b38cf060,IT-005-02,Office Suites,50781205-7dca-44b3-a5c6-c7a012feb02e,Office Suites under Software Licenses,2026-01-02T19:29:06.153511
+57859f6a-67c3-478c-8c7a-4fd1f462722b,IT-005-03,Security Software,50781205-7dca-44b3-a5c6-c7a012feb02e,Security Software under Software Licenses,2026-01-02T19:29:06.153903
+bc0a60bb-e761-41af-a1c8-07294f648793,IT-005-04,Business Applications,50781205-7dca-44b3-a5c6-c7a012feb02e,Business Applications under Software Licenses,2026-01-02T19:29:06.154295
+a4c80113-e2dd-4171-b8f2-646d410f4758,IT-006,Cloud Services,3c52eb16-d77b-469a-a6e4-300b1e83a359,Cloud Services under IT & Electronics,2026-01-02T19:29:06.154687
+1bbf95a4-e788-4e1a-9fb0-efa569da3ed4,IT-006-01,Cloud Storage,a4c80113-e2dd-4171-b8f2-646d410f4758,Cloud Storage under Cloud Services,2026-01-02T19:29:06.155082
+a887ce2d-be86-4aa9-8ca2-9c4d1dceba49,IT-006-02,SaaS Subscriptions,a4c80113-e2dd-4171-b8f2-646d410f4758,SaaS Subscriptions under Cloud Services,2026-01-02T19:29:06.155590
+ddd92b4f-912f-4ecb-951a-d2f460e16726,IT-006-03,Cloud Infrastructure,a4c80113-e2dd-4171-b8f2-646d410f4758,Cloud Infrastructure under Cloud Services,2026-01-02T19:29:06.156052
+b4e4e1c4-fec8-4757-867c-121f2134b3d6,IT-006-04,Backup Services,a4c80113-e2dd-4171-b8f2-646d410f4758,Backup Services under Cloud Services,2026-01-02T19:29:06.156449
+bee5f203-436e-4f25-90c0-d7363df2f546,IT-007,Data Storage Devices,3c52eb16-d77b-469a-a6e4-300b1e83a359,Data Storage Devices under IT & Electronics,2026-01-02T19:29:06.156844
+1ccbab70-d368-4582-86ca-a2f2f14f7687,IT-007-01,External Hard Drives,bee5f203-436e-4f25-90c0-d7363df2f546,External Hard Drives under Data Storage Devices,2026-01-02T19:29:06.157233
+7609e9f7-53ff-4916-9fad-1e61682ede40,IT-007-02,SSDs,bee5f203-436e-4f25-90c0-d7363df2f546,SSDs under Data Storage Devices,2026-01-02T19:29:06.157620
+58b5a866-e5cf-4bef-a7cf-bc9f9158733d,IT-007-03,USB Flash Drives,bee5f203-436e-4f25-90c0-d7363df2f546,USB Flash Drives under Data Storage Devices,2026-01-02T19:29:06.158007
+c6fb64b4-89e9-4bb8-8b7c-601fbc85779c,IT-007-04,Network Storage,bee5f203-436e-4f25-90c0-d7363df2f546,Network Storage under Data Storage Devices,2026-01-02T19:29:06.158443
+9f785d1e-b911-45c9-9e64-694b987cb21c,IT-008,IT Peripherals,3c52eb16-d77b-469a-a6e4-300b1e83a359,IT Peripherals under IT & Electronics,2026-01-02T19:29:06.158832
+feed2a91-8870-4de6-a33a-b5352897e043,IT-008-01,Printers,9f785d1e-b911-45c9-9e64-694b987cb21c,Printers under IT Peripherals,2026-01-02T19:29:06.159220
+cd871cb1-5567-413f-ad40-c7fd550e2151,IT-008-02,Scanners,9f785d1e-b911-45c9-9e64-694b987cb21c,Scanners under IT Peripherals,2026-01-02T19:29:06.159610
+654fcd5a-3ab0-4534-942a-2771fa9f2a5e,IT-008-03,Projectors,9f785d1e-b911-45c9-9e64-694b987cb21c,Projectors under IT Peripherals,2026-01-02T19:29:06.160000
+2963b7eb-7efd-4b74-8097-f39b88082962,IT-008-04,Headsets,9f785d1e-b911-45c9-9e64-694b987cb21c,Headsets under IT Peripherals,2026-01-02T19:29:06.160387
+f04de524-e7e0-4402-ba9a-ecebb10cce24,IT-009,UPS & Power Backup,3c52eb16-d77b-469a-a6e4-300b1e83a359,UPS & Power Backup under IT & Electronics,2026-01-02T19:29:06.160773
+a9c0fea8-8cc4-4814-b1b4-b332801b7683,IT-009-01,Uninterruptible Power Supplies,f04de524-e7e0-4402-ba9a-ecebb10cce24,Uninterruptible Power Supplies under UPS & Power Backup,2026-01-02T19:29:06.161160
+ecf42621-45d6-4686-a7a1-9e77645a1bf2,IT-009-02,Battery Backup,f04de524-e7e0-4402-ba9a-ecebb10cce24,Battery Backup under UPS & Power Backup,2026-01-02T19:29:06.161551
+3189bb1c-a07a-49a0-af42-66911fdb3670,IT-009-03,Power Strips,f04de524-e7e0-4402-ba9a-ecebb10cce24,Power Strips under UPS & Power Backup,2026-01-02T19:29:06.161945
+db11da3b-ae9f-4f6a-a1cc-f48c1afe7215,IT-009-04,Surge Protectors,f04de524-e7e0-4402-ba9a-ecebb10cce24,Surge Protectors under UPS & Power Backup,2026-01-02T19:29:06.162333
+62aa801d-078b-4784-a434-16c0fe91bb27,IT-010,Electronic Components,3c52eb16-d77b-469a-a6e4-300b1e83a359,Electronic Components under IT & Electronics,2026-01-02T19:29:06.162723
+7d7eba65-7d2c-446f-b9bd-74454017412b,IT-010-01,Circuit Boards,62aa801d-078b-4784-a434-16c0fe91bb27,Circuit Boards under Electronic Components,2026-01-02T19:29:06.163100
+9d9d8bfe-3e79-42aa-a88a-aad010b3a4cd,IT-010-02,Cables & Connectors,62aa801d-078b-4784-a434-16c0fe91bb27,Cables & Connectors under Electronic Components,2026-01-02T19:29:06.163477
+b8cee595-330e-447b-b765-65f8a8965839,IT-010-03,Batteries,62aa801d-078b-4784-a434-16c0fe91bb27,Batteries under Electronic Components,2026-01-02T19:29:06.163853
+d16495a5-47a9-4d5f-aa94-893dcc2d9797,IT-010-04,Adapters,62aa801d-078b-4784-a434-16c0fe91bb27,Adapters under Electronic Components,2026-01-02T19:29:06.164230
+975745ff-6ff6-452b-9809-9be7deebe0aa,IT-011,IoT Devices,3c52eb16-d77b-469a-a6e4-300b1e83a359,IoT Devices under IT & Electronics,2026-01-02T19:29:06.164608
+42e1692b-c943-4398-a313-fcd69885c262,IT-011-01,Smart Sensors,975745ff-6ff6-452b-9809-9be7deebe0aa,Smart Sensors under IoT Devices,2026-01-02T19:29:06.164986
+2f040c1c-c5aa-4a3c-bad3-004426af5c28,IT-011-02,Connected Devices,975745ff-6ff6-452b-9809-9be7deebe0aa,Connected Devices under IoT Devices,2026-01-02T19:29:06.165390
+1da04ebf-2f66-43c8-8fa4-9598c2117a24,IT-011-03,Smart Home Systems,975745ff-6ff6-452b-9809-9be7deebe0aa,Smart Home Systems under IoT Devices,2026-01-02T19:29:06.165777
+dfaab869-c0f9-4f3c-be5b-6c29ae5ff9f9,IT-011-04,Wearables,975745ff-6ff6-452b-9809-9be7deebe0aa,Wearables under IoT Devices,2026-01-02T19:29:06.166151
+07e09907-d0b9-4e59-b2ad-ebbfcb03f326,IND-001,Machinery & Equipment,a050e775-880e-493d-b8eb-8ab639b08364,Machinery & Equipment under Industrial & Manufacturing,2026-01-02T19:29:06.166524
+f8625eaf-65be-4cfa-9b00-d87717eaaeb9,IND-001-01,CNC Machines,07e09907-d0b9-4e59-b2ad-ebbfcb03f326,CNC Machines under Machinery & Equipment,2026-01-02T19:29:06.166898
+599c8690-9951-4cbc-8c2f-9f2fa84a0654,IND-001-02,Assembly Equipment,07e09907-d0b9-4e59-b2ad-ebbfcb03f326,Assembly Equipment under Machinery & Equipment,2026-01-02T19:29:06.167274
+b544b059-b3f9-4670-93c5-a570e05c62f6,IND-001-03,Packaging Machines,07e09907-d0b9-4e59-b2ad-ebbfcb03f326,Packaging Machines under Machinery & Equipment,2026-01-02T19:29:06.167647
+faa06c26-3d65-46eb-a1fa-630f72f085a7,IND-001-04,Conveyor Systems,07e09907-d0b9-4e59-b2ad-ebbfcb03f326,Conveyor Systems under Machinery & Equipment,2026-01-02T19:29:06.168021
+411e9ad2-6278-4bf1-aa6c-ec9209dcc426,IND-002,Industrial Tools,a050e775-880e-493d-b8eb-8ab639b08364,Industrial Tools under Industrial & Manufacturing,2026-01-02T19:29:06.168398
+1f83715c-fa70-49ae-9772-4db0722474f2,IND-002-01,Power Tools,411e9ad2-6278-4bf1-aa6c-ec9209dcc426,Power Tools under Industrial Tools,2026-01-02T19:29:06.168771
+0595668b-d02a-4949-bccb-d3701735db95,IND-002-02,Hand Tools,411e9ad2-6278-4bf1-aa6c-ec9209dcc426,Hand Tools under Industrial Tools,2026-01-02T19:29:06.169143
+cc831063-b680-425d-9ea7-613736be51a5,IND-002-03,Measuring Tools,411e9ad2-6278-4bf1-aa6c-ec9209dcc426,Measuring Tools under Industrial Tools,2026-01-02T19:29:06.169517
+c61e977d-fbe3-432b-8ea3-602d8e63dd28,IND-002-04,Cutting Tools,411e9ad2-6278-4bf1-aa6c-ec9209dcc426,Cutting Tools under Industrial Tools,2026-01-02T19:29:06.169891
+9e483378-dcd9-47d8-b580-6fc44271470b,IND-003,Raw Materials,a050e775-880e-493d-b8eb-8ab639b08364,Raw Materials under Industrial & Manufacturing,2026-01-02T19:29:06.170263
+a3b07c2a-26ef-4cbe-9adb-d23f643b6341,IND-003-01,Metals,9e483378-dcd9-47d8-b580-6fc44271470b,Metals under Raw Materials,2026-01-02T19:29:06.170637
+3a48c5d7-6fdb-479d-bfbf-22a2f3bdf88f,IND-003-02,Plastics,9e483378-dcd9-47d8-b580-6fc44271470b,Plastics under Raw Materials,2026-01-02T19:29:06.171010
+f97f4e13-a0dc-467e-a667-6cf54882e30d,IND-003-03,Chemicals,9e483378-dcd9-47d8-b580-6fc44271470b,Chemicals under Raw Materials,2026-01-02T19:29:06.171383
+848589b8-7714-4bbb-8f2c-e5cfddf9d3e1,IND-003-04,Textiles,9e483378-dcd9-47d8-b580-6fc44271470b,Textiles under Raw Materials,2026-01-02T19:29:06.171758
+e4aa66cd-5f7a-4d08-b320-5aa1763309de,IND-003-05,Wood,9e483378-dcd9-47d8-b580-6fc44271470b,Wood under Raw Materials,2026-01-02T19:29:06.172279
+a4e7dfd2-3be0-48ea-89ff-ed0e27c5ebff,IND-004,Industrial Chemicals,a050e775-880e-493d-b8eb-8ab639b08364,Industrial Chemicals under Industrial & Manufacturing,2026-01-02T19:29:06.172680
+4803fc90-0573-49e1-ad3d-9c4b02085b9b,IND-004-01,Lubricants,a4e7dfd2-3be0-48ea-89ff-ed0e27c5ebff,Lubricants under Industrial Chemicals,2026-01-02T19:29:06.173064
+16dc15e7-80c8-40fd-9a39-3de78afec6ba,IND-004-02,Solvents,a4e7dfd2-3be0-48ea-89ff-ed0e27c5ebff,Solvents under Industrial Chemicals,2026-01-02T19:29:06.173442
+be425ef9-58b8-47a6-a917-27f6c79b9ff7,IND-004-03,Adhesives,a4e7dfd2-3be0-48ea-89ff-ed0e27c5ebff,Adhesives under Industrial Chemicals,2026-01-02T19:29:06.173824
+158fdf8d-06e3-4de5-9ad0-3dd123a5140f,IND-004-04,Coatings,a4e7dfd2-3be0-48ea-89ff-ed0e27c5ebff,Coatings under Industrial Chemicals,2026-01-02T19:29:06.174208
+9709a355-236b-4d64-8d21-2bb92826cd7b,IND-005,Safety Equipment & PPE,a050e775-880e-493d-b8eb-8ab639b08364,Safety Equipment & PPE under Industrial & Manufacturing,2026-01-02T19:29:06.174593
+eb22e1e5-7e29-4850-8cf3-20b9d13986c5,IND-005-01,Hard Hats,9709a355-236b-4d64-8d21-2bb92826cd7b,Hard Hats under Safety Equipment & PPE,2026-01-02T19:29:06.174978
+72c2bed8-d5e8-488e-9aa1-51078354d3d8,IND-005-02,Safety Glasses,9709a355-236b-4d64-8d21-2bb92826cd7b,Safety Glasses under Safety Equipment & PPE,2026-01-02T19:29:06.175361
+72564c52-4a37-478b-914c-94d1f250d5a2,IND-005-03,Gloves,9709a355-236b-4d64-8d21-2bb92826cd7b,Gloves under Safety Equipment & PPE,2026-01-02T19:29:06.175744
+d1c0ff15-3e31-4eb9-abb3-c9e436c077a0,IND-005-04,Protective Clothing,9709a355-236b-4d64-8d21-2bb92826cd7b,Protective Clothing under Safety Equipment & PPE,2026-01-02T19:29:06.176131
+8ea5e43e-59e0-4768-a300-31c59f0c4da4,IND-006,Welding Equipment,a050e775-880e-493d-b8eb-8ab639b08364,Welding Equipment under Industrial & Manufacturing,2026-01-02T19:29:06.176521
+0f16d2bf-532e-4ab8-854b-1969141de6d9,IND-006-01,Welding Machines,8ea5e43e-59e0-4768-a300-31c59f0c4da4,Welding Machines under Welding Equipment,2026-01-02T19:29:06.176916
+d48cce36-69e1-47f6-bd83-bfde27737ce5,IND-006-02,Welding Supplies,8ea5e43e-59e0-4768-a300-31c59f0c4da4,Welding Supplies under Welding Equipment,2026-01-02T19:29:06.177400
+c2604b3f-8f74-4536-9489-5d61ffeff748,IND-006-03,Safety Gear,8ea5e43e-59e0-4768-a300-31c59f0c4da4,Safety Gear under Welding Equipment,2026-01-02T19:29:06.177816
+641485bf-a916-4518-862f-c99112e8233b,IND-006-04,Cutting Tools,8ea5e43e-59e0-4768-a300-31c59f0c4da4,Cutting Tools under Welding Equipment,2026-01-02T19:29:06.178221
+fb36787d-043e-4f1f-bbcd-99132d4a1de9,IND-007,Mechanical Parts,a050e775-880e-493d-b8eb-8ab639b08364,Mechanical Parts under Industrial & Manufacturing,2026-01-02T19:29:06.178624
+7f8ed13e-d5a7-4216-a551-4244cf4b3d55,IND-007-01,Bearings,fb36787d-043e-4f1f-bbcd-99132d4a1de9,Bearings under Mechanical Parts,2026-01-02T19:29:06.179020
+aefe4fdc-8109-480b-89b9-366975b95c30,IND-007-02,Gears,fb36787d-043e-4f1f-bbcd-99132d4a1de9,Gears under Mechanical Parts,2026-01-02T19:29:06.179411
+352c027f-6cc1-4abc-af8d-8759103462d2,IND-007-03,Fasteners,fb36787d-043e-4f1f-bbcd-99132d4a1de9,Fasteners under Mechanical Parts,2026-01-02T19:29:06.179807
+64c6dce6-a343-4c5a-99ac-3d93b41636da,IND-007-04,Seals,fb36787d-043e-4f1f-bbcd-99132d4a1de9,Seals under Mechanical Parts,2026-01-02T19:29:06.180204
+33eaaca8-040f-4fb4-8bac-1f602c827769,IND-008,Electrical Components,a050e775-880e-493d-b8eb-8ab639b08364,Electrical Components under Industrial & Manufacturing,2026-01-02T19:29:06.180599
+b0814e5b-fe7c-434f-969c-73e425a8f4e9,IND-008-01,Motors,33eaaca8-040f-4fb4-8bac-1f602c827769,Motors under Electrical Components,2026-01-02T19:29:06.180991
+5358ccb5-33aa-4748-8c97-590aeb152b28,IND-008-02,Transformers,33eaaca8-040f-4fb4-8bac-1f602c827769,Transformers under Electrical Components,2026-01-02T19:29:06.181378
+59d58f69-8a08-40c0-9bb5-83592d7f8bb6,IND-008-03,Switches,33eaaca8-040f-4fb4-8bac-1f602c827769,Switches under Electrical Components,2026-01-02T19:29:06.181769
+7ba8a64d-9d4e-479b-951a-455d23df9813,IND-008-04,Control Panels,33eaaca8-040f-4fb4-8bac-1f602c827769,Control Panels under Electrical Components,2026-01-02T19:29:06.182166
+4352c3bf-9d5c-480e-9c87-6515ca3e12d7,IND-009,Hydraulic & Pneumatic Systems,a050e775-880e-493d-b8eb-8ab639b08364,Hydraulic & Pneumatic Systems under Industrial & Manufacturing,2026-01-02T19:29:06.182551
+c83e54ad-ee22-4a17-82e4-c965412cbdbd,IND-009-01,Pumps,4352c3bf-9d5c-480e-9c87-6515ca3e12d7,Pumps under Hydraulic & Pneumatic Systems,2026-01-02T19:29:06.182934
+baea10ff-d265-40d9-af92-2c8c9b65888b,IND-009-02,Cylinders,4352c3bf-9d5c-480e-9c87-6515ca3e12d7,Cylinders under Hydraulic & Pneumatic Systems,2026-01-02T19:29:06.183321
+7cd0ed79-8ec7-4d0c-8161-4d86183e6343,IND-009-03,Valves,4352c3bf-9d5c-480e-9c87-6515ca3e12d7,Valves under Hydraulic & Pneumatic Systems,2026-01-02T19:29:06.183711
+66d77dbf-9806-4c01-8e8d-b6889e0376c1,IND-009-04,Hoses,4352c3bf-9d5c-480e-9c87-6515ca3e12d7,Hoses under Hydraulic & Pneumatic Systems,2026-01-02T19:29:06.184105
+687fff0e-1317-4640-8750-b61042582973,IND-010,Packaging Materials,a050e775-880e-493d-b8eb-8ab639b08364,Packaging Materials under Industrial & Manufacturing,2026-01-02T19:29:06.184501
+2a4f25b7-adce-4693-a9de-29a4398bf0d0,IND-010-01,Boxes,687fff0e-1317-4640-8750-b61042582973,Boxes under Packaging Materials,2026-01-02T19:29:06.184886
+037f4bf0-fa87-414a-a3b7-b5c69ecbd655,IND-010-02,Bubble Wrap,687fff0e-1317-4640-8750-b61042582973,Bubble Wrap under Packaging Materials,2026-01-02T19:29:06.185274
+d1fa9142-4183-44bb-acfe-9a2acf26c1d6,IND-010-03,Pallets,687fff0e-1317-4640-8750-b61042582973,Pallets under Packaging Materials,2026-01-02T19:29:06.185663
+37ec43c6-d814-4e14-b7e2-664f71fcdab5,IND-010-04,Strapping,687fff0e-1317-4640-8750-b61042582973,Strapping under Packaging Materials,2026-01-02T19:29:06.186050
+62b7f09c-c075-437e-a8b2-681e467fd7fb,FAC-001,Construction Materials,7cad669e-a860-408e-87bf-5ce2f1658c74,Construction Materials under Facilities & Infrastructure,2026-01-02T19:29:06.186434
+f6c524a3-5e19-46fd-a8d3-5a76442b182f,FAC-001-01,Concrete,62b7f09c-c075-437e-a8b2-681e467fd7fb,Concrete under Construction Materials,2026-01-02T19:29:06.186820
+a07d13f6-fb41-4e9a-bf0b-7948d4d3fece,FAC-001-02,Steel,62b7f09c-c075-437e-a8b2-681e467fd7fb,Steel under Construction Materials,2026-01-02T19:29:06.187208
+61d18401-78b0-4087-9896-a2177bcb51ac,FAC-001-03,Lumber,62b7f09c-c075-437e-a8b2-681e467fd7fb,Lumber under Construction Materials,2026-01-02T19:29:06.187592
+33685ec5-7515-4502-a487-c0aba947a567,FAC-001-04,Insulation,62b7f09c-c075-437e-a8b2-681e467fd7fb,Insulation under Construction Materials,2026-01-02T19:29:06.187982
+0a323504-916e-4cf4-9018-909629d6fa60,FAC-001-05,Roofing Materials,62b7f09c-c075-437e-a8b2-681e467fd7fb,Roofing Materials under Construction Materials,2026-01-02T19:29:06.188375
+757355a3-fbe0-42c2-90ab-f995a57eef5f,FAC-002,Building Maintenance Supplies,7cad669e-a860-408e-87bf-5ce2f1658c74,Building Maintenance Supplies under Facilities & Infrastructure,2026-01-02T19:29:06.188896
+ac567ffa-78dd-4aeb-9554-81e70969bc9b,FAC-002-01,Paint,757355a3-fbe0-42c2-90ab-f995a57eef5f,Paint under Building Maintenance Supplies,2026-01-02T19:29:06.189314
+5db7f0bd-be5e-4164-af14-efb8132efe79,FAC-002-02,Hardware,757355a3-fbe0-42c2-90ab-f995a57eef5f,Hardware under Building Maintenance Supplies,2026-01-02T19:29:06.189726
+954f0b43-8e55-4374-8357-9e074ba45c95,FAC-002-03,Plumbing Supplies,757355a3-fbe0-42c2-90ab-f995a57eef5f,Plumbing Supplies under Building Maintenance Supplies,2026-01-02T19:29:06.190138
+272043ee-8e57-4293-88f8-bb0d23030e58,FAC-002-04,Electrical Supplies,757355a3-fbe0-42c2-90ab-f995a57eef5f,Electrical Supplies under Building Maintenance Supplies,2026-01-02T19:29:06.190539
+5b08b81e-57d3-4195-bbdc-23f68588c80a,FAC-003,Plumbing Equipment,7cad669e-a860-408e-87bf-5ce2f1658c74,Plumbing Equipment under Facilities & Infrastructure,2026-01-02T19:29:06.190946
+30fddada-9e72-419d-9e4e-b9e7f0dd3bdb,FAC-003-01,Pipes & Fittings,5b08b81e-57d3-4195-bbdc-23f68588c80a,Pipes & Fittings under Plumbing Equipment,2026-01-02T19:29:06.191351
+f054eacf-8fd1-442a-83b7-eba6fa447822,FAC-003-02,Faucets,5b08b81e-57d3-4195-bbdc-23f68588c80a,Faucets under Plumbing Equipment,2026-01-02T19:29:06.191770
+aae8bd98-7d5d-486e-bfcc-5c9e108f5f78,FAC-003-03,Water Heaters,5b08b81e-57d3-4195-bbdc-23f68588c80a,Water Heaters under Plumbing Equipment,2026-01-02T19:29:06.192191
+54a60998-66fb-48e9-9503-141d0b692f5d,FAC-003-04,Pumps,5b08b81e-57d3-4195-bbdc-23f68588c80a,Pumps under Plumbing Equipment,2026-01-02T19:29:06.192611
+6ad4f481-8293-42a6-981d-322081307c90,FAC-004,HVAC Systems,7cad669e-a860-408e-87bf-5ce2f1658c74,HVAC Systems under Facilities & Infrastructure,2026-01-02T19:29:06.193027
+e7d2d4dc-6b0d-4802-9b37-c0ac61810ad6,FAC-004-01,Air Conditioners,6ad4f481-8293-42a6-981d-322081307c90,Air Conditioners under HVAC Systems,2026-01-02T19:29:06.193668
+e6f820b1-bd4d-4742-a3a4-fada47d7a6b9,FAC-004-02,Heaters,6ad4f481-8293-42a6-981d-322081307c90,Heaters under HVAC Systems,2026-01-02T19:29:06.194272
+390a4970-4fa5-4841-902b-10803dafe0f6,FAC-004-03,Ventilation Systems,6ad4f481-8293-42a6-981d-322081307c90,Ventilation Systems under HVAC Systems,2026-01-02T19:29:06.194846
+4bc19d9b-cba4-414f-b52b-abfee272474b,FAC-004-04,Ductwork,6ad4f481-8293-42a6-981d-322081307c90,Ductwork under HVAC Systems,2026-01-02T19:29:06.195288
+13682447-fa92-4c34-8289-b1d7398647a3,FAC-005,Fire Safety Equipment,7cad669e-a860-408e-87bf-5ce2f1658c74,Fire Safety Equipment under Facilities & Infrastructure,2026-01-02T19:29:06.195667
+cdcafe63-5cff-4238-8e8d-5c745315667f,FAC-005-01,Fire Extinguishers,13682447-fa92-4c34-8289-b1d7398647a3,Fire Extinguishers under Fire Safety Equipment,2026-01-02T19:29:06.196053
+7caa7bcb-3913-4eba-a6d2-f32f3aaebac3,FAC-005-02,Smoke Detectors,13682447-fa92-4c34-8289-b1d7398647a3,Smoke Detectors under Fire Safety Equipment,2026-01-02T19:29:06.196474
+47619ef7-d665-4667-8dfb-c196bfb6ac2c,FAC-005-03,Sprinkler Systems,13682447-fa92-4c34-8289-b1d7398647a3,Sprinkler Systems under Fire Safety Equipment,2026-01-02T19:29:06.196902
+853c8de5-a5b6-4158-b77a-98e08aae42cc,FAC-005-04,Fire Alarms,13682447-fa92-4c34-8289-b1d7398647a3,Fire Alarms under Fire Safety Equipment,2026-01-02T19:29:06.197404
+3e2e41d6-ec21-483c-88a1-35f873fcdecd,FAC-006,Elevators & Escalators,7cad669e-a860-408e-87bf-5ce2f1658c74,Elevators & Escalators under Facilities & Infrastructure,2026-01-02T19:29:06.197827
+697490ad-4ffa-4815-8cf7-a8e63602dca3,FAC-006-01,Elevator Systems,3e2e41d6-ec21-483c-88a1-35f873fcdecd,Elevator Systems under Elevators & Escalators,2026-01-02T19:29:06.198265
+444c1bd1-803a-4fb6-b0a5-8bae6b26a2e0,FAC-006-02,Escalators,3e2e41d6-ec21-483c-88a1-35f873fcdecd,Escalators under Elevators & Escalators,2026-01-02T19:29:06.198689
+880f849e-ea46-4292-b98c-0071708ae98f,FAC-006-03,Maintenance Services,3e2e41d6-ec21-483c-88a1-35f873fcdecd,Maintenance Services under Elevators & Escalators,2026-01-02T19:29:06.199121
+e0d1ddb3-d90e-46c0-a7f1-2f2e984397b4,FAC-006-04,Parts,3e2e41d6-ec21-483c-88a1-35f873fcdecd,Parts under Elevators & Escalators,2026-01-02T19:29:06.199714
+61cfc6f4-989b-43d4-8927-aa28e18a53fd,FAC-007,Generators,7cad669e-a860-408e-87bf-5ce2f1658c74,Generators under Facilities & Infrastructure,2026-01-02T19:29:06.200447
+4c19b54c-f3fe-41bc-9978-58099949596f,FAC-007-01,Diesel Generators,61cfc6f4-989b-43d4-8927-aa28e18a53fd,Diesel Generators under Generators,2026-01-02T19:29:06.200956
+63372d68-efe6-4a9e-8464-c6e4eabc8974,FAC-007-02,Gas Generators,61cfc6f4-989b-43d4-8927-aa28e18a53fd,Gas Generators under Generators,2026-01-02T19:29:06.201484
+fa5f54a7-a0be-484b-9cb3-3de40809859a,FAC-007-03,Solar Generators,61cfc6f4-989b-43d4-8927-aa28e18a53fd,Solar Generators under Generators,2026-01-02T19:29:06.202367
+20a08dad-2d5e-4089-9981-d9dd7e4eeabb,FAC-007-04,Backup Power,61cfc6f4-989b-43d4-8927-aa28e18a53fd,Backup Power under Generators,2026-01-02T19:29:06.203122
+29f41843-9c83-4651-b0c5-9d8ba6323af0,FAC-008,Water Treatment Equipment,7cad669e-a860-408e-87bf-5ce2f1658c74,Water Treatment Equipment under Facilities & Infrastructure,2026-01-02T19:29:06.203697
+974a7e57-af13-48b2-a0ad-517cea87be6f,FAC-008-01,Water Filters,29f41843-9c83-4651-b0c5-9d8ba6323af0,Water Filters under Water Treatment Equipment,2026-01-02T19:29:06.204237
+3a077833-97c2-41d2-bcb3-861926859b8d,FAC-008-02,Purification Systems,29f41843-9c83-4651-b0c5-9d8ba6323af0,Purification Systems under Water Treatment Equipment,2026-01-02T19:29:06.204679
+6cb3f855-2194-4365-8a58-297eabd3fa30,FAC-008-03,Water Softeners,29f41843-9c83-4651-b0c5-9d8ba6323af0,Water Softeners under Water Treatment Equipment,2026-01-02T19:29:06.205536
+5430d6d1-fc7a-4012-bc8d-474b1aea6503,FAC-008-04,Testing Kits,29f41843-9c83-4651-b0c5-9d8ba6323af0,Testing Kits under Water Treatment Equipment,2026-01-02T19:29:06.206103
+e9c3a0c4-1cb0-45d5-b6b3-602077233b75,FAC-009,Waste Management Supplies,7cad669e-a860-408e-87bf-5ce2f1658c74,Waste Management Supplies under Facilities & Infrastructure,2026-01-02T19:29:06.206537
+228604e6-c796-42a6-8741-ca97d130f5e8,FAC-009-01,Trash Cans,e9c3a0c4-1cb0-45d5-b6b3-602077233b75,Trash Cans under Waste Management Supplies,2026-01-02T19:29:06.206970
+1a9761cd-a4ea-453c-92f3-205a4bac3639,FAC-009-02,Recycling Bins,e9c3a0c4-1cb0-45d5-b6b3-602077233b75,Recycling Bins under Waste Management Supplies,2026-01-02T19:29:06.207867
+88643491-17a5-4b4c-87d6-516cb01027ea,FAC-009-03,Waste Bags,e9c3a0c4-1cb0-45d5-b6b3-602077233b75,Waste Bags under Waste Management Supplies,2026-01-02T19:29:06.208357
+bc76948f-f27d-4a97-ab12-3abbde3948d4,FAC-009-04,Composting Supplies,e9c3a0c4-1cb0-45d5-b6b3-602077233b75,Composting Supplies under Waste Management Supplies,2026-01-02T19:29:06.209105
+61569c2e-75ad-49f2-85fc-337f75d60003,FAC-010,Landscaping & Gardening Supplies,7cad669e-a860-408e-87bf-5ce2f1658c74,Landscaping & Gardening Supplies under Facilities & Infrastructure,2026-01-02T19:29:06.209691
+2b0ec65a-a4ea-40f8-aa02-a1f2bac5e7cb,FAC-010-01,Plants,61569c2e-75ad-49f2-85fc-337f75d60003,Plants under Landscaping & Gardening Supplies,2026-01-02T19:29:06.210430
+06a5e632-c8f5-4c24-aa5c-707c4b696f00,FAC-010-02,Fertilizers,61569c2e-75ad-49f2-85fc-337f75d60003,Fertilizers under Landscaping & Gardening Supplies,2026-01-02T19:29:06.211229
+5c8ca0b0-1b0a-4c18-b8f4-bb3d269593b5,FAC-010-03,Garden Tools,61569c2e-75ad-49f2-85fc-337f75d60003,Garden Tools under Landscaping & Gardening Supplies,2026-01-02T19:29:06.211743
+8464c678-0640-433f-a3e1-e10f48d41c73,FAC-010-04,Irrigation Systems,61569c2e-75ad-49f2-85fc-337f75d60003,Irrigation Systems under Landscaping & Gardening Supplies,2026-01-02T19:29:06.212273
+8a81685a-25d4-4ebb-aebe-0d2fa5d43187,LOG-001,Vehicles & Fleet Equipment,ab160b60-e9ae-4315-855b-a7efdf4235a0,Vehicles & Fleet Equipment under Logistics & Transportation,2026-01-02T19:29:06.212722
+51a84299-96a7-43a1-88eb-87ca5a0ca7d9,LOG-001-01,Trucks,8a81685a-25d4-4ebb-aebe-0d2fa5d43187,Trucks under Vehicles & Fleet Equipment,2026-01-02T19:29:06.213323
+35c6921d-4a7c-4758-b32a-1b51a6b8006a,LOG-001-02,Vans,8a81685a-25d4-4ebb-aebe-0d2fa5d43187,Vans under Vehicles & Fleet Equipment,2026-01-02T19:29:06.213814
+f0364167-5735-4fa1-9964-5e0c6a7cc2b2,LOG-001-03,Forklifts,8a81685a-25d4-4ebb-aebe-0d2fa5d43187,Forklifts under Vehicles & Fleet Equipment,2026-01-02T19:29:06.214321
+1f3f4359-f9e5-45c5-b84c-45846a959b75,LOG-001-04,Company Cars,8a81685a-25d4-4ebb-aebe-0d2fa5d43187,Company Cars under Vehicles & Fleet Equipment,2026-01-02T19:29:06.214838
+2ac6442b-215e-4117-8e9f-cb6ac639ba6c,LOG-002,Spare Parts,ab160b60-e9ae-4315-855b-a7efdf4235a0,Spare Parts under Logistics & Transportation,2026-01-02T19:29:06.215299
+e28b0330-525f-4ac4-86ce-b937a0e6a0a2,LOG-002-01,Engine Parts,2ac6442b-215e-4117-8e9f-cb6ac639ba6c,Engine Parts under Spare Parts,2026-01-02T19:29:06.215818
+79c777e2-9dc0-4356-ad70-a6a180b8ec1c,LOG-002-02,Tires,2ac6442b-215e-4117-8e9f-cb6ac639ba6c,Tires under Spare Parts,2026-01-02T19:29:06.216282
+fc220cf5-8177-4654-b30d-17c3e459db41,LOG-002-03,Brake Parts,2ac6442b-215e-4117-8e9f-cb6ac639ba6c,Brake Parts under Spare Parts,2026-01-02T19:29:06.216719
+da4c6553-5655-4ec1-b7c6-8940c54861f4,LOG-002-04,Filters,2ac6442b-215e-4117-8e9f-cb6ac639ba6c,Filters under Spare Parts,2026-01-02T19:29:06.217150
+4f35796e-13f0-4920-a7a1-86ac1bda7cdb,LOG-003,Fuel & Lubricants,ab160b60-e9ae-4315-855b-a7efdf4235a0,Fuel & Lubricants under Logistics & Transportation,2026-01-02T19:29:06.217680
+caade502-3fdb-4180-bd4c-aae0f8daeb05,LOG-003-01,Gasoline,4f35796e-13f0-4920-a7a1-86ac1bda7cdb,Gasoline under Fuel & Lubricants,2026-01-02T19:29:06.218117
+cb37ca9e-31f3-4d01-a817-af5a46d13216,LOG-003-02,Diesel,4f35796e-13f0-4920-a7a1-86ac1bda7cdb,Diesel under Fuel & Lubricants,2026-01-02T19:29:06.218546
+f3c50e2c-7077-4c10-a0d1-5fa58a33a5b0,LOG-003-03,Motor Oil,4f35796e-13f0-4920-a7a1-86ac1bda7cdb,Motor Oil under Fuel & Lubricants,2026-01-02T19:29:06.218958
+11f55ec0-e7da-4f1d-90d7-23beacfac33e,LOG-003-04,Hydraulic Fluid,4f35796e-13f0-4920-a7a1-86ac1bda7cdb,Hydraulic Fluid under Fuel & Lubricants,2026-01-02T19:29:06.219387
+d9a83912-1452-4ead-8762-b319f9458ad0,LOG-004,Shipping & Courier Services,ab160b60-e9ae-4315-855b-a7efdf4235a0,Shipping & Courier Services under Logistics & Transportation,2026-01-02T19:29:06.219863
+cb2b5e9c-94ac-4a81-8842-18176b0312cc,LOG-004-01,Express Shipping,d9a83912-1452-4ead-8762-b319f9458ad0,Express Shipping under Shipping & Courier Services,2026-01-02T19:29:06.220344
+88a72cad-6960-4adf-866e-a1cd2bfc99da,LOG-004-02,Freight Services,d9a83912-1452-4ead-8762-b319f9458ad0,Freight Services under Shipping & Courier Services,2026-01-02T19:29:06.220797
+7c7c0c09-f24b-4432-bea9-29d54272a2a9,LOG-004-03,Packaging Services,d9a83912-1452-4ead-8762-b319f9458ad0,Packaging Services under Shipping & Courier Services,2026-01-02T19:29:06.221291
+2b3c21f3-77da-4d11-a57d-20e4a88942de,LOG-004-04,Tracking Systems,d9a83912-1452-4ead-8762-b319f9458ad0,Tracking Systems under Shipping & Courier Services,2026-01-02T19:29:06.222009
+2ae0b61c-d948-41ea-b530-3d5a9ff92846,LOG-005,Warehousing Equipment,ab160b60-e9ae-4315-855b-a7efdf4235a0,Warehousing Equipment under Logistics & Transportation,2026-01-02T19:29:06.222738
+5bffaacc-39e4-4c76-8ed4-63d2b1677bee,LOG-005-01,Shelving,2ae0b61c-d948-41ea-b530-3d5a9ff92846,Shelving under Warehousing Equipment,2026-01-02T19:29:06.223776
+b7d3857c-e4bf-4dac-8218-238b7cac5a0a,LOG-005-02,Racking Systems,2ae0b61c-d948-41ea-b530-3d5a9ff92846,Racking Systems under Warehousing Equipment,2026-01-02T19:29:06.224379
+4426de8f-55a3-4c19-b1e3-fe119d16c977,LOG-005-03,Pallet Jacks,2ae0b61c-d948-41ea-b530-3d5a9ff92846,Pallet Jacks under Warehousing Equipment,2026-01-02T19:29:06.224932
+51062402-709f-45fb-ae0a-b2c6bc5e26a2,LOG-005-04,Conveyor Belts,2ae0b61c-d948-41ea-b530-3d5a9ff92846,Conveyor Belts under Warehousing Equipment,2026-01-02T19:29:06.225575
+e933678c-438f-4f52-b630-31962c44dde7,LOG-006,Pallets & Containers,ab160b60-e9ae-4315-855b-a7efdf4235a0,Pallets & Containers under Logistics & Transportation,2026-01-02T19:29:06.226161
+71ad1d82-4544-43f0-85ec-759ddd9e9fe2,LOG-006-01,Wooden Pallets,e933678c-438f-4f52-b630-31962c44dde7,Wooden Pallets under Pallets & Containers,2026-01-02T19:29:06.226784
+2ae2cca4-8778-41ee-826c-d8d0735c73f5,LOG-006-02,Plastic Pallets,e933678c-438f-4f52-b630-31962c44dde7,Plastic Pallets under Pallets & Containers,2026-01-02T19:29:06.227446
+1ca3c562-0123-4d20-baac-87f8db7975bd,LOG-006-03,Shipping Containers,e933678c-438f-4f52-b630-31962c44dde7,Shipping Containers under Pallets & Containers,2026-01-02T19:29:06.228042
+dca9ec71-c00b-4d8d-9269-313784854905,LOG-006-04,Storage Bins,e933678c-438f-4f52-b630-31962c44dde7,Storage Bins under Pallets & Containers,2026-01-02T19:29:06.228555
+ed28875e-5076-4d46-99af-471302fba365,LOG-007,Material Handling Equipment,ab160b60-e9ae-4315-855b-a7efdf4235a0,Material Handling Equipment under Logistics & Transportation,2026-01-02T19:29:06.229069
+dd924787-ed60-4be1-8a05-e0a3de756c0e,LOG-007-01,Forklifts,ed28875e-5076-4d46-99af-471302fba365,Forklifts under Material Handling Equipment,2026-01-02T19:29:06.229601
+5320ff73-3bc5-45f8-8273-3272b1e4d8e8,LOG-007-02,Hand Trucks,ed28875e-5076-4d46-99af-471302fba365,Hand Trucks under Material Handling Equipment,2026-01-02T19:29:06.230204
+9428b063-e7d2-44c8-8a7f-4dfe1f2b9bb8,LOG-007-03,Cranes,ed28875e-5076-4d46-99af-471302fba365,Cranes under Material Handling Equipment,2026-01-02T19:29:06.230822
+8962de18-0d44-452b-89d1-3abec1244a8f,LOG-007-04,Hoists,ed28875e-5076-4d46-99af-471302fba365,Hoists under Material Handling Equipment,2026-01-02T19:29:06.231455
+c958482b-8cf2-4991-a62a-e023aa891c80,LOG-008,Weighing & Measuring Instruments,ab160b60-e9ae-4315-855b-a7efdf4235a0,Weighing & Measuring Instruments under Logistics & Transportation,2026-01-02T19:29:06.232063
+61184704-3895-48d7-8c8c-c9d901aebfb6,LOG-008-01,Scales,c958482b-8cf2-4991-a62a-e023aa891c80,Scales under Weighing & Measuring Instruments,2026-01-02T19:29:06.232764
+b64a6f56-61cf-4abe-8a2d-da7bf45a3dc2,LOG-008-02,Measuring Tapes,c958482b-8cf2-4991-a62a-e023aa891c80,Measuring Tapes under Weighing & Measuring Instruments,2026-01-02T19:29:06.233525
+78554a1c-22a8-4259-8645-bb29b992b90b,LOG-008-03,Calipers,c958482b-8cf2-4991-a62a-e023aa891c80,Calipers under Weighing & Measuring Instruments,2026-01-02T19:29:06.233992
+a66e3fd7-65fc-48f5-ae50-80cdc0e8151b,LOG-008-04,Levels,c958482b-8cf2-4991-a62a-e023aa891c80,Levels under Weighing & Measuring Instruments,2026-01-02T19:29:06.234599
+9a31eb83-1931-4155-9299-c6e875a2c84b,LOG-009,GPS & Tracking Systems,ab160b60-e9ae-4315-855b-a7efdf4235a0,GPS & Tracking Systems under Logistics & Transportation,2026-01-02T19:29:06.235166
+17f89cf2-14c1-4653-a5ac-cb64657925a1,LOG-009-01,Fleet Tracking,9a31eb83-1931-4155-9299-c6e875a2c84b,Fleet Tracking under GPS & Tracking Systems,2026-01-02T19:29:06.235722
+c6564563-a29e-41c2-9946-f4c537b66f85,LOG-009-02,Asset Tracking,9a31eb83-1931-4155-9299-c6e875a2c84b,Asset Tracking under GPS & Tracking Systems,2026-01-02T19:29:06.236331
+e8735c46-77c1-4d11-8cdd-e54a575e8b4d,LOG-009-03,GPS Devices,9a31eb83-1931-4155-9299-c6e875a2c84b,GPS Devices under GPS & Tracking Systems,2026-01-02T19:29:06.236887
+1c5f5faa-a789-491a-be1a-6218f485142e,LOG-009-04,Software,9a31eb83-1931-4155-9299-c6e875a2c84b,Software under GPS & Tracking Systems,2026-01-02T19:29:06.237532
+83fa9b96-560b-4945-a662-c10fe4bc3531,LOG-010,Fleet Maintenance Services,ab160b60-e9ae-4315-855b-a7efdf4235a0,Fleet Maintenance Services under Logistics & Transportation,2026-01-02T19:29:06.238296
+0ea270e8-533e-47ac-aa48-d565e9146656,LOG-010-01,Vehicle Maintenance,83fa9b96-560b-4945-a662-c10fe4bc3531,Vehicle Maintenance under Fleet Maintenance Services,2026-01-02T19:29:06.239026
+9210e427-194f-44e1-a934-eb21641b33e6,LOG-010-02,Repair Services,83fa9b96-560b-4945-a662-c10fe4bc3531,Repair Services under Fleet Maintenance Services,2026-01-02T19:29:06.239648
+c1a3ed42-05d0-42bf-a8f2-eff4ed1fe1cf,LOG-010-03,Inspection Services,83fa9b96-560b-4945-a662-c10fe4bc3531,Inspection Services under Fleet Maintenance Services,2026-01-02T19:29:06.240423
+474d3cec-bd40-4247-a4ba-8f93be82d753,LOG-010-04,Tire Services,83fa9b96-560b-4945-a662-c10fe4bc3531,Tire Services under Fleet Maintenance Services,2026-01-02T19:29:06.241065
+920b5095-3c46-40f7-94b6-35460a2a9eba,MED-001,Medical Equipment,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Medical Equipment under Healthcare & Medical,2026-01-02T19:29:06.241860
+3fbae004-1fca-42f6-8052-331ab670cd72,MED-001-01,Patient Monitors,920b5095-3c46-40f7-94b6-35460a2a9eba,Patient Monitors under Medical Equipment,2026-01-02T19:29:06.242462
+2654ecbb-ece2-47d7-bcea-3b3b8e4a3736,MED-001-02,Defibrillators,920b5095-3c46-40f7-94b6-35460a2a9eba,Defibrillators under Medical Equipment,2026-01-02T19:29:06.243072
+47bd3ab6-c2b9-48ea-8a39-2f6ec46f279e,MED-001-03,Ventilators,920b5095-3c46-40f7-94b6-35460a2a9eba,Ventilators under Medical Equipment,2026-01-02T19:29:06.243599
+d28f931a-7ac3-484c-be26-d22d67af3063,MED-001-04,Infusion Pumps,920b5095-3c46-40f7-94b6-35460a2a9eba,Infusion Pumps under Medical Equipment,2026-01-02T19:29:06.244066
+31d273ae-5b7b-496b-b3eb-13c37dd1c780,MED-002,Diagnostic Devices,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Diagnostic Devices under Healthcare & Medical,2026-01-02T19:29:06.244493
+f1da0dbb-02b1-46b1-9679-5bd9ee9a9e5b,MED-002-01,X-Ray Machines,31d273ae-5b7b-496b-b3eb-13c37dd1c780,X-Ray Machines under Diagnostic Devices,2026-01-02T19:29:06.244922
+7fbfcb21-76a5-4717-a5f3-2c6405074811,MED-002-02,Ultrasound Systems,31d273ae-5b7b-496b-b3eb-13c37dd1c780,Ultrasound Systems under Diagnostic Devices,2026-01-02T19:29:06.245336
+d9ee964f-3070-4749-9e72-a19771a6d19f,MED-002-03,Blood Analyzers,31d273ae-5b7b-496b-b3eb-13c37dd1c780,Blood Analyzers under Diagnostic Devices,2026-01-02T19:29:06.245755
+78888d11-1e24-45c5-925b-077897931594,MED-002-04,ECG Machines,31d273ae-5b7b-496b-b3eb-13c37dd1c780,ECG Machines under Diagnostic Devices,2026-01-02T19:29:06.246343
+b3b939bf-30fc-43a3-9d5c-1ff50b0634ac,MED-003,Hospital Furniture,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Hospital Furniture under Healthcare & Medical,2026-01-02T19:29:06.246856
+d2631184-3e17-49f7-8106-f3c7d6a642ef,MED-003-01,Hospital Beds,b3b939bf-30fc-43a3-9d5c-1ff50b0634ac,Hospital Beds under Hospital Furniture,2026-01-02T19:29:06.247318
+71fe9f25-5515-4271-8d0b-08dc7d517bba,MED-003-02,Medical Carts,b3b939bf-30fc-43a3-9d5c-1ff50b0634ac,Medical Carts under Hospital Furniture,2026-01-02T19:29:06.247785
+d06679fd-f5df-4233-a88c-88fad6429c30,MED-003-03,Examination Tables,b3b939bf-30fc-43a3-9d5c-1ff50b0634ac,Examination Tables under Hospital Furniture,2026-01-02T19:29:06.248339
+4c4fc602-0953-4220-9b4e-85313a657cfa,MED-003-04,Waiting Room Furniture,b3b939bf-30fc-43a3-9d5c-1ff50b0634ac,Waiting Room Furniture under Hospital Furniture,2026-01-02T19:29:06.248789
+06159238-fef3-491d-8668-3d36aeba6b09,MED-004,Pharmaceuticals,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Pharmaceuticals under Healthcare & Medical,2026-01-02T19:29:06.249294
+741afc86-c7a4-4735-9139-910464ff295b,MED-004-01,Prescription Drugs,06159238-fef3-491d-8668-3d36aeba6b09,Prescription Drugs under Pharmaceuticals,2026-01-02T19:29:06.249772
+144d25a2-8971-421c-801c-0a4f4a668514,MED-004-02,Vaccines,06159238-fef3-491d-8668-3d36aeba6b09,Vaccines under Pharmaceuticals,2026-01-02T19:29:06.250169
+c0c91851-4408-4e3c-bd71-f776656b5890,MED-004-03,Medical Supplies,06159238-fef3-491d-8668-3d36aeba6b09,Medical Supplies under Pharmaceuticals,2026-01-02T19:29:06.250690
+6aeef55b-48a2-448d-a8eb-b51dde0a1508,MED-004-04,First Aid Kits,06159238-fef3-491d-8668-3d36aeba6b09,First Aid Kits under Pharmaceuticals,2026-01-02T19:29:06.251106
+820ba85a-92cb-4f41-bb20-c40e85581e1f,MED-005,Medical Consumables,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Medical Consumables under Healthcare & Medical,2026-01-02T19:29:06.251491
+8ea8d500-1f5e-4d61-b78c-23ea5de8fa29,MED-005-01,Syringes,820ba85a-92cb-4f41-bb20-c40e85581e1f,Syringes under Medical Consumables,2026-01-02T19:29:06.251887
+e467072f-40ad-483a-8d05-c6daece7919e,MED-005-02,Bandages,820ba85a-92cb-4f41-bb20-c40e85581e1f,Bandages under Medical Consumables,2026-01-02T19:29:06.252286
+a67f2e5e-4e21-4f56-97ff-d0e0192cc045,MED-005-03,Gloves,820ba85a-92cb-4f41-bb20-c40e85581e1f,Gloves under Medical Consumables,2026-01-02T19:29:06.252680
+bdb0e3f4-3d68-49e6-807a-d2ece77aa341,MED-005-04,Masks,820ba85a-92cb-4f41-bb20-c40e85581e1f,Masks under Medical Consumables,2026-01-02T19:29:06.253118
+87304d96-e875-4785-a3fc-cc783b3645cb,MED-005-05,Gauze,820ba85a-92cb-4f41-bb20-c40e85581e1f,Gauze under Medical Consumables,2026-01-02T19:29:06.253571
+1cc62008-40e5-4a55-84db-c80c0299a0da,MED-006,Laboratory Equipment,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Laboratory Equipment under Healthcare & Medical,2026-01-02T19:29:06.253997
+e3d29348-8936-456f-b0cd-9f57525750d9,MED-006-01,Microscopes,1cc62008-40e5-4a55-84db-c80c0299a0da,Microscopes under Laboratory Equipment,2026-01-02T19:29:06.254468
+730c6fcd-4dc9-4236-abd4-1e11fcaf8e15,MED-006-02,Centrifuges,1cc62008-40e5-4a55-84db-c80c0299a0da,Centrifuges under Laboratory Equipment,2026-01-02T19:29:06.255244
+0ebdb78e-526b-490e-895c-0dd5805aa48f,MED-006-03,Incubators,1cc62008-40e5-4a55-84db-c80c0299a0da,Incubators under Laboratory Equipment,2026-01-02T19:29:06.255781
+233ab9b2-90e7-4d5c-a041-a6948a61edf1,MED-006-04,Lab Glassware,1cc62008-40e5-4a55-84db-c80c0299a0da,Lab Glassware under Laboratory Equipment,2026-01-02T19:29:06.256243
+f7f49154-0662-44ba-8019-5ad79e386bc3,MED-007,Surgical Instruments,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Surgical Instruments under Healthcare & Medical,2026-01-02T19:29:06.256681
+7994f2b2-0ec1-404a-8519-628cbae8e6ef,MED-007-01,Scalpels,f7f49154-0662-44ba-8019-5ad79e386bc3,Scalpels under Surgical Instruments,2026-01-02T19:29:06.257095
+dd97eceb-5cf3-419c-87f1-92c2b7fa3b96,MED-007-02,Forceps,f7f49154-0662-44ba-8019-5ad79e386bc3,Forceps under Surgical Instruments,2026-01-02T19:29:06.257509
+79f63c34-9f5c-4fbe-a113-b3deff87b798,MED-007-03,Scissors,f7f49154-0662-44ba-8019-5ad79e386bc3,Scissors under Surgical Instruments,2026-01-02T19:29:06.257909
+4cb07bb1-bad1-42ca-a540-8ec48fa8ff3c,MED-007-04,Surgical Sets,f7f49154-0662-44ba-8019-5ad79e386bc3,Surgical Sets under Surgical Instruments,2026-01-02T19:29:06.258347
+9ba4cc78-22bf-4edc-a68d-15af8b50c665,MED-008,Health & Safety Supplies,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Health & Safety Supplies under Healthcare & Medical,2026-01-02T19:29:06.258787
+7f0c00ed-c8f8-400f-9e6a-80e29b6024d0,MED-008-01,Hand Sanitizers,9ba4cc78-22bf-4edc-a68d-15af8b50c665,Hand Sanitizers under Health & Safety Supplies,2026-01-02T19:29:06.259265
+da072540-552c-43a1-bc07-e230a36e10a9,MED-008-02,Disinfectants,9ba4cc78-22bf-4edc-a68d-15af8b50c665,Disinfectants under Health & Safety Supplies,2026-01-02T19:29:06.259738
+5fc3171e-903a-452c-b223-d8ba6c0e6033,MED-008-03,Protective Equipment,9ba4cc78-22bf-4edc-a68d-15af8b50c665,Protective Equipment under Health & Safety Supplies,2026-01-02T19:29:06.260275
+bfcb82b0-9608-4363-ba4a-c94425963147,MED-008-04,Safety Signs,9ba4cc78-22bf-4edc-a68d-15af8b50c665,Safety Signs under Health & Safety Supplies,2026-01-02T19:29:06.260849
+507ae933-0712-49a1-be63-af72b02f6f35,MED-009,Medical IT Systems,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Medical IT Systems under Healthcare & Medical,2026-01-02T19:29:06.261302
+ba34e46a-6eac-4db1-8b6f-51450957d468,MED-009-01,EMR Systems,507ae933-0712-49a1-be63-af72b02f6f35,EMR Systems under Medical IT Systems,2026-01-02T19:29:06.261714
+eec3831a-0e56-4bb6-ac8e-971efd1940e9,MED-009-02,Medical Software,507ae933-0712-49a1-be63-af72b02f6f35,Medical Software under Medical IT Systems,2026-01-02T19:29:06.262117
+1bcf5b9a-8b3d-4cf3-acec-b261cf03eec5,MED-009-03,Telemedicine Equipment,507ae933-0712-49a1-be63-af72b02f6f35,Telemedicine Equipment under Medical IT Systems,2026-01-02T19:29:06.262526
+efa83692-b739-4479-b8ed-ec98d4d7a643,MED-009-04,Data Management,507ae933-0712-49a1-be63-af72b02f6f35,Data Management under Medical IT Systems,2026-01-02T19:29:06.262939
+4afa190f-a4b9-4848-abea-4c136cb5fce3,MED-010,Ambulance & Emergency Equipment,acdcfa77-f7c7-4353-9f29-41e39ef7796c,Ambulance & Emergency Equipment under Healthcare & Medical,2026-01-02T19:29:06.263360
+0cf3017e-4966-4013-94bc-b44674870de7,MED-010-01,Ambulances,4afa190f-a4b9-4848-abea-4c136cb5fce3,Ambulances under Ambulance & Emergency Equipment,2026-01-02T19:29:06.263770
+3137cea4-b464-417f-b725-3d3ca7f25f9a,MED-010-02,Stretchers,4afa190f-a4b9-4848-abea-4c136cb5fce3,Stretchers under Ambulance & Emergency Equipment,2026-01-02T19:29:06.264183
+68ba1114-827f-48f7-af64-e1e8774a807c,MED-010-03,Emergency Kits,4afa190f-a4b9-4848-abea-4c136cb5fce3,Emergency Kits under Ambulance & Emergency Equipment,2026-01-02T19:29:06.264635
+f77f94b5-6a24-4111-a282-aa34badca83f,MED-010-04,Oxygen Tanks,4afa190f-a4b9-4848-abea-4c136cb5fce3,Oxygen Tanks under Ambulance & Emergency Equipment,2026-01-02T19:29:06.265069
+b017d1b9-f225-4a1f-b30b-6548821d74b5,RET-001,Apparel & Uniforms,35a1fd85-4094-4d2f-bb0f-fc22807881da,Apparel & Uniforms under Retail & Consumer,2026-01-02T19:29:06.265456
+7a69f333-6339-4aaf-8052-98b9751cd91b,RET-001-01,Work Uniforms,b017d1b9-f225-4a1f-b30b-6548821d74b5,Work Uniforms under Apparel & Uniforms,2026-01-02T19:29:06.265857
+796a65d1-8b2d-4540-a0e4-f707d8c96028,RET-001-02,Safety Vests,b017d1b9-f225-4a1f-b30b-6548821d74b5,Safety Vests under Apparel & Uniforms,2026-01-02T19:29:06.266235
+913b791a-ae44-4b12-8bdc-540e115b5049,RET-001-03,Corporate Apparel,b017d1b9-f225-4a1f-b30b-6548821d74b5,Corporate Apparel under Apparel & Uniforms,2026-01-02T19:29:06.266612
+22a4d3a3-e152-4513-bb82-817e60976165,RET-001-04,Footwear,b017d1b9-f225-4a1f-b30b-6548821d74b5,Footwear under Apparel & Uniforms,2026-01-02T19:29:06.266992
+9328f830-5504-4f91-9542-7151ef878712,RET-002,Footwear,35a1fd85-4094-4d2f-bb0f-fc22807881da,Footwear under Retail & Consumer,2026-01-02T19:29:06.267392
+1937f437-f69e-46cf-add6-f6a6f82290a9,RET-002-01,Safety Boots,9328f830-5504-4f91-9542-7151ef878712,Safety Boots under Footwear,2026-01-02T19:29:06.267767
+437f2124-e9ac-4608-917e-00c69d2aa779,RET-002-02,Work Shoes,9328f830-5504-4f91-9542-7151ef878712,Work Shoes under Footwear,2026-01-02T19:29:06.268144
+6f916dce-8f10-48a0-907d-4e14821feaa8,RET-002-03,Casual Shoes,9328f830-5504-4f91-9542-7151ef878712,Casual Shoes under Footwear,2026-01-02T19:29:06.268520
+a19c6e4a-7003-425a-abba-56c8bfe7af1c,RET-002-04,Athletic Shoes,9328f830-5504-4f91-9542-7151ef878712,Athletic Shoes under Footwear,2026-01-02T19:29:06.268895
+be737640-a0fa-43d6-8c45-e13af7f8cf68,RET-003,Consumer Electronics,35a1fd85-4094-4d2f-bb0f-fc22807881da,Consumer Electronics under Retail & Consumer,2026-01-02T19:29:06.269271
+52042b80-be52-4433-9d61-df87871a57c7,RET-003-01,TVs,be737640-a0fa-43d6-8c45-e13af7f8cf68,TVs under Consumer Electronics,2026-01-02T19:29:06.269650
+82ffe45a-cc06-4dd3-8cb3-cc45d898ade7,RET-003-02,Audio Equipment,be737640-a0fa-43d6-8c45-e13af7f8cf68,Audio Equipment under Consumer Electronics,2026-01-02T19:29:06.270024
+4da21bae-ee6d-49fe-b42b-fc0432045b6d,RET-003-03,Gaming Consoles,be737640-a0fa-43d6-8c45-e13af7f8cf68,Gaming Consoles under Consumer Electronics,2026-01-02T19:29:06.270400
+5385ea0b-6a9d-4276-a290-0f17470a96c4,RET-003-04,Smart Home Devices,be737640-a0fa-43d6-8c45-e13af7f8cf68,Smart Home Devices under Consumer Electronics,2026-01-02T19:29:06.270776
+64df0ec2-d4ea-41dc-a2e0-b29403231322,RET-004,Home Appliances,35a1fd85-4094-4d2f-bb0f-fc22807881da,Home Appliances under Retail & Consumer,2026-01-02T19:29:06.271261
+72b68d56-a2b5-4596-bbf2-a981955ecaa5,RET-004-01,Refrigerators,64df0ec2-d4ea-41dc-a2e0-b29403231322,Refrigerators under Home Appliances,2026-01-02T19:29:06.271662
+5aa38390-94c9-4c9e-a43d-f55c57267a5a,RET-004-02,Washing Machines,64df0ec2-d4ea-41dc-a2e0-b29403231322,Washing Machines under Home Appliances,2026-01-02T19:29:06.272301
+9d77743c-956b-4585-96c7-67dcc7c03ea2,RET-004-03,Microwaves,64df0ec2-d4ea-41dc-a2e0-b29403231322,Microwaves under Home Appliances,2026-01-02T19:29:06.272865
+11f5af87-7e4d-49cb-8373-8c8f74c5e9d1,RET-004-04,Air Purifiers,64df0ec2-d4ea-41dc-a2e0-b29403231322,Air Purifiers under Home Appliances,2026-01-02T19:29:06.273382
+4366c8de-4e5d-491f-a6fe-bbbf2cef430f,RET-005,Personal Care Products,35a1fd85-4094-4d2f-bb0f-fc22807881da,Personal Care Products under Retail & Consumer,2026-01-02T19:29:06.273830
+5d91ce76-90e3-4e2a-8b45-1bf0804bd6eb,RET-005-01,Soaps,4366c8de-4e5d-491f-a6fe-bbbf2cef430f,Soaps under Personal Care Products,2026-01-02T19:29:06.274278
+70625b6c-3eb7-44c2-bfd6-748d18edb8f6,RET-005-02,Shampoos,4366c8de-4e5d-491f-a6fe-bbbf2cef430f,Shampoos under Personal Care Products,2026-01-02T19:29:06.274676
+07e75d2e-d2f5-4b88-af03-79ef477a1ff7,RET-005-03,Toothpaste,4366c8de-4e5d-491f-a6fe-bbbf2cef430f,Toothpaste under Personal Care Products,2026-01-02T19:29:06.275104
+5f6b9275-e1db-4761-9f3c-982b33f2df2b,RET-005-04,Deodorants,4366c8de-4e5d-491f-a6fe-bbbf2cef430f,Deodorants under Personal Care Products,2026-01-02T19:29:06.275552
+ab21c693-a422-4a3b-9520-2cbdbba1d3fd,RET-006,Cosmetics & Beauty Products,35a1fd85-4094-4d2f-bb0f-fc22807881da,Cosmetics & Beauty Products under Retail & Consumer,2026-01-02T19:29:06.276012
+299a4054-1854-4b3c-955f-0b97f2534259,RET-006-01,Skincare,ab21c693-a422-4a3b-9520-2cbdbba1d3fd,Skincare under Cosmetics & Beauty Products,2026-01-02T19:29:06.276467
+850de52c-33f4-46bf-aafe-c69fb5e90f3f,RET-006-02,Makeup,ab21c693-a422-4a3b-9520-2cbdbba1d3fd,Makeup under Cosmetics & Beauty Products,2026-01-02T19:29:06.276909
+cf180382-6d87-4fdb-8247-8af72aa03da5,RET-006-03,Hair Care,ab21c693-a422-4a3b-9520-2cbdbba1d3fd,Hair Care under Cosmetics & Beauty Products,2026-01-02T19:29:06.277358
+a113d0a2-72bc-443b-b6e9-cd2dc1fa15b5,RET-006-04,Fragrances,ab21c693-a422-4a3b-9520-2cbdbba1d3fd,Fragrances under Cosmetics & Beauty Products,2026-01-02T19:29:06.277836
+e839f152-7b20-4059-8c41-34b55dc7f548,RET-007,Food & Beverages,35a1fd85-4094-4d2f-bb0f-fc22807881da,Food & Beverages under Retail & Consumer,2026-01-02T19:29:06.278339
+6bf75618-6c73-4d09-8eca-626a2884ffb8,RET-007-01,Snacks,e839f152-7b20-4059-8c41-34b55dc7f548,Snacks under Food & Beverages,2026-01-02T19:29:06.278812
+e4166d6f-c240-40de-9358-8492339df4c4,RET-007-02,Beverages,e839f152-7b20-4059-8c41-34b55dc7f548,Beverages under Food & Beverages,2026-01-02T19:29:06.279482
+af2e411f-e7e0-4f2b-a849-5fb073d3eafa,RET-007-03,Frozen Foods,e839f152-7b20-4059-8c41-34b55dc7f548,Frozen Foods under Food & Beverages,2026-01-02T19:29:06.283029
+e01db967-b9c5-4963-b33b-f7eeb2abc241,RET-007-04,Fresh Produce,e839f152-7b20-4059-8c41-34b55dc7f548,Fresh Produce under Food & Beverages,2026-01-02T19:29:06.283687
+3440cae7-9949-43f2-886c-64e87de5a1fd,RET-008,Frozen & Packaged Foods,35a1fd85-4094-4d2f-bb0f-fc22807881da,Frozen & Packaged Foods under Retail & Consumer,2026-01-02T19:29:06.284202
+822eb9f9-ca8d-44a7-b68f-26ddd4360b8e,RET-008-01,Frozen Meals,3440cae7-9949-43f2-886c-64e87de5a1fd,Frozen Meals under Frozen & Packaged Foods,2026-01-02T19:29:06.298102
+e480a56c-ae1d-4291-814d-0a10a2ae22da,RET-008-02,Ice Cream,3440cae7-9949-43f2-886c-64e87de5a1fd,Ice Cream under Frozen & Packaged Foods,2026-01-02T19:29:06.299694
+695e75d3-43f3-4ab4-ae3d-3997b1bed15a,RET-008-03,Frozen Vegetables,3440cae7-9949-43f2-886c-64e87de5a1fd,Frozen Vegetables under Frozen & Packaged Foods,2026-01-02T19:29:06.307952
+21291760-8e7e-4af2-b62c-609e91a47e05,RET-008-04,Packaged Snacks,3440cae7-9949-43f2-886c-64e87de5a1fd,Packaged Snacks under Frozen & Packaged Foods,2026-01-02T19:29:06.308382
+aeea6de5-f2f5-4a49-97c9-50ff7e372504,RET-009,Household Items,35a1fd85-4094-4d2f-bb0f-fc22807881da,Household Items under Retail & Consumer,2026-01-02T19:29:06.308805
+0c9e88cf-b572-469c-9b32-a810915f09fa,RET-009-01,Kitchenware,aeea6de5-f2f5-4a49-97c9-50ff7e372504,Kitchenware under Household Items,2026-01-02T19:29:06.309222
+92cbf45c-53df-4f6f-98bb-65d6de169dd4,RET-009-02,Bedding,aeea6de5-f2f5-4a49-97c9-50ff7e372504,Bedding under Household Items,2026-01-02T19:29:06.309641
+5a8dc416-98fd-4197-a7fe-4e0dd4d1ceed,RET-009-03,Towels,aeea6de5-f2f5-4a49-97c9-50ff7e372504,Towels under Household Items,2026-01-02T19:29:06.310071
+f7dfd899-3087-4e30-ae83-fa70c106f772,RET-009-04,Storage Solutions,aeea6de5-f2f5-4a49-97c9-50ff7e372504,Storage Solutions under Household Items,2026-01-02T19:29:06.310499
+b9994af1-92ae-4216-b1e9-be022398fd2d,RET-010,Gift & Promotional Items,35a1fd85-4094-4d2f-bb0f-fc22807881da,Gift & Promotional Items under Retail & Consumer,2026-01-02T19:29:06.310917
+98e0fd06-1a84-47ec-9910-7425298cc07c,RET-010-01,Corporate Gifts,b9994af1-92ae-4216-b1e9-be022398fd2d,Corporate Gifts under Gift & Promotional Items,2026-01-02T19:29:06.311365
+aefc068e-975b-4aad-b543-7d3ff456680c,RET-010-02,Promotional Items,b9994af1-92ae-4216-b1e9-be022398fd2d,Promotional Items under Gift & Promotional Items,2026-01-02T19:29:06.311991
+fbcee0c5-25be-4877-885c-0b05ebe25110,RET-010-03,Awards,b9994af1-92ae-4216-b1e9-be022398fd2d,Awards under Gift & Promotional Items,2026-01-02T19:29:06.312494
+29171016-ee49-4038-929c-35e8eea36c1f,RET-010-04,Branded Merchandise,b9994af1-92ae-4216-b1e9-be022398fd2d,Branded Merchandise under Gift & Promotional Items,2026-01-02T19:29:06.312905
+f5dc5c90-3c92-40e0-9806-04b181d5c7b0,SRV-001,Professional Services,d9a085f2-d904-465b-89fb-2d698f317493,Professional Services under Services & Operations,2026-01-02T19:29:06.313285
+e0d79326-bdc6-4220-8546-fae35f98994e,SRV-001-01,Legal Services,f5dc5c90-3c92-40e0-9806-04b181d5c7b0,Legal Services under Professional Services,2026-01-02T19:29:06.313661
+69ae246f-429a-403d-a91d-6b1b237a2b76,SRV-001-02,Accounting Services,f5dc5c90-3c92-40e0-9806-04b181d5c7b0,Accounting Services under Professional Services,2026-01-02T19:29:06.314037
+e0910df7-0133-42f1-b6e7-940c06c2312c,SRV-001-03,Consulting,f5dc5c90-3c92-40e0-9806-04b181d5c7b0,Consulting under Professional Services,2026-01-02T19:29:06.314412
+1941727c-737a-4481-abc4-a21139ea35ca,SRV-001-04,Audit Services,f5dc5c90-3c92-40e0-9806-04b181d5c7b0,Audit Services under Professional Services,2026-01-02T19:29:06.314790
+51014ea2-754c-4196-929a-f4f39bda428c,SRV-002,Consulting Services,d9a085f2-d904-465b-89fb-2d698f317493,Consulting Services under Services & Operations,2026-01-02T19:29:06.315168
+f547b981-c22f-4a78-876d-2087f4147d3e,SRV-002-01,Management Consulting,51014ea2-754c-4196-929a-f4f39bda428c,Management Consulting under Consulting Services,2026-01-02T19:29:06.315545
+d9e59640-1f74-4e6a-9118-f50c02ce579e,SRV-002-02,IT Consulting,51014ea2-754c-4196-929a-f4f39bda428c,IT Consulting under Consulting Services,2026-01-02T19:29:06.315923
+de50bbbd-c7cf-42a2-81a7-ec04010f8df3,SRV-002-03,Financial Consulting,51014ea2-754c-4196-929a-f4f39bda428c,Financial Consulting under Consulting Services,2026-01-02T19:29:06.316300
+cd723392-7afd-4363-ac2e-25b3761f5b22,SRV-002-04,HR Consulting,51014ea2-754c-4196-929a-f4f39bda428c,HR Consulting under Consulting Services,2026-01-02T19:29:06.316675
+f16102d4-c772-4762-a625-63006ad0919f,SRV-003,Marketing & Advertising Services,d9a085f2-d904-465b-89fb-2d698f317493,Marketing & Advertising Services under Services & Operations,2026-01-02T19:29:06.317050
+6a7fb411-cc3f-4527-ad15-54a747917ca3,SRV-003-01,Digital Marketing,f16102d4-c772-4762-a625-63006ad0919f,Digital Marketing under Marketing & Advertising Services,2026-01-02T19:29:06.317430
+516d90db-8c86-4fdc-b800-96e633e3caed,SRV-003-02,Print Advertising,f16102d4-c772-4762-a625-63006ad0919f,Print Advertising under Marketing & Advertising Services,2026-01-02T19:29:06.317809
+76c44459-0e41-4c77-9ab4-f5a18586fa1a,SRV-003-03,Event Marketing,f16102d4-c772-4762-a625-63006ad0919f,Event Marketing under Marketing & Advertising Services,2026-01-02T19:29:06.318287
+31bbb342-4578-4f53-bb38-4063ab9a2e79,SRV-003-04,Branding,f16102d4-c772-4762-a625-63006ad0919f,Branding under Marketing & Advertising Services,2026-01-02T19:29:06.318670
+409aea4d-8939-4e3a-b76d-948d943d12a5,SRV-004,Legal Services,d9a085f2-d904-465b-89fb-2d698f317493,Legal Services under Services & Operations,2026-01-02T19:29:06.319047
+72d6f7a8-7a1c-4791-a259-151dea16cd0e,SRV-004-01,Contract Review,409aea4d-8939-4e3a-b76d-948d943d12a5,Contract Review under Legal Services,2026-01-02T19:29:06.319423
+78941c87-d6af-4909-b8b0-07de24176379,SRV-004-02,Compliance,409aea4d-8939-4e3a-b76d-948d943d12a5,Compliance under Legal Services,2026-01-02T19:29:06.319801
+9e262190-0555-4130-8c8f-81dfe3851fd5,SRV-004-03,Litigation,409aea4d-8939-4e3a-b76d-948d943d12a5,Litigation under Legal Services,2026-01-02T19:29:06.320177
+6246c32d-985a-4482-b034-5f704bc4d779,SRV-004-04,Corporate Law,409aea4d-8939-4e3a-b76d-948d943d12a5,Corporate Law under Legal Services,2026-01-02T19:29:06.320553
+dff4b282-6a50-4e7e-803d-062e3be7affc,SRV-005,HR & Recruitment Services,d9a085f2-d904-465b-89fb-2d698f317493,HR & Recruitment Services under Services & Operations,2026-01-02T19:29:06.320929
+f603846b-df7d-4c2e-9d4e-10ca49f91167,SRV-005-01,Recruitment,dff4b282-6a50-4e7e-803d-062e3be7affc,Recruitment under HR & Recruitment Services,2026-01-02T19:29:06.321369
+440c5796-9a45-4f31-9461-0485e5b64d19,SRV-005-02,Training,dff4b282-6a50-4e7e-803d-062e3be7affc,Training under HR & Recruitment Services,2026-01-02T19:29:06.321773
+4c9e82eb-d5d6-4069-948e-76831825512b,SRV-005-03,Payroll Services,dff4b282-6a50-4e7e-803d-062e3be7affc,Payroll Services under HR & Recruitment Services,2026-01-02T19:29:06.322216
+68074d56-06e3-4e9f-81af-6b5a5625e968,SRV-005-04,Benefits Administration,dff4b282-6a50-4e7e-803d-062e3be7affc,Benefits Administration under HR & Recruitment Services,2026-01-02T19:29:06.322593
+1cf47449-961e-471d-8dcd-fcb07f79a64a,SRV-006,Training & Development,d9a085f2-d904-465b-89fb-2d698f317493,Training & Development under Services & Operations,2026-01-02T19:29:06.322970
+04a3c740-0b44-4876-95d1-e753061db5a3,SRV-006-01,Employee Training,1cf47449-961e-471d-8dcd-fcb07f79a64a,Employee Training under Training & Development,2026-01-02T19:29:06.323346
+a7329c55-0068-4efd-8c8a-0b9404a1193e,SRV-006-02,Certification Programs,1cf47449-961e-471d-8dcd-fcb07f79a64a,Certification Programs under Training & Development,2026-01-02T19:29:06.323723
+2941a497-c388-4c79-887d-147fa1c8de2a,SRV-006-03,Workshops,1cf47449-961e-471d-8dcd-fcb07f79a64a,Workshops under Training & Development,2026-01-02T19:29:06.324099
+e58e8492-4300-431f-a99c-62d3aa6b2a5e,SRV-006-04,E-Learning,1cf47449-961e-471d-8dcd-fcb07f79a64a,E-Learning under Training & Development,2026-01-02T19:29:06.324475
+b95da23d-2f2d-4e48-ad5b-fc6378b244a1,SRV-007,Event Management,d9a085f2-d904-465b-89fb-2d698f317493,Event Management under Services & Operations,2026-01-02T19:29:06.324850
+d6648374-1e4e-4029-adfe-a6cf9ef41242,SRV-007-01,Conference Planning,b95da23d-2f2d-4e48-ad5b-fc6378b244a1,Conference Planning under Event Management,2026-01-02T19:29:06.325225
+6cd1ba76-1ab1-476d-88af-778ef19f168e,SRV-007-02,Catering,b95da23d-2f2d-4e48-ad5b-fc6378b244a1,Catering under Event Management,2026-01-02T19:29:06.325600
+de9a302b-e97e-4268-9c89-9b63967f9175,SRV-007-03,Venue Booking,b95da23d-2f2d-4e48-ad5b-fc6378b244a1,Venue Booking under Event Management,2026-01-02T19:29:06.325977
+d4c20473-c58e-4198-a80f-81206ce169c2,SRV-007-04,Audio-Visual Services,b95da23d-2f2d-4e48-ad5b-fc6378b244a1,Audio-Visual Services under Event Management,2026-01-02T19:29:06.326352
+2b488ade-e81f-4bce-a00d-fe2ce0d1fdd4,SRV-008,Travel & Accommodation,d9a085f2-d904-465b-89fb-2d698f317493,Travel & Accommodation under Services & Operations,2026-01-02T19:29:06.326727
+a677c3cb-3c46-4bbf-bbd4-05b8ae8c25bb,SRV-008-01,Business Travel,2b488ade-e81f-4bce-a00d-fe2ce0d1fdd4,Business Travel under Travel & Accommodation,2026-01-02T19:29:06.327101
+8b902125-6626-4f49-858e-f4742cd546a2,SRV-008-02,Hotel Bookings,2b488ade-e81f-4bce-a00d-fe2ce0d1fdd4,Hotel Bookings under Travel & Accommodation,2026-01-02T19:29:06.327475
+d386d8b1-e8a7-4d2e-b985-22679b708a61,SRV-008-03,Car Rentals,2b488ade-e81f-4bce-a00d-fe2ce0d1fdd4,Car Rentals under Travel & Accommodation,2026-01-02T19:29:06.327850
+291c9229-57ce-4e8b-a3ec-318492eff037,SRV-008-04,Travel Management,2b488ade-e81f-4bce-a00d-fe2ce0d1fdd4,Travel Management under Travel & Accommodation,2026-01-02T19:29:06.328224
+0d36e3f0-dfa7-4a0a-8926-26ecf8d658b3,SRV-009,Facility Management Services,d9a085f2-d904-465b-89fb-2d698f317493,Facility Management Services under Services & Operations,2026-01-02T19:29:06.328599
+fc6ff2d8-d4cd-4ee2-870e-937a03be6bf2,SRV-009-01,Cleaning Services,0d36e3f0-dfa7-4a0a-8926-26ecf8d658b3,Cleaning Services under Facility Management Services,2026-01-02T19:29:06.328974
+c0cc2400-1f30-48f9-802a-d289250ac664,SRV-009-02,Maintenance,0d36e3f0-dfa7-4a0a-8926-26ecf8d658b3,Maintenance under Facility Management Services,2026-01-02T19:29:06.329349
+c18383ca-d45e-49be-a639-b1affe543032,SRV-009-03,Security Services,0d36e3f0-dfa7-4a0a-8926-26ecf8d658b3,Security Services under Facility Management Services,2026-01-02T19:29:06.329724
+4bec05e8-98fe-422a-858d-28a944179acd,SRV-009-04,Landscaping,0d36e3f0-dfa7-4a0a-8926-26ecf8d658b3,Landscaping under Facility Management Services,2026-01-02T19:29:06.330098
+4b352111-2b75-4bd5-8223-4c7335c48dce,SRV-010,IT Support Services,d9a085f2-d904-465b-89fb-2d698f317493,IT Support Services under Services & Operations,2026-01-02T19:29:06.330472
+51c7389e-c165-438f-b020-7629558b01b5,SRV-010-01,Help Desk,4b352111-2b75-4bd5-8223-4c7335c48dce,Help Desk under IT Support Services,2026-01-02T19:29:06.330846
+f9316a95-d593-4134-8d4c-67bace521831,SRV-010-02,Network Support,4b352111-2b75-4bd5-8223-4c7335c48dce,Network Support under IT Support Services,2026-01-02T19:29:06.331222
+4f2925f6-32d2-434c-8627-e54110c49c46,SRV-010-03,Software Support,4b352111-2b75-4bd5-8223-4c7335c48dce,Software Support under IT Support Services,2026-01-02T19:29:06.331596
+65374f09-fb03-4378-a9ed-bf5612ce29fe,SRV-010-04,Cloud Services,4b352111-2b75-4bd5-8223-4c7335c48dce,Cloud Services under IT Support Services,2026-01-02T19:29:06.331975
+13210465-35b5-4b2c-9931-f392188a295d,ENV-001,Renewable Energy Equipment,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Renewable Energy Equipment under Energy & Environment,2026-01-02T19:29:06.332350
+4ee1938a-887f-42ef-82cc-74fe30e4e1c4,ENV-001-01,Solar Panels,13210465-35b5-4b2c-9931-f392188a295d,Solar Panels under Renewable Energy Equipment,2026-01-02T19:29:06.332726
+e4b9893c-0be5-41de-9835-1426359e4481,ENV-001-02,Wind Turbines,13210465-35b5-4b2c-9931-f392188a295d,Wind Turbines under Renewable Energy Equipment,2026-01-02T19:29:06.333100
+6c50e27b-5c56-4d2b-b3f6-b7a48184d604,ENV-001-03,Hydroelectric Systems,13210465-35b5-4b2c-9931-f392188a295d,Hydroelectric Systems under Renewable Energy Equipment,2026-01-02T19:29:06.333474
+dcbcf0c7-9640-42d4-a20a-e04b083839c6,ENV-001-04,Geothermal Systems,13210465-35b5-4b2c-9931-f392188a295d,Geothermal Systems under Renewable Energy Equipment,2026-01-02T19:29:06.333849
+1fffb9d8-88b6-4b30-b85d-82095ab01ede,ENV-002,Solar Panels & Accessories,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Solar Panels & Accessories under Energy & Environment,2026-01-02T19:29:06.334227
+c1fede16-486b-41df-850c-4a3dc2ffd028,ENV-002-01,Solar Panels,1fffb9d8-88b6-4b30-b85d-82095ab01ede,Solar Panels under Solar Panels & Accessories,2026-01-02T19:29:06.334602
+876ef5ad-8f94-4504-8205-dcb63ffa3564,ENV-002-02,Inverters,1fffb9d8-88b6-4b30-b85d-82095ab01ede,Inverters under Solar Panels & Accessories,2026-01-02T19:29:06.334977
+e94b74c7-ede4-4326-8865-ccc6f9d736fd,ENV-002-03,Batteries,1fffb9d8-88b6-4b30-b85d-82095ab01ede,Batteries under Solar Panels & Accessories,2026-01-02T19:29:06.335351
+8e2c942c-db2b-4540-b9f6-122ea4b98b20,ENV-002-04,Mounting Systems,1fffb9d8-88b6-4b30-b85d-82095ab01ede,Mounting Systems under Solar Panels & Accessories,2026-01-02T19:29:06.335782
+b962ff02-1874-4638-8ba0-ad94fae6bcca,ENV-003,Energy Storage Systems,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Energy Storage Systems under Energy & Environment,2026-01-02T19:29:06.336161
+fba5c081-e16b-4e33-9f46-e4a5923ab5ea,ENV-003-01,Battery Banks,b962ff02-1874-4638-8ba0-ad94fae6bcca,Battery Banks under Energy Storage Systems,2026-01-02T19:29:06.336536
+a73e9d1f-c619-456c-9556-04d97260a4ed,ENV-003-02,Grid Storage,b962ff02-1874-4638-8ba0-ad94fae6bcca,Grid Storage under Energy Storage Systems,2026-01-02T19:29:06.336911
+a5ca2430-2238-4279-80dc-277ad8c8b119,ENV-003-03,Backup Batteries,b962ff02-1874-4638-8ba0-ad94fae6bcca,Backup Batteries under Energy Storage Systems,2026-01-02T19:29:06.337285
+f6c31910-2af5-4a6e-a1d6-dfdd68a8161e,ENV-003-04,Energy Management,b962ff02-1874-4638-8ba0-ad94fae6bcca,Energy Management under Energy Storage Systems,2026-01-02T19:29:06.337659
+d93a80eb-4795-4638-93b2-c7e0b3db8268,ENV-004,Power Generation Equipment,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Power Generation Equipment under Energy & Environment,2026-01-02T19:29:06.338034
+8d37f161-a2d8-4e6b-8553-614582119071,ENV-004-01,Generators,d93a80eb-4795-4638-93b2-c7e0b3db8268,Generators under Power Generation Equipment,2026-01-02T19:29:06.338410
+60fb96a1-b9e1-4338-9e91-065ec19d1819,ENV-004-02,Turbines,d93a80eb-4795-4638-93b2-c7e0b3db8268,Turbines under Power Generation Equipment,2026-01-02T19:29:06.338862
+d835ce8c-1266-49c5-a1e0-22ec213c042c,ENV-004-03,Power Plants,d93a80eb-4795-4638-93b2-c7e0b3db8268,Power Plants under Power Generation Equipment,2026-01-02T19:29:06.339240
+9079814a-014b-4cc4-94fc-87e1d604ea18,ENV-004-04,Backup Systems,d93a80eb-4795-4638-93b2-c7e0b3db8268,Backup Systems under Power Generation Equipment,2026-01-02T19:29:06.339615
+698329ef-36cd-44ba-9a8b-689222837f54,ENV-005,Electrical Distribution Systems,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Electrical Distribution Systems under Energy & Environment,2026-01-02T19:29:06.339991
+97d82f08-8a07-4f03-8e9d-7f08f22cbb92,ENV-005-01,Switchgear,698329ef-36cd-44ba-9a8b-689222837f54,Switchgear under Electrical Distribution Systems,2026-01-02T19:29:06.340366
+ba33c6ee-0933-4854-b91e-e1e1ecc6e81e,ENV-005-02,Transformers,698329ef-36cd-44ba-9a8b-689222837f54,Transformers under Electrical Distribution Systems,2026-01-02T19:29:06.340741
+67dd6507-8fdd-4077-8ab2-697d298c5d55,ENV-005-03,Distribution Panels,698329ef-36cd-44ba-9a8b-689222837f54,Distribution Panels under Electrical Distribution Systems,2026-01-02T19:29:06.341115
+27307f55-a894-4b18-888d-e2788dab89cd,ENV-005-04,Cables,698329ef-36cd-44ba-9a8b-689222837f54,Cables under Electrical Distribution Systems,2026-01-02T19:29:06.341491
+c86abfe3-97c5-45a1-93da-d1fbbe288f77,ENV-006,Environmental Monitoring Systems,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Environmental Monitoring Systems under Energy & Environment,2026-01-02T19:29:06.341865
+34229a1b-3924-4158-a8fc-3c65a1bf6dd0,ENV-006-01,Air Quality Monitors,c86abfe3-97c5-45a1-93da-d1fbbe288f77,Air Quality Monitors under Environmental Monitoring Systems,2026-01-02T19:29:06.342241
+cbd5d77c-dc43-46d7-a08b-a24a007bb185,ENV-006-02,Water Quality Sensors,c86abfe3-97c5-45a1-93da-d1fbbe288f77,Water Quality Sensors under Environmental Monitoring Systems,2026-01-02T19:29:06.342617
+69f52b07-89d6-422d-99fa-ea4ae694c7ce,ENV-006-03,Weather Stations,c86abfe3-97c5-45a1-93da-d1fbbe288f77,Weather Stations under Environmental Monitoring Systems,2026-01-02T19:29:06.342994
+87ca9084-d5dd-4c80-8562-8b3181cd6493,ENV-006-04,Data Loggers,c86abfe3-97c5-45a1-93da-d1fbbe288f77,Data Loggers under Environmental Monitoring Systems,2026-01-02T19:29:06.343370
+fdcbe719-5db0-4c13-a50b-06c41f513fbd,ENV-007,Pollution Control Equipment,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Pollution Control Equipment under Energy & Environment,2026-01-02T19:29:06.343747
+cbd7afd2-488e-4d1b-8d2e-42ab55867b9f,ENV-007-01,Air Filters,fdcbe719-5db0-4c13-a50b-06c41f513fbd,Air Filters under Pollution Control Equipment,2026-01-02T19:29:06.344124
+e8a1d0fe-3884-47cc-a1f5-dccde86f1069,ENV-007-02,Scrubbers,fdcbe719-5db0-4c13-a50b-06c41f513fbd,Scrubbers under Pollution Control Equipment,2026-01-02T19:29:06.344500
+b076353e-6f15-468e-b4d7-28beabb8aa3a,ENV-007-03,Waste Treatment,fdcbe719-5db0-4c13-a50b-06c41f513fbd,Waste Treatment under Pollution Control Equipment,2026-01-02T19:29:06.344875
+ecb6adc2-aead-43cf-beb6-03e899239aa8,ENV-007-04,Emission Controls,fdcbe719-5db0-4c13-a50b-06c41f513fbd,Emission Controls under Pollution Control Equipment,2026-01-02T19:29:06.345252
+ff0c9991-930c-413c-b1e6-3acb494c1a05,ENV-008,Recycling Equipment,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Recycling Equipment under Energy & Environment,2026-01-02T19:29:06.345628
+82eee788-79e5-4010-af0b-391802374d07,ENV-008-01,Recycling Bins,ff0c9991-930c-413c-b1e6-3acb494c1a05,Recycling Bins under Recycling Equipment,2026-01-02T19:29:06.346006
+e03747ad-1534-47c6-8164-908972ccc066,ENV-008-02,Sorting Systems,ff0c9991-930c-413c-b1e6-3acb494c1a05,Sorting Systems under Recycling Equipment,2026-01-02T19:29:06.346383
+52e83632-a441-41af-9c55-661520e6a507,ENV-008-03,Compactors,ff0c9991-930c-413c-b1e6-3acb494c1a05,Compactors under Recycling Equipment,2026-01-02T19:29:06.346761
+610695bc-c9ad-427e-b75a-dc79ac7115e2,ENV-008-04,Processing Equipment,ff0c9991-930c-413c-b1e6-3acb494c1a05,Processing Equipment under Recycling Equipment,2026-01-02T19:29:06.347137
+fc63c47c-814e-4e71-8802-08d0de5c22f9,ENV-009,Water Conservation Systems,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Water Conservation Systems under Energy & Environment,2026-01-02T19:29:06.347514
+f425a965-05a5-4fbf-b115-9797912c5b56,ENV-009-01,Water Meters,fc63c47c-814e-4e71-8802-08d0de5c22f9,Water Meters under Water Conservation Systems,2026-01-02T19:29:06.347891
+1f2efe94-d038-489a-b951-d639f5cd991b,ENV-009-02,Low-Flow Fixtures,fc63c47c-814e-4e71-8802-08d0de5c22f9,Low-Flow Fixtures under Water Conservation Systems,2026-01-02T19:29:06.348270
+cdff51bf-8f24-41ea-91d3-f7746f0e0e7e,ENV-009-03,Rainwater Harvesting,fc63c47c-814e-4e71-8802-08d0de5c22f9,Rainwater Harvesting under Water Conservation Systems,2026-01-02T19:29:06.348650
+4e4b28c1-3cd8-488a-aa7d-2df51dc5ab54,ENV-009-04,Leak Detection,fc63c47c-814e-4e71-8802-08d0de5c22f9,Leak Detection under Water Conservation Systems,2026-01-02T19:29:06.349028
+67084932-688d-4bba-bfc4-a1daf5f931b4,ENV-010,Green Building Materials,d73c864a-72b3-44cf-b748-fb0afeb6ae20,Green Building Materials under Energy & Environment,2026-01-02T19:29:06.349409
+a70f1aa5-8b02-4702-871e-6da1bfa4d4df,ENV-010-01,Eco-Friendly Insulation,67084932-688d-4bba-bfc4-a1daf5f931b4,Eco-Friendly Insulation under Green Building Materials,2026-01-02T19:29:06.349789
+f4bef6cb-2140-4392-b580-de2301e67e68,ENV-010-02,Sustainable Materials,67084932-688d-4bba-bfc4-a1daf5f931b4,Sustainable Materials under Green Building Materials,2026-01-02T19:29:06.350171
+4f197fa4-135a-4c7f-9c75-ef3ed1cfedd7,ENV-010-03,Energy-Efficient Windows,67084932-688d-4bba-bfc4-a1daf5f931b4,Energy-Efficient Windows under Green Building Materials,2026-01-02T19:29:06.350551
+53308481-e4b7-4fe0-9979-3037217c52ee,ENV-010-04,Solar Tiles,67084932-688d-4bba-bfc4-a1daf5f931b4,Solar Tiles under Green Building Materials,2026-01-02T19:29:06.350929
+ab31278a-758e-4522-847b-10110e6e48ac,SPC-001,AI & Automation Systems,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,AI & Automation Systems under Specialized & Emerging,2026-01-02T19:29:06.351304
+c0d44ca2-9110-447e-b80b-907413f9a7b4,SPC-001-01,AI Software,ab31278a-758e-4522-847b-10110e6e48ac,AI Software under AI & Automation Systems,2026-01-02T19:29:06.351679
+4b062449-e2c5-496a-b641-5bca1d2f6be7,SPC-001-02,Machine Learning Tools,ab31278a-758e-4522-847b-10110e6e48ac,Machine Learning Tools under AI & Automation Systems,2026-01-02T19:29:06.352053
+ce4ae854-535e-44af-bd6b-6066af7a1d51,SPC-001-03,Automation Platforms,ab31278a-758e-4522-847b-10110e6e48ac,Automation Platforms under AI & Automation Systems,2026-01-02T19:29:06.352428
+fbf6b050-3939-4c20-b8bc-e6fcb48a2629,SPC-001-04,AI Hardware,ab31278a-758e-4522-847b-10110e6e48ac,AI Hardware under AI & Automation Systems,2026-01-02T19:29:06.352847
+93fc8e83-9d47-4cd3-ba6f-73129f545ce4,SPC-002,Robotics & Drones,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,Robotics & Drones under Specialized & Emerging,2026-01-02T19:29:06.353226
+07f541fb-6a4e-4141-90d5-fb4cf54acd96,SPC-002-01,Industrial Robots,93fc8e83-9d47-4cd3-ba6f-73129f545ce4,Industrial Robots under Robotics & Drones,2026-01-02T19:29:06.353601
+b47b7b80-9b2c-428a-9a97-004db2703c14,SPC-002-02,Service Robots,93fc8e83-9d47-4cd3-ba6f-73129f545ce4,Service Robots under Robotics & Drones,2026-01-02T19:29:06.353977
+248f74f3-4600-4891-b92f-b3ac65819c71,SPC-002-03,Drones,93fc8e83-9d47-4cd3-ba6f-73129f545ce4,Drones under Robotics & Drones,2026-01-02T19:29:06.354354
+82b3c7b0-3dec-4e49-859b-5210f4dcc5bf,SPC-002-04,Robotic Components,93fc8e83-9d47-4cd3-ba6f-73129f545ce4,Robotic Components under Robotics & Drones,2026-01-02T19:29:06.354729
+096e3ced-c8b3-4e77-97ef-e987e8d269d9,SPC-003,IoT Devices,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,IoT Devices under Specialized & Emerging,2026-01-02T19:29:06.355104
+264d2a2a-a5bb-463d-9c4e-d3e47969c2c0,SPC-003-01,Smart Sensors,096e3ced-c8b3-4e77-97ef-e987e8d269d9,Smart Sensors under IoT Devices,2026-01-02T19:29:06.355566
+1ad58b33-786a-406c-979c-4a4b42a568ea,SPC-003-02,Connected Devices,096e3ced-c8b3-4e77-97ef-e987e8d269d9,Connected Devices under IoT Devices,2026-01-02T19:29:06.355969
+725454e1-c8f3-4b69-bd77-61cd95541eb5,SPC-003-03,IoT Gateways,096e3ced-c8b3-4e77-97ef-e987e8d269d9,IoT Gateways under IoT Devices,2026-01-02T19:29:06.356361
+39fa1db5-6538-4dc3-aa95-968fc8123ab2,SPC-003-04,Edge Computing,096e3ced-c8b3-4e77-97ef-e987e8d269d9,Edge Computing under IoT Devices,2026-01-02T19:29:06.356753
+fc8fed93-d73f-4da2-a8fa-673e18665c3c,SPC-004,Smart Building Systems,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,Smart Building Systems under Specialized & Emerging,2026-01-02T19:29:06.357141
+59d0cb1e-69a1-40b2-a958-16026e02dea8,SPC-004-01,Building Automation,fc8fed93-d73f-4da2-a8fa-673e18665c3c,Building Automation under Smart Building Systems,2026-01-02T19:29:06.357533
+639d11d9-c9ec-49e6-bbb7-83763cbae1a9,SPC-004-02,Smart HVAC,fc8fed93-d73f-4da2-a8fa-673e18665c3c,Smart HVAC under Smart Building Systems,2026-01-02T19:29:06.357926
+448187e7-3a5d-482a-9841-1d47a43e767f,SPC-004-03,Energy Management,fc8fed93-d73f-4da2-a8fa-673e18665c3c,Energy Management under Smart Building Systems,2026-01-02T19:29:06.358318
+7cc9a20f-5a5d-4ae1-afb3-34661990b42b,SPC-004-04,Occupancy Sensors,fc8fed93-d73f-4da2-a8fa-673e18665c3c,Occupancy Sensors under Smart Building Systems,2026-01-02T19:29:06.358709
+8592afd4-d6e0-4cb2-b224-4d3f63a9dab0,SPC-005,Cybersecurity Solutions,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,Cybersecurity Solutions under Specialized & Emerging,2026-01-02T19:29:06.359097
+717ec304-f338-4afb-b74c-600ac635b4fa,SPC-005-01,Firewalls,8592afd4-d6e0-4cb2-b224-4d3f63a9dab0,Firewalls under Cybersecurity Solutions,2026-01-02T19:29:06.359484
+2eae9d5f-4b19-4484-90a8-16e211d19d3a,SPC-005-02,Antivirus Software,8592afd4-d6e0-4cb2-b224-4d3f63a9dab0,Antivirus Software under Cybersecurity Solutions,2026-01-02T19:29:06.359871
+786ca4bf-bd35-4637-8d98-0c0d216e634a,SPC-005-03,Encryption Tools,8592afd4-d6e0-4cb2-b224-4d3f63a9dab0,Encryption Tools under Cybersecurity Solutions,2026-01-02T19:29:06.360257
+8c428013-4e98-41fe-b5ee-eb728f2eec9d,SPC-005-04,Security Services,8592afd4-d6e0-4cb2-b224-4d3f63a9dab0,Security Services under Cybersecurity Solutions,2026-01-02T19:29:06.360646
+ad9ec05f-facd-4e74-b624-8d89eaffdc13,SPC-006,Blockchain Services,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,Blockchain Services under Specialized & Emerging,2026-01-02T19:29:06.361036
+37010188-efa5-44f7-bd15-ee5a1cc2a052,SPC-006-01,Blockchain Platforms,ad9ec05f-facd-4e74-b624-8d89eaffdc13,Blockchain Platforms under Blockchain Services,2026-01-02T19:29:06.361424
+986c4126-5f5b-4c26-a6be-b2da5a3058d0,SPC-006-02,Cryptocurrency Services,ad9ec05f-facd-4e74-b624-8d89eaffdc13,Cryptocurrency Services under Blockchain Services,2026-01-02T19:29:06.361814
+6eff2513-ecab-4a75-b164-e6e62e434911,SPC-006-03,Smart Contracts,ad9ec05f-facd-4e74-b624-8d89eaffdc13,Smart Contracts under Blockchain Services,2026-01-02T19:29:06.362480
+dff8c2da-0ecd-4e47-8b6a-24b35a4d78c8,SPC-006-04,Consulting,ad9ec05f-facd-4e74-b624-8d89eaffdc13,Consulting under Blockchain Services,2026-01-02T19:29:06.362899
+2d1dbe4d-3fff-41e3-b1bc-44eec7240545,SPC-007,E-Commerce Platforms,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,E-Commerce Platforms under Specialized & Emerging,2026-01-02T19:29:06.363278
+f142163c-bbb1-48f0-81b8-469371998c24,SPC-007-01,Online Stores,2d1dbe4d-3fff-41e3-b1bc-44eec7240545,Online Stores under E-Commerce Platforms,2026-01-02T19:29:06.363655
+957bffae-58ce-462e-8401-f915026dceab,SPC-007-02,Payment Gateways,2d1dbe4d-3fff-41e3-b1bc-44eec7240545,Payment Gateways under E-Commerce Platforms,2026-01-02T19:29:06.364032
+b6870db7-484c-4f75-a3e5-9665aa041890,SPC-007-03,Shopping Carts,2d1dbe4d-3fff-41e3-b1bc-44eec7240545,Shopping Carts under E-Commerce Platforms,2026-01-02T19:29:06.364414
+31604145-4570-4e65-bc8c-2a26055b2cc7,SPC-007-04,Marketplace Services,2d1dbe4d-3fff-41e3-b1bc-44eec7240545,Marketplace Services under E-Commerce Platforms,2026-01-02T19:29:06.364793
+65b1a075-3dd8-472e-a152-eb4c287e9199,SPC-008,Payment Systems,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,Payment Systems under Specialized & Emerging,2026-01-02T19:29:06.365171
+922d9ef1-d374-42b9-877e-5696e619686a,SPC-008-01,POS Systems,65b1a075-3dd8-472e-a152-eb4c287e9199,POS Systems under Payment Systems,2026-01-02T19:29:06.365553
+a5017f64-0dd8-4e00-a04c-93a20d5972c4,SPC-008-02,Payment Processors,65b1a075-3dd8-472e-a152-eb4c287e9199,Payment Processors under Payment Systems,2026-01-02T19:29:06.365930
+6fd47173-b271-4841-aea8-4384b96dd70b,SPC-008-03,Mobile Payments,65b1a075-3dd8-472e-a152-eb4c287e9199,Mobile Payments under Payment Systems,2026-01-02T19:29:06.366306
+6e9b22af-0181-4b82-b1ff-22aeb19dcfb8,SPC-008-04,Card Readers,65b1a075-3dd8-472e-a152-eb4c287e9199,Card Readers under Payment Systems,2026-01-02T19:29:06.366682
+e33fe8ec-80d0-49df-8be7-91f0e1ce3012,SPC-009,FinTech Solutions,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,FinTech Solutions under Specialized & Emerging,2026-01-02T19:29:06.367057
+8693cee4-db34-441c-beb4-dd6443a6c9a5,SPC-009-01,Financial Software,e33fe8ec-80d0-49df-8be7-91f0e1ce3012,Financial Software under FinTech Solutions,2026-01-02T19:29:06.367433
+e5a24b14-41a1-4f78-a4fa-810c7c653ea5,SPC-009-02,Banking Solutions,e33fe8ec-80d0-49df-8be7-91f0e1ce3012,Banking Solutions under FinTech Solutions,2026-01-02T19:29:06.367808
+f70b5cae-e79f-4cc7-914f-8358c8d871b5,SPC-009-03,Accounting Software,e33fe8ec-80d0-49df-8be7-91f0e1ce3012,Accounting Software under FinTech Solutions,2026-01-02T19:29:06.368183
+979b49c7-53d1-4764-95bd-4eb114962e29,SPC-009-04,Payment Apps,e33fe8ec-80d0-49df-8be7-91f0e1ce3012,Payment Apps under FinTech Solutions,2026-01-02T19:29:06.368559
+ac0bf2c9-1138-4bcf-a427-809f1ca15c99,SPC-010,Business Intelligence & Analytics Tools,f6b8af6c-4a54-4d0b-994f-42e95d7c3bdd,Business Intelligence & Analytics Tools under Specialized & Emerging,2026-01-02T19:29:06.368935
+0f300dcb-9402-4458-a2f8-f289fd0c11d8,SPC-010-01,BI Software,ac0bf2c9-1138-4bcf-a427-809f1ca15c99,BI Software under Business Intelligence & Analytics Tools,2026-01-02T19:29:06.369312
+ab5a2786-76dc-4c03-90bc-33d9c71ad6cb,SPC-010-02,Data Analytics,ac0bf2c9-1138-4bcf-a427-809f1ca15c99,Data Analytics under Business Intelligence & Analytics Tools,2026-01-02T19:29:06.369688
+f89613bb-2204-4181-9847-bac9471bfaf8,SPC-010-03,Reporting Tools,ac0bf2c9-1138-4bcf-a427-809f1ca15c99,Reporting Tools under Business Intelligence & Analytics Tools,2026-01-02T19:29:06.370065
+69114701-b323-479b-b94a-302ec059999e,SPC-010-04,Dashboards,ac0bf2c9-1138-4bcf-a427-809f1ca15c99,Dashboards under Business Intelligence & Analytics Tools,2026-01-02T19:29:06.370443

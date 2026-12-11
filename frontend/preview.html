@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procurement Chatbot - Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 900px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.assistant .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #667eea;
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .send-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .send-button:active {
+            transform: translateY(0);
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #999;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .api-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .api-info strong {
+            color: #1976d2;
+        }
+
+        .endpoint {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Procurement Chatbot</h1>
+            <p>
+                <span class="status-indicator"></span>
+                Connected to API
+            </p>
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            <div class="api-info">
+                <strong>📡 API Endpoints Available:</strong><br>
+                <span class="endpoint">GET /api/health</span> - Health check<br>
+                <span class="endpoint">GET /api/metrics</span> - Prometheus metrics<br>
+                <span class="endpoint">WS /api/stream/ws</span> - WebSocket streaming<br>
+                <span class="endpoint">GET /docs</span> - Interactive API documentation
+            </div>
+
+            <div class="message assistant">
+                <div class="message-content">
+                    👋 Hello! I'm your Procurement Chatbot assistant. I can help you with:
+                    <br><br>
+                    • Querying procurement data from the database<br>
+                    • Calculating totals, averages, and forecasts<br>
+                    • Analyzing supplier performance<br>
+                    • Finding purchase orders and invoices<br>
+                    • Generating reports and insights
+                    <br><br>
+                    <strong>Try asking:</strong><br>
+                    "What's the total procurement spend?"<br>
+                    "Show me top suppliers by order count"<br>
+                    "Calculate average order value by department"
+                </div>
+            </div>
+
+            <div class="message user">
+                <div class="message-content">
+                    What's the total procurement spend?
+                </div>
+            </div>
+
+            <div class="message assistant">
+                <div class="message-content">
+                    Based on the database, the total procurement spend is <strong>$250,687,073.56</strong> across 10,000 purchase orders.
+                    <br><br>
+                    This includes purchases from 10,000 suppliers across 10,000 departments.
+                </div>
+            </div>
+
+            <div class="message user">
+                <div class="message-content">
+                    Show me top 5 suppliers by total spend
+                </div>
+            </div>
+
+            <div class="message assistant">
+                <div class="message-content">
+                    <strong>Top 5 Suppliers by Total Spend:</strong><br><br>
+                    1. Company 7469 Inc - $216,685.08 (6 orders)<br>
+                    2. Company 2643 Inc - $191,300.84 (6 orders)<br>
+                    3. Company 2846 Inc - $188,220.06 (6 orders)<br>
+                    4. Company 6362 Inc - $180,826.97 (5 orders)<br>
+                    5. Company 4249 Inc - $177,645.70 (6 orders)
+                </div>
+            </div>
+
+            <div class="message user">
+                <div class="message-content">
+                    What products are ordered most frequently?
+                </div>
+            </div>
+
+            <div class="message assistant">
+                <div class="message-content">
+                    <strong>Most Frequently Ordered Products:</strong><br><br>
+                    1. Monitor Pro 59 - 7 orders, 411 units<br>
+                    2. Monitor Elite 10 - 6 orders, 365 units<br>
+                    3. Paper Standard 79 - 6 orders, 185 units<br>
+                    4. Pen Standard 77 - 6 orders, 328 units<br>
+                    5. Laptop Elite 99 - 6 orders, 259 units
+                </div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    placeholder="Ask about procurement data, calculations, or forecasts..."
+                    onkeypress="if(event.key === 'Enter') sendMessage()"
+                >
+                <button class="send-button" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+
+            // Show typing indicator
+            const typingId = addTypingIndicator();
+
+            // Simulate API call (replace with actual API call)
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                addMessage('This is a preview. Connect to the actual API at http://localhost:8000 to get real responses from your procurement database.', 'assistant');
+            }, 1500);
+        }
+
+        function addMessage(text, type) {
+            const container = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const container = document.getElementById('chatContainer');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message assistant';
+            typingDiv.id = 'typing-indicator';
+            typingDiv.innerHTML = `
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(typingDiv);
+            container.scrollTop = container.scrollHeight;
+            return 'typing-indicator';
+        }
+
+        function removeTypingIndicator(id) {
+            const indicator = document.getElementById(id);
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        // Auto-scroll to bottom
+        const chatContainer = document.getElementById('chatContainer');
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    </script>
+</body>
+</html>
+

@@ -1,96 +1,99 @@
 """
 Application configuration.
+
+All settings come from environment variables (or backend/.env for local dev).
+Field names map to env vars case-insensitively, e.g. `openai_api_key` <- OPENAI_API_KEY.
 """
-import os
+from functools import lru_cache
 from pathlib import Path
+from typing import List, Optional
+
+import structlog
 from pydantic_settings import BaseSettings
-from pydantic import Field
-from typing import Optional
 
 from .cache_config import CacheConfig
 
+logger = structlog.get_logger(__name__)
+
 
 def _find_env_file() -> str:
-    """Find .env file in common locations. Returns empty string if not found."""
-    # Try multiple possible locations
-    possible_paths = [
-        Path(".env"),  # Current directory (works in Docker if mounted at /app/.env)
-        Path(__file__).parent.parent.parent / ".env",  # backend/.env (local dev)
-        Path(__file__).parent.parent.parent.parent / "backend" / ".env",  # From project root
+    """Find a .env file for local dev. Returns "" when none exists (Docker passes real env vars)."""
+    candidates = [
+        Path(".env"),                                   # cwd (Docker mounts /app/.env)
+        Path(__file__).resolve().parents[2] / ".env",   # backend/.env
     ]
-    
-    for env_path in possible_paths:
-        try:
-            if env_path.exists() and env_path.is_file():
-                return str(env_path.resolve())
-        except (OSError, ValueError):
-            continue
-    
-    # If not found, return empty string
-    # Pydantic will then rely on environment variables (which are loaded by docker-compose env_file)
+    for path in candidates:
+        if path.is_file():
+            return str(path.resolve())
     return ""
 
 
 class Settings(BaseSettings):
     """Application settings."""
-    
-    # Application
+
     app_name: str = "Procurement Chatbot"
     debug: bool = False
-    
-    # API
     api_host: str = "0.0.0.0"
     api_port: int = 8000
-    
+
     # LLM
-    openai_api_key: str = Field(default="", env="OPENAI_API_KEY", validation_alias="OPENAI_API_KEY")
-    llm_model: str = Field(default="gpt-4", env="LLM_MODEL")
-    embedding_model: str = Field(default="text-embedding-3-small", env="EMBEDDING_MODEL")
-    
-    # OpenAI Model Selection
-    openai_sql_model: str = Field(default="gpt-4o", env="OPENAI_SQL_MODEL")
-    openai_format_model: str = Field(default="gpt-4o-mini", env="OPENAI_FORMAT_MODEL")
-    
-    # Database
+    openai_api_key: str = ""
+    openai_sql_model: str = "gpt-4o"
+    openai_format_model: str = "gpt-4o-mini"
+    openai_model: str = "gpt-4"                 # model Vanna uses (OPENAI_MODEL)
+    embedding_model: str = "text-embedding-3-small"
+
+    # Database. DATABASE_URL wins; the parts are only used to build a URL when it is unset.
     database_url: str = ""
-    database_host: Optional[str] = Field(default=None, env="DATABASE_HOST")
-    database_port: Optional[int] = Field(default=5432, env="DATABASE_PORT")
-    database_name: Optional[str] = Field(default="procurement_db", env="DATABASE_NAME")
-    database_user: Optional[str] = Field(default="procurement_user", env="DATABASE_USER")
-    database_password: Optional[str] = Field(default="procurement_pass", env="DATABASE_PASSWORD")
-    
-    # Vanna Configuration
-    vanna_chromadb_path: Optional[str] = Field(default=None, env="VANNA_CHROMADB_PATH")
-    openai_model: Optional[str] = Field(default="gpt-4", env="OPENAI_MODEL")
-    
-    # Cache (uses CacheConfig)
-    cache: Optional[CacheConfig] = None
-    
+    database_host: str = "postgres"
+    database_port: int = 5432
+    database_name: str = "procurement_db"
+    database_user: str = "procurement_user"
+    database_password: str = "procurement_pass"
+    # Hard cap for any LLM-generated query, in milliseconds
+    sql_statement_timeout_ms: int = 20000
+
+    # Vanna
+    vanna_chromadb_path: Optional[str] = None
+
+    # HTTP / auth
+    cors_origins: str = "http://localhost:3001,http://127.0.0.1:3001"
+    cookie_secure: bool = False                 # set true when served over HTTPS
+    session_expiry_hours: int = 24
+
+    # Dashboard: the seeded demo data covers 2025
+    dashboard_year: int = 2025
+
     model_config = {
-        # In Docker: env_file directive loads vars into environment automatically
-        # For local dev: try to find .env file, but environment variables take priority
         "env_file": _find_env_file(),
         "case_sensitive": False,
-        "extra": "ignore"  # Ignore extra fields from environment variables
+        "extra": "ignore",
     }
 
+    @property
+    def resolved_database_url(self) -> str:
+        if self.database_url:
+            return self.database_url
+        return (
+            f"postgresql://{self.database_user}:{self.database_password}"
+            f"@{self.database_host}:{self.database_port}/{self.database_name}"
+        )
 
+    @property
+    def cors_origin_list(self) -> List[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip() and o.strip() != "*"]
+
+    @property
+    def cache(self) -> CacheConfig:
+        return CacheConfig()
+
+
+@lru_cache
 def get_settings() -> Settings:
-    """Get application settings."""
+    """Load settings once per process."""
     settings = Settings()
-    settings.cache = CacheConfig()
-    
-    # Debug: Log if API key is loaded (without exposing the key)
     if settings.openai_api_key:
-        import structlog
-        logger = structlog.get_logger(__name__)
-        logger.info("openai_api_key_loaded", key_length=len(settings.openai_api_key), key_prefix=settings.openai_api_key[:7] + "..." if len(settings.openai_api_key) > 7 else "too_short")
+        logger.info("openai_api_key_loaded", key_length=len(settings.openai_api_key))
     else:
-        import structlog
-        logger = structlog.get_logger(__name__)
-        logger.warning("openai_api_key_not_loaded", 
-                     env_var_exists="OPENAI_API_KEY" in os.environ,
-                     env_var_length=len(os.environ.get("OPENAI_API_KEY", "")) if "OPENAI_API_KEY" in os.environ else 0)
-    
+        logger.warning("openai_api_key_not_loaded")
     return settings
-

@@ -2,13 +2,12 @@
 User management API routes (Admin only).
 """
 from fastapi import APIRouter, Request, HTTPException, status, Depends, Query
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from typing import Optional, List
 import structlog
 from uuid import UUID
 
-from app.api.middleware.auth_middleware import require_auth
-from app.api.middleware.permissions import require_permission, require_role
+from app.api.middleware.permissions import require_permission
 from app.services.user_service import UserService
 from app.services.rbac_service import RBACService
 
@@ -19,9 +18,9 @@ router = APIRouter(prefix="/api/users", tags=["users"])
 
 # Request/Response Models
 class CreateUserRequest(BaseModel):
-    username: str
+    username: str = Field(min_length=3, max_length=100)
     email: EmailStr
-    password: str
+    password: str = Field(min_length=8, max_length=128)
     role_id: UUID
     full_name: Optional[str] = None
 
@@ -32,7 +31,7 @@ class UpdateUserRequest(BaseModel):
     full_name: Optional[str] = None
     role_id: Optional[UUID] = None
     is_active: Optional[bool] = None
-    password: Optional[str] = None
+    password: Optional[str] = Field(default=None, min_length=8, max_length=128)
 
 
 class UserResponse(BaseModel):
@@ -217,7 +216,14 @@ async def update_user(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="User not found"
             )
-        
+
+        # A password change or deactivation must end the user's existing sessions
+        if request.password is not None or request.is_active is False:
+            await user_service.auth_service.revoke_all_user_sessions(user_id)
+
+        # UPDATE ... RETURNING has no role_name; re-read the joined row
+        updated_user = await user_service.get_user_by_id(user_id) or updated_user
+
         logger.info("user_updated", user_id=str(user_id), updated_by=str(user["user_id"]))
         
         return UserResponse(

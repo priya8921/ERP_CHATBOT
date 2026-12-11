@@ -2,14 +2,13 @@
 Authentication API routes.
 """
 from fastapi import APIRouter, Request, Response, HTTPException, status, Depends
-from fastapi.responses import JSONResponse
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 from typing import Optional
 import structlog
-from uuid import UUID
 
-from app.api.middleware.auth_middleware import require_auth, get_current_user
-from app.services.auth_service import AuthService
+from app.api.middleware.auth_middleware import require_auth
+from app.core.config import get_settings
+from app.services.auth_service import AuthService, SESSION_COOKIE_NAME, SESSION_EXPIRY_HOURS
 from app.services.user_service import UserService
 from app.services.rbac_service import RBACService
 
@@ -17,8 +16,9 @@ logger = structlog.get_logger(__name__)
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
-SESSION_COOKIE_NAME = "session_token"
-SESSION_EXPIRY_HOURS = 24
+# Hash of a random throwaway password, used to equalise login timing
+_DUMMY_HASH = AuthService.hash_password("not-a-real-password-placeholder")
+
 
 
 # Request/Response Models
@@ -92,30 +92,29 @@ async def login(
     auth_service = get_auth_service(http_request)
     user_service = get_user_service(http_request)
     
-    # Get user by username
+    invalid = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Invalid username or password"
+    )
+
     user = await user_service.get_user_by_username(request.username)
     if not user:
+        # Burn a bcrypt verify anyway so response time doesn't reveal unknown usernames
+        auth_service.verify_password(request.password, _DUMMY_HASH)
         logger.warning("login_failed_user_not_found", username=request.username)
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid username or password"
-        )
-    
-    # Check if user is active
+        raise invalid
+
+    # Password first: account state is only revealed to someone who knows the password
+    password_hash = user.get("password_hash")
+    if not password_hash or not auth_service.verify_password(request.password, password_hash):
+        logger.warning("login_failed_invalid_password", username=request.username)
+        raise invalid
+
     if not user.get("is_active"):
         logger.warning("login_failed_inactive_user", username=request.username)
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="User account is inactive"
-        )
-    
-    # Verify password
-    password_hash = user.get("password_hash")
-    if not password_hash or not auth_service.verify_password(request.password, password_hash):
-        logger.warning("login_failed_invalid_password", username=request.username)
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid username or password"
         )
     
     # Create session
@@ -141,7 +140,7 @@ async def login(
         value=session_token,
         max_age=SESSION_EXPIRY_HOURS * 3600,
         httponly=True,
-        secure=False,  # Set to True in production with HTTPS
+        secure=get_settings().cookie_secure,
         samesite="lax"
     )
     
@@ -174,6 +173,7 @@ async def logout(
     response.delete_cookie(
         key=SESSION_COOKIE_NAME,
         httponly=True,
+        secure=get_settings().cookie_secure,
         samesite="lax"
     )
     

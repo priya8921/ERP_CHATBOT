@@ -3,61 +3,50 @@ Dashboard API endpoints for metrics display.
 """
 from fastapi import APIRouter, HTTPException, Request, Query, Depends
 from typing import Optional
-from datetime import datetime, timedelta
+from datetime import datetime
 import json
 import structlog
 import asyncio
 import asyncpg
 from redis.asyncio import Redis
 
-from app.services.metrics_calculator import MetricsCalculator, MetricsCalculationError
-from app.core.config import CacheConfig, get_settings
+from app.services.metrics_calculator import MetricsCalculator
+from app.core.config import get_settings
 from app.api.middleware.permissions import require_permission
-from app.core.exceptions import DatabaseConnectionError, DatabaseQueryError
+from app.core.exceptions import DatabaseConnectionError
 from app.services.error_recovery import retry_with_backoff
-from uuid import UUID
-from typing import Any
+from app.core.ids import normalize_user_id
 
 logger = structlog.get_logger(__name__)
 
 
-def normalize_user_id(user_id_value: Any) -> Optional[UUID]:
-    """Convert user_id to Python UUID, handling both string and asyncpg UUID objects."""
-    if user_id_value is None:
-        return None
-    # Check if it's already a Python UUID
-    if isinstance(user_id_value, UUID):
-        return user_id_value
-    # Handle string UUIDs
-    if isinstance(user_id_value, str):
-        return UUID(user_id_value)
-    # Handle asyncpg UUID objects - check for asyncpg UUID type
-    # asyncpg UUID objects are from asyncpg.pgproto.pgproto.UUID
-    try:
-        # Check if it's an asyncpg UUID by checking the module name
-        type_name = type(user_id_value).__module__ + '.' + type(user_id_value).__name__
-        if 'asyncpg' in type_name.lower():
-            # Use the hex property if available (safest method)
-            if hasattr(user_id_value, 'hex'):
-                return UUID(hex=user_id_value.hex)
-            # Fallback: use bytes if available
-            if hasattr(user_id_value, 'bytes'):
-                return UUID(bytes=user_id_value.bytes)
-            # Last resort: convert via repr then parse (avoid .replace() calls)
-            uuid_repr = repr(user_id_value)
-            # Extract UUID string from repr if it's in a format like UUID('...')
-            if 'UUID' in uuid_repr and '(' in uuid_repr:
-                # Try to extract the UUID string
-                import re
-                match = re.search(r"['\"]([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})['\"]", uuid_repr, re.IGNORECASE)
-                if match:
-                    return UUID(match.group(1))
-        # For any other UUID-like object, try direct string conversion (avoid f-strings)
-        uuid_str = str(user_id_value)
-        return UUID(uuid_str)
-    except (ValueError, AttributeError, TypeError) as e:
-        logger.warning("failed_to_normalize_user_id", user_id_type=type(user_id_value).__name__, error=str(e))
-        return None
+async def _data_access(request: Request, user: dict) -> tuple[bool, bool]:
+    """Return (can_see_procurement, can_see_sales) for the current user."""
+    rbac_service = getattr(request.app.state, "rbac_service", None)
+    user_id = normalize_user_id(user.get("user_id")) if user else None
+    if not (rbac_service and user_id):
+        return False, False
+    return (
+        await rbac_service.check_data_access(user_id, "procurement"),
+        await rbac_service.check_data_access(user_id, "sales"),
+    )
+
+
+def _filter_metrics_for_user(metrics: dict, can_procurement: bool, can_sales: bool) -> dict:
+    """Zero out the metrics the user may not see. Never mutates the cached dict."""
+    descriptions = metrics.get("calculation_description", {}) or {}
+    visible = {
+        "total_spend": can_procurement,
+        "total_savings": can_procurement,
+        "total_sales": can_sales,
+    }
+    filtered = dict(metrics)
+    for key, allowed in visible.items():
+        if not allowed:
+            filtered[key] = 0
+    filtered["calculation_description"] = {k: v for k, v in descriptions.items() if visible.get(k, True)}
+    return filtered
+
 
 router = APIRouter()
 
@@ -178,161 +167,52 @@ async def get_dashboard_metrics(
     user: dict = Depends(require_permission("view_dashboard"))
 ):
     """
-    Get dashboard metrics for current year (2025).
-    Returns cached metrics from Redis if available, otherwise calculates on-demand.
-    Includes retry logic and validation to prevent caching error results.
-    Role-based filtering: sales_manager sees only sales, procurement_manager sees only procurement, admin sees all.
-    
-    Returns:
-        {
-            "total_spend": float,
-            "total_savings": float,
-            "total_sales": float,
-            "year": int,
-            "last_updated": "ISO datetime",
-            "calculation_description": {...}
-        }
+    Dashboard headline metrics for the configured dashboard year.
+
+    The full (unfiltered) metrics are cached in Redis under one key; role filtering is
+    applied per request after the cache read, so a cached entry can never leak data to
+    a user without access, and one user's filtered view is never served to another.
     """
-    try:
-        # Get database pool from app state
-        db_pool = getattr(request.app.state, 'db_pool', None)
-        if not db_pool:
-            raise HTTPException(status_code=503, detail="Database connection not available")
-        
-        # Get RBAC service to check user role
-        rbac_service = getattr(request.app.state, 'rbac_service', None)
-        user_id = normalize_user_id(user.get("user_id")) if user else None
-        
-        # Determine which metrics user can see
-        is_admin = await rbac_service.is_admin(user_id) if rbac_service and user_id else False
-        is_sales_manager = await rbac_service.is_sales_manager(user_id) if rbac_service and user_id else False
-        is_procurement_manager = await rbac_service.is_procurement_manager(user_id) if rbac_service and user_id else False
-        
-        # Check database health before proceeding
+    db_pool = getattr(request.app.state, "db_pool", None)
+    if not db_pool:
+        raise HTTPException(status_code=503, detail="Database connection not available")
+
+    can_procurement, can_sales = await _data_access(request, user)
+    redis_client: Optional[Redis] = getattr(request.app.state, "redis", None)
+    year = get_settings().dashboard_year
+    cache_key = f"dashboard:metrics:{year}"
+
+    metrics = None
+    if redis_client:
+        try:
+            cached = await redis_client.get(cache_key)
+            if cached:
+                metrics = json.loads(cached)
+                logger.info("dashboard_metrics_cache_hit", year=year)
+        except Exception as e:
+            logger.warning("dashboard_metrics_cache_read_error", error=str(e))
+
+    if metrics is None:
         if not await check_database_health(db_pool):
             raise HTTPException(
                 status_code=503,
                 detail="Database is temporarily unavailable. Please try again in a moment."
             )
-        
-        # Get Redis client
-        cache_config = CacheConfig()
-        redis_client: Optional[Redis] = None
         try:
-            redis_client = Redis.from_url(cache_config.get_redis_url())
-            await redis_client.ping()
+            metrics = await calculate_metrics_with_retry(MetricsCalculator(db_pool), year)
         except Exception as e:
-            logger.warning("redis_not_available", error=str(e))
-            redis_client = None
-        
-        # Use 2025 as the default year for dashboard metrics
-        # This ensures consistent reporting even if system date is different
-        year = 2025
-        year_key = f"{year}"
-        
-        # Try to get from cache first
-        if redis_client:
+            logger.error("dashboard_metrics_calculation_failed", error=str(e), year=year, exc_info=True)
+            raise HTTPException(status_code=503, detail="Failed to calculate dashboard metrics")
+
+        # Only cache results that look legitimate (all-zero with existing data = calc error)
+        if redis_client and await validate_metrics_result(metrics, db_pool, metrics.get("year", year)):
             try:
-                cached_metrics = await redis_client.get(f"dashboard:metrics:{year_key}")
-                if cached_metrics:
-                    metrics = json.loads(cached_metrics)
-                    logger.info("dashboard_metrics_cache_hit", year_key=year_key)
-                    return metrics
-            except Exception as e:
-                logger.warning("dashboard_metrics_cache_read_error", error=str(e))
-        
-        # Cache miss - calculate on-demand with retry logic
-        logger.info("dashboard_metrics_cache_miss", year_key=year_key)
-        metrics_calculator = MetricsCalculator(db_pool)
-        
-        try:
-            metrics = await calculate_metrics_with_retry(metrics_calculator, year)
-        except (DatabaseConnectionError, DatabaseQueryError, MetricsCalculationError) as e:
-            logger.error(
-                "dashboard_metrics_calculation_failed",
-                error=str(e),
-                year=year,
-                exc_info=True
-            )
-            # Don't cache errors - return error response
-            raise HTTPException(
-                status_code=503,
-                detail=f"Failed to calculate dashboard metrics: {str(e)}"
-            )
-        except Exception as e:
-            logger.error(
-                "dashboard_metrics_unexpected_error",
-                error=str(e),
-                year=year,
-                exc_info=True
-            )
-            raise HTTPException(
-                status_code=500,
-                detail=f"Unexpected error calculating dashboard metrics: {str(e)}"
-            )
-        
-        # Filter metrics based on user role
-        if not is_admin:
-            if is_sales_manager:
-                # Sales manager: only sales metrics
-                metrics = {
-                    "total_sales": metrics.get("total_sales", 0),
-                    "total_spend": 0,
-                    "total_savings": 0,
-                    "year": metrics.get("year", year),
-                    "last_updated": metrics.get("last_updated"),
-                    "calculation_description": {
-                        "total_sales": metrics.get("calculation_description", {}).get("total_sales", {})
-                    }
-                }
-            elif is_procurement_manager:
-                # Procurement manager: only procurement metrics
-                metrics = {
-                    "total_spend": metrics.get("total_spend", 0),
-                    "total_savings": metrics.get("total_savings", 0),
-                    "total_sales": 0,
-                    "year": metrics.get("year", year),
-                    "last_updated": metrics.get("last_updated"),
-                    "calculation_description": {
-                        "total_spend": metrics.get("calculation_description", {}).get("total_spend", {}),
-                        "total_savings": metrics.get("calculation_description", {}).get("total_savings", {})
-                    }
-                }
-        
-        # Validate metrics before caching (prevent caching error results)
-        # Use the actual year from metrics (may have been changed by fallback logic)
-        actual_year = metrics.get("year", year)
-        if not await validate_metrics_result(metrics, db_pool, actual_year):
-            logger.warning(
-                "dashboard_metrics_validation_failed",
-                requested_year=year,
-                actual_year=actual_year,
-                metrics=metrics,
-                message="Metrics failed validation - not caching"
-            )
-            # Return metrics but don't cache (will recalculate on next request)
-            return metrics
-        
-        # Cache the result if Redis is available and metrics are valid
-        if redis_client:
-            try:
-                ttl_seconds = 365 * 24 * 60 * 60  # 1 year
-                await redis_client.setex(
-                    f"dashboard:metrics:{year_key}",
-                    ttl_seconds,
-                    json.dumps(metrics)
-                )
-                logger.info("dashboard_metrics_cached_on_demand", year_key=year_key)
+                await redis_client.setex(cache_key, 365 * 24 * 60 * 60, json.dumps(metrics))
+                logger.info("dashboard_metrics_cached_on_demand", year=year)
             except Exception as e:
                 logger.warning("dashboard_metrics_cache_write_error", error=str(e))
-        
-        return metrics
-        
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error("get_dashboard_metrics_error", error=str(e), exc_info=True)
-        raise HTTPException(status_code=500, detail=f"Failed to retrieve dashboard metrics: {str(e)}")
+
+    return _filter_metrics_for_user(metrics, can_procurement, can_sales)
 
 
 @router.get("/spend-details")
@@ -713,20 +593,20 @@ async def get_savings_details(
         if not db_pool:
             raise HTTPException(status_code=503, detail="Database connection not available")
         
+        # Savings are derived from procurement data (previously unchecked)
+        can_procurement, _ = await _data_access(request, user)
+        if not can_procurement:
+            raise HTTPException(
+                status_code=403,
+                detail="Access denied: You do not have permission to view procurement savings."
+            )
+
         # Use provided year or current year
         if year is None:
             year = datetime.now().year
-        
-        # Get Redis client for caching
-        cache_config = CacheConfig()
-        redis_client: Optional[Redis] = None
-        try:
-            redis_client = Redis.from_url(cache_config.get_redis_url())
-            await redis_client.ping()
-        except Exception as e:
-            logger.warning("redis_not_available_savings", error=str(e))
-            redis_client = None
-        
+
+        redis_client: Optional[Redis] = getattr(request.app.state, "redis", None)
+
         # Try to get from cache first
         cache_key = f"dashboard:savings-details:{year}"
         if redis_client:

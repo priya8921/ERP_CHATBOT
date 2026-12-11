@@ -5,8 +5,13 @@ Run this script after running the migration to create the first admin user.
 """
 import asyncio
 import os
+import secrets
 import sys
+from pathlib import Path
+
 import asyncpg
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app.services.auth_service import AuthService
 from app.services.user_service import UserService
 
@@ -18,9 +23,8 @@ async def init_admin_user():
         "postgresql://procurement_user:procurement_pass@localhost:5434/procurement_db"
     )
     
-    # Get admin password from environment or use default
-    # Default password is "admin123" - change this in production!
-    admin_password = os.getenv("DEFAULT_ADMIN_PASSWORD", "admin123")
+    # Use DEFAULT_ADMIN_PASSWORD if set; otherwise generate a strong one-time password
+    admin_password = os.getenv("DEFAULT_ADMIN_PASSWORD") or secrets.token_urlsafe(16)
     admin_username = os.getenv("DEFAULT_ADMIN_USERNAME", "admin")
     admin_email = os.getenv("DEFAULT_ADMIN_EMAIL", "admin@analytra.com")
     admin_full_name = os.getenv("DEFAULT_ADMIN_FULL_NAME", "Administrator")

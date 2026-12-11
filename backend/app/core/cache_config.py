@@ -25,8 +25,8 @@ class CacheConfig(BaseSettings):
     redis_socket_connect_timeout: int = Field(default=5, env="REDIS_SOCKET_CONNECT_TIMEOUT")
     
     # Semantic cache settings
-    semantic_similarity_threshold: float = Field(default=0.85, env="SEMANTIC_SIMILARITY_THRESHOLD")
-    semantic_cache_index_name: str = Field(default="llm_cache_idx", env="SEMANTIC_CACHE_INDEX_NAME")
+    semantic_similarity_threshold: float = Field(default=0.95, env="SEMANTIC_SIMILARITY_THRESHOLD")
+    semantic_cache_index_name: str = Field(default="llm_cache_v2_idx", env="SEMANTIC_CACHE_INDEX_NAME")
     embedding_dimension: int = Field(default=1536, env="EMBEDDING_DIMENSION")  # OpenAI default
     
     # TTL settings (in seconds)

@@ -1,10 +1,28 @@
+# Secrets / local env (templates are committed as *.example)
 .env
 .env.*
 !.env.example
-node_modules/
+backend/.env*
+!backend/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
 venv/
 .venv/
-__pycache__/
-.DS_Store
+.pytest_cache/
+
+# Node
+node_modules/
 dist/
 build/
+
+# Test / run output
+test_results_*.json
+*.log
+
+# Editor / tool state
+.DS_Store
+.vscode/
+.idea/
+.serena/

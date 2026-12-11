@@ -18,6 +18,7 @@ from app.core.config import get_settings
 from app.core.exceptions import SQLGenerationError, SQLValidationError, UnauthorizedAccessError
 from app.services.cache.semantic_cache import SemanticCache
 from app.services.schema_cache import get_schema_cache
+from app.services.sql_safety import fetch_readonly, validate_readonly_sql
 
 logger = structlog.get_logger(__name__)
 
@@ -438,14 +439,17 @@ class TextToSQLService:
             }
         """
         
-        # Check cache first (optimized - parallel embedding generation)
-        if self.cache:
+        # Semantic cache. Follow-up questions ("what about last year?") depend on the
+        # conversation, so they are never served from cache. Entries are partitioned
+        # by role scope so SQL generated for one role is not reused for another.
+        use_cache = bool(self.cache) and not (context or {}).get("previous_queries")
+        cache_context = {"scope": await self._cache_scope(user_id, rbac_service)}
+        embedding: List[float] = []
+        if use_cache:
             try:
-                # Generate embedding for cache lookup (with aggressive caching)
                 embedding = await self._get_embedding(user_query)
                 if embedding:
-                    # Parallel cache check and SQL generation prep
-                    cached_result = await self.cache.get(embedding, context)
+                    cached_result = await self.cache.get(embedding, cache_context)
                     if cached_result:
                         logger.info("sql_cache_hit", query=user_query[:50])
                         # Parse cached response if it's a string
@@ -545,28 +549,42 @@ Respond with ONLY valid JSON containing 'sql', 'explanation', and 'estimated_row
             result['tokens_used'] = response.usage.total_tokens
             result['model'] = self.model
             
-            # Cache the result
-            if self.cache:
+            if use_cache:
                 try:
-                    embedding = await self._get_embedding(user_query)
-                    await self.cache.set(
-                        query_text=user_query,
-                        query_embedding=embedding,
-                        response=json.dumps(result),
-                        context=context,
-                        query_type=result['query_type']
-                    )
+                    embedding = embedding or await self._get_embedding(user_query)
+                    if embedding:
+                        await self.cache.set(
+                            query_text=user_query,
+                            query_embedding=embedding,
+                            response=json.dumps(result),
+                            context=cache_context,
+                            query_type=result['query_type']
+                        )
                 except Exception as e:
                     logger.warning("cache_set_error", error=str(e))
-            
+
             return result
-            
+
         except json.JSONDecodeError as e:
             raise SQLGenerationError(f"Failed to parse JSON response: {str(e)}", query=user_query)
+        except SQLValidationError:
+            raise
         except Exception as e:
             logger.error("sql_generation_error", error=str(e), query=user_query[:50], exc_info=True)
             raise SQLGenerationError(f"SQL generation failed: {str(e)}", query=user_query)
-    
+
+    @staticmethod
+    async def _cache_scope(user_id: Optional[UUID], rbac_service: Optional[Any]) -> str:
+        """Cache partition key: users with the same table access share cached SQL."""
+        if not (user_id and rbac_service):
+            return "anonymous"
+        try:
+            if await rbac_service.is_admin(user_id):
+                return "admin"
+            return ",".join(sorted(await rbac_service.get_accessible_tables(user_id)))
+        except Exception:
+            return f"user:{user_id}"
+
     async def _get_embedding(self, text: str) -> List[float]:
         """Get embedding for text (with aggressive caching via Redis)"""
         # Check embedding cache first (24-hour TTL - embeddings are deterministic)
@@ -680,74 +698,8 @@ Respond with ONLY valid JSON containing 'sql', 'explanation', and 'estimated_row
             return 'general'
     
     def _validate_sql(self, sql: str) -> str:
-        """
-        Validate SQL for safety and correctness
-        
-        Returns:
-            Validated and cleaned SQL
-        """
-        if not sql or not isinstance(sql, str):
-            raise SQLValidationError("SQL query is empty or invalid", sql=sql)
-        
-        sql_upper = sql.upper().strip()
-        
-        # Must be a SELECT statement
-        if not sql_upper.startswith('SELECT'):
-            raise SQLValidationError("Only SELECT queries are allowed", sql=sql)
-        
-        # Block dangerous operations
-        dangerous_keywords = [
-            'DROP', 'DELETE', 'TRUNCATE', 'ALTER', 'CREATE',
-            'INSERT', 'UPDATE', 'REPLACE', 'MERGE', 'GRANT',
-            'REVOKE', 'EXEC', 'EXECUTE', 'CALL'
-        ]
-        
-        for keyword in dangerous_keywords:
-            if f' {keyword} ' in f' {sql_upper} ' or sql_upper.startswith(keyword):
-                raise SQLValidationError(f"Dangerous SQL keyword detected: {keyword}", sql=sql)
-        
-        # Prevent multiple statements (SQL injection protection)
-        if sql.count(';') > 1:
-            raise SQLValidationError("Multiple SQL statements not allowed", sql=sql)
-        
-        # Remove trailing semicolon if present
-        sql = sql.rstrip(';').strip()
-        
-        # Must have FROM clause
-        if ' FROM ' not in sql_upper:
-            raise SQLValidationError("Query must include FROM clause", sql=sql)
-        
-        # Ensure LIMIT clause is present to prevent timeouts (safety measure)
-        # Check if LIMIT exists in the query (handles subqueries, CTEs, UNIONs carefully)
-        DEFAULT_LIMIT = 100
-        MAX_LIMIT = 1000
-        
-        # Check for LIMIT in main query (not in subqueries)
-        # Simple check: if LIMIT is not present at the end, add it
-        # This is a safety measure - LLM should add it, but we ensure it's there
-        if ' LIMIT ' not in sql_upper:
-            # Check if it's a simple query (no UNION, CTE, or complex subqueries)
-            # For safety, add LIMIT to simple queries
-            has_union = ' UNION ' in sql_upper
-            has_cte = sql_upper.startswith('WITH ')
-            has_complex_subquery = sql_upper.count('SELECT') > 1
-            
-            # Only auto-add LIMIT for simple queries to avoid syntax errors
-            if not (has_union or has_cte or has_complex_subquery):
-                sql = f"{sql.rstrip()} LIMIT {DEFAULT_LIMIT}"
-                logger.debug("auto_added_limit", limit=DEFAULT_LIMIT)
-        else:
-            # Validate LIMIT value is reasonable
-            import re
-            limit_match = re.search(r'LIMIT\s+(\d+)', sql_upper)
-            if limit_match:
-                limit_value = int(limit_match.group(1))
-                if limit_value > MAX_LIMIT:
-                    # Replace with max limit (use original sql, not sql_upper)
-                    sql = re.sub(r'LIMIT\s+\d+', f'LIMIT {MAX_LIMIT}', sql, flags=re.IGNORECASE)
-                    logger.warning("limit_exceeded_max", original=limit_value, capped=MAX_LIMIT)
-        
-        return sql
+        """Validate generated SQL (single read-only SELECT over allowed tables)."""
+        return validate_readonly_sql(sql)
 
 
 # ==========================================
@@ -1738,29 +1690,18 @@ class OpenAIQueryProcessor:
             step_start = datetime.now()
             validation_sub_actions = []
             
-            # Check for dangerous operations
-            dangerous_keywords = ['DROP', 'DELETE', 'TRUNCATE', 'ALTER', 'CREATE', 'INSERT', 'UPDATE']
-            has_dangerous = any(keyword in sql_query.upper() for keyword in dangerous_keywords)
+            # Enforce read-only, allowed-tables-only SQL (raises SQLValidationError).
+            # Re-run here too because cached SQL skips generate_sql's validation.
+            sql_query = validate_readonly_sql(sql_query)
             validation_sub_actions.append({
-                "action_name": "Check for dangerous operations",
-                "file_path": file_path,
-                "function_name": "process_query",
-                "line_number": line_number,
-                "result": "No dangerous operations detected" if not has_dangerous else "Warning: Dangerous operation detected",
-                "duration_ms": 0.5
+                "action_name": "Check read-only SQL and allowed tables",
+                "file_path": "backend/app/services/sql_safety.py",
+                "function_name": "validate_readonly_sql",
+                "line_number": None,
+                "result": "Single read-only SELECT over allowed tables",
+                "duration_ms": round((datetime.now() - step_start).total_seconds() * 1000, 2)
             })
-            
-            # Basic validation
-            if not sql_query.strip().upper().startswith('SELECT'):
-                validation_sub_actions.append({
-                    "action_name": "Validate query type",
-                    "file_path": file_path,
-                    "function_name": "process_query",
-                    "line_number": line_number,
-                    "result": "Only SELECT queries allowed",
-                    "duration_ms": 0.3
-                })
-            
+
             # Role-based access validation
             if user_id and self.query_validator:
                 try:
@@ -1808,56 +1749,24 @@ class OpenAIQueryProcessor:
             step_start = datetime.now()
             exec_sub_actions = []
             
-            if not cached:  # If cached, we might skip execution
-                exec_sub_actions.append({
-                    "action_name": "Acquire database connection",
-                    "file_path": file_path,
-                    "function_name": "process_query",
-                    "line_number": line_number,
-                    "result": "Connection acquired from pool",
-                    "duration_ms": 2.1
-                })
-                
-                async with self.db_pool.acquire() as conn:
-                    exec_sub_start = datetime.now()
-                    # Execute with optimized timeout and connection reuse
-                    # Use prepared statements for better performance on repeated queries
-                    results = await asyncio.wait_for(
-                        conn.fetch(sql_query),
-                        timeout=20.0  # Reduced from 30 to 20 seconds for faster failure
-                    )
-                    fetch_duration = (datetime.now() - exec_sub_start).total_seconds() * 1000
-                    
-                    exec_sub_actions.append({
-                        "action_name": "Execute SQL query",
-                        "file_path": "asyncpg/pool.py",
-                        "function_name": "fetch",
-                        "line_number": None,
-                        "result": f"Query executed, {len(results)} rows returned",
-                        "duration_ms": fetch_duration * 0.9
-                    })
-                    
-                    # Convert to list of dicts
-                    results_list = [dict(row) for row in results]
-                    
-                    exec_sub_actions.append({
-                        "action_name": "Convert results to dict format",
-                        "file_path": file_path,
-                        "function_name": "process_query",
-                        "line_number": line_number,
-                        "result": f"Converted {len(results_list)} rows to dictionaries",
-                        "duration_ms": fetch_duration * 0.1
-                    })
-            else:
-                results_list = []  # Cached response doesn't need new execution
-                exec_sub_actions.append({
-                    "action_name": "Skip execution (cached)",
-                    "file_path": file_path,
-                    "function_name": "process_query",
-                    "line_number": line_number,
-                    "result": "Using cached results",
-                    "duration_ms": 0.1
-                })
+            # The semantic cache stores generated SQL, not result rows, so the query
+            # always runs (previously a cache hit returned an empty result set).
+            exec_sub_start = datetime.now()
+            results_list = await fetch_readonly(
+                self.db_pool,
+                sql_query,
+                timeout_ms=settings.sql_statement_timeout_ms,
+            )
+            fetch_duration = (datetime.now() - exec_sub_start).total_seconds() * 1000
+            exec_sub_actions.append({
+                "action_name": "Execute SQL in read-only transaction",
+                "file_path": "backend/app/services/sql_safety.py",
+                "function_name": "fetch_readonly",
+                "line_number": None,
+                "result": f"Query executed, {len(results_list)} rows returned"
+                          + (" (SQL reused from semantic cache)" if cached else ""),
+                "duration_ms": fetch_duration
+            })
             
             exec_duration = (datetime.now() - step_start).total_seconds() * 1000
             chain_of_thought.append({
@@ -2045,6 +1954,14 @@ class OpenAIQueryProcessor:
             error_response["chain_of_thought"] = chain_of_thought
             return error_response
         
+        except (asyncio.TimeoutError, asyncpg.QueryCanceledError):
+            logger.error("query_timeout")
+            return self._error_response(
+                "Your query took too long to execute. Try narrowing your search.",
+                "Query execution timeout",
+                "timeout_error"
+            )
+        
         except asyncpg.PostgresError as e:
             # Log the actual SQL that failed
             sql_for_logging = sql_query[:500] if 'sql_query' in locals() else 'SQL not available'
@@ -2074,14 +1991,6 @@ class OpenAIQueryProcessor:
                 str(e),  # Use the error message from UnauthorizedAccessError
                 str(e),
                 "unauthorized_access"
-            )
-        
-        except asyncio.TimeoutError:
-            logger.error("query_timeout")
-            return self._error_response(
-                "Your query took too long to execute. Try narrowing your search.",
-                "Query execution timeout",
-                "timeout_error"
             )
         
         except Exception as e:

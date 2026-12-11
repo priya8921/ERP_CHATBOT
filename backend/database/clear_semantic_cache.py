@@ -19,9 +19,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 try:
     from redis.asyncio import Redis
-    from redis.commands.search.indexDefinition import IndexDefinition, IndexType
-    from redis.commands.search.field import VectorField, TextField, NumericField
     from app.core.cache_config import CacheConfig
+    from app.services.cache.semantic_cache import SemanticCache
 except ImportError as e:
     print(f"Error: Could not import required modules: {e}")
     print("Make sure you're running from the backend directory and dependencies are installed.")
@@ -37,7 +36,7 @@ async def get_redis_client(config: Optional[CacheConfig] = None) -> Redis:
     return Redis.from_url(redis_url, decode_responses=False)
 
 
-async def get_cache_stats(redis_client: Redis, index_name: str = "llm_cache_idx") -> dict:
+async def get_cache_stats(redis_client: Redis, index_name: str = "llm_cache_v2_idx") -> dict:
     """Get statistics about the semantic cache."""
     stats = {
         "index_exists": False,
@@ -70,7 +69,7 @@ async def get_cache_stats(redis_client: Redis, index_name: str = "llm_cache_idx"
 
 async def clear_semantic_cache(
     redis_client: Optional[Redis] = None,
-    index_name: str = "llm_cache_idx",
+    index_name: str = "llm_cache_v2_idx",
     dry_run: bool = False,
     recreate_index: bool = True
 ) -> bool:
@@ -162,26 +161,9 @@ async def clear_semantic_cache(
         if recreate_index:
             print(f"\n🔧 Step 3: Recreating RediSearch index...")
             try:
-                schema = (
-                    VectorField(
-                        "embedding",
-                        "FLAT",
-                        {
-                            "TYPE": "FLOAT32",
-                            "DIM": 1536,  # OpenAI embedding dimension
-                            "DISTANCE_METRIC": "COSINE"
-                        }
-                    ),
-                    TextField("query_text"),
-                    TextField("response"),
-                    TextField("metadata"),
-                    NumericField("created_at"),
-                    NumericField("ttl"),
-                )
-                
-                definition = IndexDefinition(prefix=["cache:llm:"], index_type=IndexType.HASH)
-                ft = redis_client.ft(index_name)
-                await ft.create_index(fields=schema, definition=definition)
+                # Same schema the app uses, so the two can never drift apart
+                cache = SemanticCache(redis_client, index_name=index_name)
+                await cache._ensure_index()
                 print(f"   ✅ Recreated index: {index_name}")
             except Exception as e:
                 print(f"   ⚠️  Warning: Could not recreate index: {e}")
@@ -234,8 +216,8 @@ Examples:
     parser.add_argument(
         "--index-name",
         type=str,
-        default="llm_cache_idx",
-        help="Name of the RediSearch index (default: llm_cache_idx)"
+        default="llm_cache_v2_idx",
+        help="Name of the RediSearch index (default: llm_cache_v2_idx)"
     )
     
     parser.add_argument(

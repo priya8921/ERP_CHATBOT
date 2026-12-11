@@ -4,10 +4,9 @@ Updated Chat Endpoint - Replaces Hardcoded Logic
 Uses OpenAI Text-to-SQL for intelligent query processing.
 """
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import JSONResponse
+import asyncio
 from typing import Optional
-from uuid import UUID
-import os
+
 import asyncpg
 from datetime import datetime
 import structlog
@@ -20,9 +19,11 @@ from app.models.schemas import (
     FeedbackRequest
 )
 from app.services.text_to_sql import OpenAIQueryProcessor
-from app.services.vanna_processor import VannaQueryProcessor
+from app.services.vanna_processor import VANNA_AVAILABLE, VannaQueryProcessor
 from app.services.cache.semantic_cache import SemanticCache
+from app.core.cache_config import CacheConfig
 from app.core.config import get_settings
+from app.core.ids import normalize_user_id
 from app.core.exceptions import SQLGenerationError, SQLValidationError, UnauthorizedAccessError
 from app.core.metrics import (
     query_duration,
@@ -30,158 +31,111 @@ from app.core.metrics import (
     cache_hits as cache_hits_total,
     llm_tokens_used as llm_tokens_total
 )
-from app.core.logging_config import get_correlation_id, set_correlation_id
 from app.api.middleware.permissions import require_permission
-from typing import Any
 
 logger = structlog.get_logger(__name__)
 
 
-def normalize_user_id(user_id_value: Any) -> Optional[UUID]:
-    """Convert user_id to Python UUID, handling both string and asyncpg UUID objects."""
-    if user_id_value is None:
-        return None
-    # Check if it's already a Python UUID
-    if isinstance(user_id_value, UUID):
-        return user_id_value
-    # Handle string UUIDs
-    if isinstance(user_id_value, str):
-        return UUID(user_id_value)
-    # Handle asyncpg UUID objects - check for asyncpg UUID type
-    # asyncpg UUID objects are from asyncpg.pgproto.pgproto.UUID
-    try:
-        # Check if it's an asyncpg UUID by checking the module name
-        type_name = type(user_id_value).__module__ + '.' + type(user_id_value).__name__
-        if 'asyncpg' in type_name.lower():
-            # Use the hex property if available (safest method)
-            if hasattr(user_id_value, 'hex'):
-                return UUID(hex=user_id_value.hex)
-            # Fallback: use bytes if available
-            if hasattr(user_id_value, 'bytes'):
-                return UUID(bytes=user_id_value.bytes)
-            # Last resort: convert via repr then parse (avoid .replace() calls)
-            uuid_repr = repr(user_id_value)
-            # Extract UUID string from repr if it's in a format like UUID('...')
-            if 'UUID' in uuid_repr and '(' in uuid_repr:
-                # Try to extract the UUID string
-                import re
-                match = re.search(r"['\"]([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})['\"]", uuid_repr, re.IGNORECASE)
-                if match:
-                    return UUID(match.group(1))
-        # For any other UUID-like object, try direct string conversion (avoid f-strings)
-        uuid_str = str(user_id_value)
-        return UUID(uuid_str)
-    except (ValueError, AttributeError, TypeError) as e:
-        logger.warning("failed_to_normalize_user_id", user_id_type=type(user_id_value).__name__, error=str(e))
-        return None
-
 router = APIRouter(prefix="/api/chat", tags=["chat"])
 
 # ==========================================
-# DEPENDENCY: DATABASE POOL
+# DEPENDENCIES
 # ==========================================
+# Processors are expensive to build (OpenAI clients, Vanna + ChromaDB), so each is
+# created once per process and kept on app.state. Routes list the auth dependency
+# first so unauthenticated requests are rejected before any of this runs.
+
+_processor_lock = asyncio.Lock()
+
 
 async def get_db_pool(request: Request) -> asyncpg.Pool:
     """Get database connection pool from app state"""
-    if not hasattr(request.app.state, 'db_pool') or request.app.state.db_pool is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Database connection pool not available"
-        )
-    return request.app.state.db_pool
+    pool = getattr(request.app.state, "db_pool", None)
+    if pool is None:
+        raise HTTPException(status_code=503, detail="Database connection pool not available")
+    return pool
 
-# ==========================================
-# DEPENDENCY: QUERY PROCESSOR
-# ==========================================
+
+def _semantic_cache(request: Request) -> Optional[SemanticCache]:
+    redis_client = getattr(request.app.state, "redis", None)
+    if redis_client is None:
+        return None
+    cache_config = CacheConfig()
+    return SemanticCache(
+        redis_client=redis_client,
+        similarity_threshold=cache_config.semantic_similarity_threshold,
+        default_ttl=cache_config.get_ttl_map().get("sql", 1800),
+        index_name=cache_config.semantic_cache_index_name,
+    )
+
 
 async def get_query_processor(
     request: Request,
-    db_pool: asyncpg.Pool = Depends(get_db_pool)
+    db_pool: asyncpg.Pool = Depends(get_db_pool),
 ) -> OpenAIQueryProcessor:
-    """Get initialized query processor (fallback to OpenAIQueryProcessor)"""
+    """Shared OpenAI text-to-SQL processor (also the fallback for Vanna)."""
+    processor = getattr(request.app.state, "query_processor", None)
+    if processor is not None:
+        return processor
+
     settings = get_settings()
-    
-    # Initialize cache (if Redis is available)
-    cache = None
-    try:
-        from app.core.cache_config import CacheConfig
-        from redis.asyncio import Redis
-        cache_config = CacheConfig()
-        redis_client = Redis.from_url(cache_config.get_redis_url())
-        cache = SemanticCache(
-            redis_client=redis_client,
-            similarity_threshold=cache_config.semantic_similarity_threshold,
-            default_ttl=cache_config.get_ttl_map().get('general', 3600)
-        )
-        logger.info("semantic_cache_initialized")
-    except Exception as e:
-        logger.warning("cache_initialization_failed", error=str(e))
-        cache = None
-    
     if not settings.openai_api_key:
         raise HTTPException(
             status_code=503,
             detail="OpenAI API key not configured. Please set OPENAI_API_KEY in environment variables."
         )
-    
-    # Get RBAC service and query validator from app state
-    rbac_service = getattr(request.app.state, 'rbac_service', None) if request else None
-    query_validator = getattr(request.app.state, 'query_validator', None) if request else None
-    
-    return OpenAIQueryProcessor(
-        db_pool=db_pool,
-        openai_api_key=settings.openai_api_key,
-        cache=cache,
-        rbac_service=rbac_service,
-        query_validator=query_validator
-    )
+
+    async with _processor_lock:
+        processor = getattr(request.app.state, "query_processor", None)
+        if processor is None:
+            processor = OpenAIQueryProcessor(
+                db_pool=db_pool,
+                openai_api_key=settings.openai_api_key,
+                cache=_semantic_cache(request),
+                rbac_service=getattr(request.app.state, "rbac_service", None),
+                query_validator=getattr(request.app.state, "query_validator", None),
+            )
+            request.app.state.query_processor = processor
+            logger.info("query_processor_initialized")
+    return processor
 
 
 async def get_vanna_processor(
     request: Request,
-    db_pool: asyncpg.Pool = Depends(get_db_pool)
+    db_pool: asyncpg.Pool = Depends(get_db_pool),
 ) -> Optional[VannaQueryProcessor]:
-    """Get Vanna query processor (simplified - 1 LLM call)"""
+    """Shared Vanna processor, or None if Vanna is unavailable (falls back to OpenAI)."""
+    state = request.app.state
+    if getattr(state, "vanna_init_done", False):
+        return getattr(state, "vanna_processor", None)
+
     settings = get_settings()
-    
-    if not settings.openai_api_key:
-        logger.warning("openai_api_key_not_set", message="Vanna processor requires OpenAI API key")
-        return None
-    
-    # Check if Vanna is available
-    try:
-        # Vanna 2.0 uses legacy imports
-        from vanna.legacy.openai import OpenAI_Chat
-        from vanna.legacy.chromadb import ChromaDB_VectorStore
-        import vanna
-    except ImportError:
-        logger.warning("vanna_not_available", message="Vanna packages not installed. Install: pip install vanna chromadb")
-        return None
-    
-    # Get database URI
-    import os
-    database_url = os.getenv("DATABASE_URL", "postgresql://procurement_user:procurement_pass@postgres:5432/procurement_db")
-    
-    # Get ChromaDB path from config
-    chromadb_path = getattr(settings, 'vanna_chromadb_path', None)
-    
-    # Get RBAC service and query validator from app state
-    rbac_service = getattr(request.app.state, 'rbac_service', None) if request else None
-    query_validator = getattr(request.app.state, 'query_validator', None) if request else None
-    
-    try:
-        vanna_processor = VannaQueryProcessor(
-            db_pool=db_pool,
-            db_uri=database_url,
-            chromadb_path=chromadb_path,
-            rbac_service=rbac_service,
-            query_validator=query_validator
-        )
-        logger.info("vanna_processor_initialized")
-        return vanna_processor
-    except Exception as e:
-        logger.error("vanna_processor_initialization_failed", error=str(e), exc_info=True)
-        return None
+    async with _processor_lock:
+        if getattr(state, "vanna_init_done", False):
+            return getattr(state, "vanna_processor", None)
+
+        processor = None
+        if not settings.openai_api_key:
+            logger.warning("openai_api_key_not_set", message="Vanna processor requires OpenAI API key")
+        elif not VANNA_AVAILABLE:
+            logger.warning("vanna_not_available", message="Install: pip install vanna chromadb")
+        else:
+            try:
+                processor = await asyncio.to_thread(
+                    VannaQueryProcessor,
+                    db_pool=db_pool,
+                    db_uri=settings.resolved_database_url,
+                    chromadb_path=settings.vanna_chromadb_path,
+                    rbac_service=getattr(state, "rbac_service", None),
+                    query_validator=getattr(state, "query_validator", None),
+                )
+                logger.info("vanna_processor_initialized")
+            except Exception as e:
+                logger.error("vanna_processor_initialization_failed", error=str(e), exc_info=True)
+
+        state.vanna_processor = processor
+        state.vanna_init_done = True
+    return processor
 
 # ==========================================
 # MAIN QUERY ENDPOINT
@@ -191,9 +145,9 @@ async def get_vanna_processor(
 async def process_query(
     request: QueryRequest,
     http_request: Request,
+    user: dict = Depends(require_permission("query_data")),
     processor: OpenAIQueryProcessor = Depends(get_query_processor),
     vanna_processor: Optional[VannaQueryProcessor] = Depends(get_vanna_processor),
-    user: dict = Depends(require_permission("query_data"))
 ):
     """
     Process natural language query using Vanna (simplified - 1 LLM call).
@@ -393,14 +347,9 @@ async def process_query(
             exc_info=True
         )
         
-        query_total.labels(
-            query_type='unknown',
-            status='error',
-            cached='false'
-        ).inc()
+        query_total.labels(query_type='unknown', status='error').inc()
         
-        # Return error in consistent format
-        error_message = str(e) if str(e) else "An unexpected error occurred processing your query. Please try again."
+        error_message = "An unexpected error occurred processing your query. Please try again."
         
         raise HTTPException(
             status_code=500,
@@ -479,8 +428,8 @@ async def get_query_examples():
 @router.post("/validate", response_model=ValidationResponse)
 async def validate_query(
     request: QueryRequest,
+    user: dict = Depends(require_permission("query_data")),
     processor: OpenAIQueryProcessor = Depends(get_query_processor),
-    user: dict = Depends(require_permission("query_data"))
 ):
     """
     Validate a query without executing it
@@ -492,7 +441,9 @@ async def validate_query(
         # Generate SQL but don't execute
         sql_result = await processor.text_to_sql.generate_sql(
             user_query=request.query,
-            context=request.context
+            context=request.context,
+            user_id=normalize_user_id(user.get("user_id")),
+            rbac_service=processor.rbac_service,
         )
         
         return ValidationResponse(
@@ -505,9 +456,10 @@ async def validate_query(
     
     except Exception as e:
         logger.error("query_validation_error", error=str(e), exc_info=True)
+        message = e.message if isinstance(e, (SQLGenerationError, SQLValidationError)) else "Query validation failed"
         return ValidationResponse(
             valid=False,
-            error=str(e),
+            error=message,
             error_type=type(e).__name__
         )
 
@@ -528,7 +480,7 @@ async def get_query_history(
     
     TODO: Implement with actual storage (Redis/PostgreSQL)
     """
-    from app.models.schemas import QueryHistoryResponse, QueryHistoryItem
+    from app.models.schemas import QueryHistoryResponse
     
     # Placeholder - implement with actual storage
     return QueryHistoryResponse(

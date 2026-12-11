@@ -1,17 +1,16 @@
 """
 Authentication service for user authentication and session management.
 """
-import os
 import secrets
 import structlog
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional, List
 from uuid import UUID
 import asyncpg
 from passlib.context import CryptContext
 from redis.asyncio import Redis
 
-from app.core.config import CacheConfig
+from app.core.config import get_settings
 
 logger = structlog.get_logger(__name__)
 
@@ -20,8 +19,7 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto", bcrypt__rounds
 
 # Session configuration
 SESSION_COOKIE_NAME = "session_token"
-SESSION_EXPIRY_HOURS = int(os.getenv("SESSION_EXPIRY_HOURS", "24"))
-SECRET_KEY = os.getenv("SECRET_KEY", secrets.token_urlsafe(32))
+SESSION_EXPIRY_HOURS = get_settings().session_expiry_hours
 
 
 class AuthService:
@@ -30,7 +28,6 @@ class AuthService:
     def __init__(self, db_pool: asyncpg.Pool, redis_client: Optional[Redis] = None):
         self.db_pool = db_pool
         self.redis_client = redis_client
-        self.cache_config = CacheConfig()
     
     @staticmethod
     def hash_password(password: str) -> str:
@@ -48,7 +45,7 @@ class AuthService:
         session_token = secrets.token_urlsafe(32)
         
         # Calculate expiration time
-        expires_at = datetime.utcnow() + timedelta(hours=SESSION_EXPIRY_HOURS)
+        expires_at = datetime.now(timezone.utc) + timedelta(hours=SESSION_EXPIRY_HOURS)
         
         # Store session in Redis if available
         if self.redis_client:
@@ -123,7 +120,9 @@ class AuthService:
                         try:
                             session_key = f"session:{session_token}"
                             expires_at = row['expires_at']
-                            ttl = int((expires_at - datetime.utcnow()).total_seconds())
+                            if expires_at.tzinfo is None:
+                                expires_at = expires_at.replace(tzinfo=timezone.utc)
+                            ttl = int((expires_at - datetime.now(timezone.utc)).total_seconds())
                             if ttl > 0:
                                 await self.redis_client.setex(
                                     session_key,
@@ -161,19 +160,24 @@ class AuthService:
             logger.error("database_session_revocation_failed", error=str(e))
     
     async def revoke_all_user_sessions(self, user_id: UUID) -> None:
-        """Revoke all sessions for a user."""
-        # Remove from Redis (we'd need to scan, but for simplicity, just remove from DB)
-        # In production, you might want to maintain a set of session keys per user
-        
-        # Remove from database
+        """Revoke all sessions for a user (database rows and their Redis cache keys)."""
+        tokens: List[str] = []
         try:
             async with self.db_pool.acquire() as conn:
-                await conn.execute(
-                    "DELETE FROM sessions WHERE user_id = $1",
+                rows = await conn.fetch(
+                    "DELETE FROM sessions WHERE user_id = $1 RETURNING session_id",
                     user_id
                 )
+                tokens = [row["session_id"] for row in rows]
         except Exception as e:
             logger.error("database_user_sessions_revocation_failed", error=str(e))
+
+        # Redis is checked before the database in validate_session, so its keys must go too
+        if self.redis_client and tokens:
+            try:
+                await self.redis_client.delete(*(f"session:{t}" for t in tokens))
+            except Exception as e:
+                logger.warning("redis_user_sessions_revocation_failed", error=str(e))
     
     async def get_user_permissions(self, user_id: UUID) -> List[str]:
         """Get all permissions for a user based on their role."""

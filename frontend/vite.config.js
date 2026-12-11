@@ -12,10 +12,6 @@ export default defineConfig({
         cookieDomainRewrite: 'localhost',
         secure: false,
       },
-      '/ws': {
-        target: 'ws://localhost:8000',
-        ws: true,
-      }
-    }
-  }
+    },
+  },
 })

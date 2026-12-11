@@ -32,7 +32,7 @@ function DashboardCards() {
     try {
       setLoading(true)
       setError(null)
-      const response = await fetch(getApiUrl('/api/dashboard/metrics'))
+      const response = await fetch(getApiUrl('/api/dashboard/metrics'), { credentials: 'include' })
       
       if (!response.ok) {
         // Try to extract error message from response

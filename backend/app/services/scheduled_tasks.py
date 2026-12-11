@@ -10,7 +10,7 @@ from redis.asyncio import Redis
 import json
 
 from app.services.metrics_calculator import MetricsCalculator
-from app.core.config import CacheConfig
+from app.core.config import CacheConfig, get_settings
 
 logger = structlog.get_logger(__name__)
 
@@ -38,14 +38,14 @@ class ScheduledTaskService:
     
     async def calculate_dashboard_metrics(self) -> Dict[str, Any]:
         """
-        Calculate dashboard metrics for current year (2025) and cache in Redis.
+        Calculate dashboard metrics for the configured dashboard year and cache in Redis.
         
         Returns:
             Dictionary with calculated metrics
         """
         try:
-            now = datetime.now()
-            year = now.year
+            # Same year the /api/dashboard/metrics endpoint reads
+            year = get_settings().dashboard_year
             
             logger.info("calculating_dashboard_metrics", year=year)
             

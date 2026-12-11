@@ -8,8 +8,11 @@ from typing import Optional, Dict, Any, List
 from datetime import datetime, timedelta
 import numpy as np
 from redis.asyncio import Redis
-from redis.commands.search.field import VectorField, TextField, NumericField
-from redis.commands.search.indexDefinition import IndexDefinition, IndexType
+from redis.commands.search.field import VectorField, TextField, NumericField, TagField
+try:  # redis-py >= 6
+    from redis.commands.search.index_definition import IndexDefinition, IndexType
+except ImportError:  # redis-py 5.x
+    from redis.commands.search.indexDefinition import IndexDefinition, IndexType
 from redis.commands.search.query import Query
 import structlog
 
@@ -20,14 +23,17 @@ class SemanticCache:
     """
     Semantic cache that uses vector embeddings to match similar queries.
     Uses cosine similarity to find cached responses for semantically similar queries.
+    Lookups only match entries stored with the same context (see `_hash_context`).
     """
+
+    KEY_PREFIX = "cache:llm:v2:"
     
     def __init__(
         self,
         redis_client: Redis,
         similarity_threshold: float = 0.85,
         default_ttl: int = 3600,
-        index_name: str = "llm_cache_idx"
+        index_name: str = "llm_cache_v2_idx"
     ):
         """
         Initialize semantic cache.
@@ -71,11 +77,12 @@ class SemanticCache:
                     TextField("query_text"),
                     TextField("response"),
                     TextField("metadata"),
+                    TagField("context_hash"),
                     NumericField("created_at"),
                     NumericField("ttl"),
                 )
                 
-                definition = IndexDefinition(prefix=["cache:llm:"], index_type=IndexType.HASH)
+                definition = IndexDefinition(prefix=[self.KEY_PREFIX], index_type=IndexType.HASH)
                 ft = self.redis.ft(self.index_name)
                 await ft.create_index(
                     fields=schema,
@@ -94,7 +101,7 @@ class SemanticCache:
         embedding_str = json.dumps(query_embedding, sort_keys=True)
         key_data = f"{embedding_str}:{context_hash}"
         key_hash = hashlib.sha256(key_data.encode()).hexdigest()
-        return f"cache:llm:{key_hash}"
+        return f"{self.KEY_PREFIX}{key_hash}"
     
     def _hash_context(self, context: Dict[str, Any]) -> str:
         """Generate hash from context dictionary."""
@@ -129,7 +136,7 @@ class SemanticCache:
             # Build similarity search query
             # Using KNN search with cosine distance
             query = (
-                Query(f"*=>[KNN 1 @embedding $vec AS distance]")
+                Query(f"@context_hash:{{{context_hash}}}=>[KNN 1 @embedding $vec AS distance]")
                 .sort_by("distance")
                 .return_fields("query_text", "response", "metadata", "created_at", "ttl", "distance")
                 .dialect(2)
@@ -200,7 +207,8 @@ class SemanticCache:
         response: str,
         context: Optional[Dict[str, Any]] = None,
         metadata: Optional[Dict[str, Any]] = None,
-        ttl: Optional[int] = None
+        ttl: Optional[int] = None,
+        query_type: Optional[str] = None
     ) -> bool:
         """
         Store response in semantic cache.
@@ -220,7 +228,9 @@ class SemanticCache:
         await self._ensure_index()
         
         context = context or {}
-        metadata = metadata or {}
+        metadata = dict(metadata or {})
+        if query_type:
+            metadata["query_type"] = query_type
         ttl = ttl or self.default_ttl
         context_hash = self._hash_context(context)
         
@@ -237,6 +247,7 @@ class SemanticCache:
                 "query_text": query_text,
                 "response": response,
                 "metadata": json.dumps(metadata),
+                "context_hash": context_hash,
                 "created_at": str(created_at),
                 "ttl": str(ttl)
             }

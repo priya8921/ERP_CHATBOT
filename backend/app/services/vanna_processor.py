@@ -4,6 +4,7 @@ Vanna Query Processor - Simplified text-to-SQL using Vanna.AI
 Replaces complex orchestrator with single LLM call through Vanna.
 Uses OpenAI API with ChromaDB for vector storage.
 """
+import asyncio
 import os
 from typing import Dict, Any, Optional, List
 from datetime import datetime
@@ -13,8 +14,12 @@ import asyncpg
 
 from app.core.config import get_settings
 from app.core.exceptions import SQLGenerationError, SQLValidationError, UnauthorizedAccessError
+from app.services.sql_safety import fetch_readonly, validate_readonly_sql
 
 logger = structlog.get_logger(__name__)
+
+# Rows passed to the LLM when summarising results
+SUMMARY_ROW_LIMIT = 100
 
 # Import Vanna (using legacy API for Vanna 2.0)
 try:
@@ -78,15 +83,8 @@ class VannaQueryProcessor:
             'model': settings.openai_model or "gpt-4",
             'path': chromadb_path
         })
-        
-        # Connect to PostgreSQL
-        self.vn.connect_to_postgres(
-            host=settings.database_host or "postgres",
-            port=settings.database_port or 5432,
-            dbname=settings.database_name or "procurement_db",
-            user=settings.database_user or "procurement_user",
-            password=settings.database_password or "procurement_pass"
-        )
+        # No connect_to_postgres(): Vanna only generates SQL and summaries here.
+        # Execution goes through sql_safety.fetch_readonly with the app's asyncpg pool.
         
         logger.info("vanna_processor_initialized", chromadb_path=chromadb_path)
     
@@ -357,7 +355,7 @@ class VannaQueryProcessor:
                     enhanced_query = context_text + f"Current question: {query}"
             
             # Vanna generates SQL from natural language (with conversation context if available)
-            vanna_response = self.vn.generate_sql(enhanced_query)
+            vanna_response = await asyncio.to_thread(self.vn.generate_sql, enhanced_query)
             
             # Extract SQL from response (Vanna might return SQL in markdown code blocks or plain text)
             sql_query = vanna_response.strip()
@@ -479,7 +477,7 @@ class VannaQueryProcessor:
                 "status": "in_progress",
                 "description": "Validate SQL query for safety and correctness",
                 "file_path": file_path,
-                "function_name": "_validate_sql",
+                "function_name": "validate_readonly_sql",
                 "line_number": 242,
                 "duration_ms": 0
             })
@@ -488,29 +486,15 @@ class VannaQueryProcessor:
             validation_sub_actions = []
             validation_sub_start = datetime.now()
             
-            # Check for dangerous operations
-            dangerous_keywords = ['DROP', 'DELETE', 'TRUNCATE', 'ALTER', 'CREATE', 'INSERT', 'UPDATE']
-            has_dangerous = any(keyword in sql_query.upper() for keyword in dangerous_keywords)
+            # Single read-only SELECT over allowed tables (raises SQLValidationError)
+            sql_query = validate_readonly_sql(sql_query)
             validation_sub_actions.append({
-                "action_name": "Check for dangerous operations",
-                "file_path": file_path,
-                "function_name": "_validate_sql",
-                "line_number": 242,
-                "result": "No dangerous operations detected" if not has_dangerous else "Warning: Dangerous operation detected",
-                "duration_ms": 0.5
-            })
-            
-            # Validate SQL syntax
-            if not self._validate_sql(sql_query):
-                raise SQLValidationError("SQL query failed validation checks")
-            
-            validation_sub_actions.append({
-                "action_name": "Validate SQL syntax",
-                "file_path": file_path,
-                "function_name": "_validate_sql",
-                "line_number": 242,
-                "result": "SQL syntax valid",
-                "duration_ms": 1.2
+                "action_name": "Check read-only SQL and allowed tables",
+                "file_path": "backend/app/services/sql_safety.py",
+                "function_name": "validate_readonly_sql",
+                "line_number": None,
+                "result": "Single read-only SELECT over allowed tables",
+                "duration_ms": round((datetime.now() - validation_sub_start).total_seconds() * 1000, 2)
             })
             
             # Role-based access validation
@@ -576,30 +560,21 @@ class VannaQueryProcessor:
                 "duration_ms": 2.1
             })
             
-            async with self.db_pool.acquire() as conn:
-                exec_sub_start = datetime.now()
-                results = await conn.fetch(sql_query)
-                fetch_duration = (datetime.now() - exec_sub_start).total_seconds() * 1000
-                
-                execution_sub_actions.append({
-                    "action_name": "Execute SQL query",
-                    "file_path": "asyncpg/pool.py",
-                    "function_name": "fetch",
-                    "line_number": None,
-                    "result": f"Query executed, {len(results)} rows returned",
-                    "duration_ms": fetch_duration * 0.9
-                })
-                
-                results_list = [dict(row) for row in results]
-                
-                execution_sub_actions.append({
-                    "action_name": "Convert results to dict format",
-                    "file_path": file_path,
-                    "function_name": "process_query",
-                    "line_number": line_number,
-                    "result": f"Converted {len(results_list)} rows to dictionaries",
-                    "duration_ms": fetch_duration * 0.1
-                })
+            exec_sub_start = datetime.now()
+            results_list = await fetch_readonly(
+                self.db_pool,
+                sql_query,
+                timeout_ms=settings.sql_statement_timeout_ms,
+            )
+            fetch_duration = (datetime.now() - exec_sub_start).total_seconds() * 1000
+            execution_sub_actions.append({
+                "action_name": "Execute SQL in read-only transaction",
+                "file_path": "backend/app/services/sql_safety.py",
+                "function_name": "fetch_readonly",
+                "line_number": None,
+                "result": f"Query executed, {len(results_list)} rows returned",
+                "duration_ms": fetch_duration
+            })
             
             execution_duration = (datetime.now() - step_start).total_seconds() * 1000
             chain_of_thought[5].update({
@@ -630,17 +605,21 @@ class VannaQueryProcessor:
             format_sub_actions = []
             format_sub_start = datetime.now()
             
-            # Use Vanna to format the response
-            formatted_response = self.vn.generate_response(
-                question=query,
-                sql=sql_query,
-                df=None  # Vanna will format based on SQL and question
-            )
+            # Summarise the actual rows (capped to keep the prompt small)
+            formatted_response = ""
+            try:
+                import pandas as pd
+                df = pd.DataFrame(results_list[:SUMMARY_ROW_LIMIT])
+                formatted_response = await asyncio.to_thread(
+                    self.vn.generate_summary, question=query, df=df
+                ) if results_list else ""
+            except Exception as e:
+                logger.warning("vanna_summary_failed", error=str(e))
             
             format_sub_actions.append({
-                "action_name": "Call Vanna generate_response",
+                "action_name": "Call Vanna generate_summary",
                 "file_path": "vanna/legacy/openai.py",
-                "function_name": "generate_response",
+                "function_name": "generate_summary",
                 "line_number": None,
                 "result": "Response generated by Vanna",
                 "duration_ms": (datetime.now() - format_sub_start).total_seconds() * 1000 * 0.8
@@ -797,54 +776,6 @@ class VannaQueryProcessor:
                 "error": str(e)
             }
     
-    def _validate_sql(self, sql: str) -> bool:
-        """
-        Basic SQL validation.
-        
-        Args:
-            sql: SQL query string
-            
-        Returns:
-            True if SQL appears valid
-        """
-        if not sql or not sql.strip():
-            return False
-        
-        # Remove comments and normalize whitespace
-        sql_cleaned = sql.strip()
-        # Remove single-line comments (-- comment)
-        lines = []
-        for line in sql_cleaned.split('\n'):
-            if '--' in line:
-                line = line[:line.index('--')]
-            lines.append(line.strip())
-        sql_cleaned = ' '.join(lines)
-        
-        sql_upper = sql_cleaned.upper().strip()
-        
-        # Block dangerous operations
-        dangerous_keywords = ['DROP', 'DELETE', 'TRUNCATE', 'ALTER', 'CREATE', 'INSERT', 'UPDATE']
-        for keyword in dangerous_keywords:
-            if keyword in sql_upper and 'TABLE' in sql_upper:
-                # Allow if it's part of a subquery or specific safe patterns
-                if keyword == 'CREATE' and 'TEMPORARY' in sql_upper:
-                    continue
-                if keyword in ['INSERT', 'UPDATE'] and 'SELECT' in sql_upper:
-                    continue
-                # Block if it's a direct DROP/DELETE/TRUNCATE/ALTER
-                if keyword in ['DROP', 'DELETE', 'TRUNCATE', 'ALTER']:
-                    return False
-        
-        # Must contain SELECT (not necessarily at start, could have WITH clause or comments)
-        if 'SELECT' not in sql_upper:
-            return False
-        
-        # Must have FROM clause
-        if ' FROM ' not in sql_upper:
-            return False
-        
-        return True
-    
     def _classify_query_type(self, sql: str) -> str:
         """
         Classify query type from SQL.
@@ -908,7 +839,7 @@ class VannaQueryProcessor:
         
         # Create rows
         rows = []
-        for row in results[:1000]:  # Limit to 10 rows
+        for row in results:
             row_str = " | ".join(str(row.get(col, "")) for col in columns)
             rows.append(row_str)
         

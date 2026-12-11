@@ -35,32 +35,23 @@ function ChatContainer() {
     scrollToBottom()
   }, [messages])
 
-  // Helper function to extract previous queries from messages
-  const getPreviousQueries = useCallback((currentMessages, maxQueries = 8) => {
-    const previousQueries = []
-    
-    // Skip the first message (greeting) and current user message
-    // Extract pairs of user query and assistant response
-    for (let i = 1; i < currentMessages.length; i += 2) {
+  // Most recent successful question/answer pairs, oldest first. Pairs are found by
+  // adjacency (user message followed by an assistant reply), so error replies and the
+  // greeting can't shift the pairing. The old loop stepped by 2 from index 1 and kept
+  // the *first* N pairs, so long chats sent the oldest context instead of the latest.
+  const getPreviousQueries = useCallback((currentMessages, maxQueries = 5) => {
+    const pairs = []
+    for (let i = 0; i < currentMessages.length - 1; i++) {
       const userMsg = currentMessages[i]
       const assistantMsg = currentMessages[i + 1]
-      
-      if (userMsg && userMsg.role === 'user' && assistantMsg && assistantMsg.role === 'assistant') {
-        // Skip error messages
-        if (assistantMsg.isError) continue
-        
-        previousQueries.push({
+      if (userMsg.role === 'user' && assistantMsg.role === 'assistant' && !assistantMsg.isError) {
+        pairs.push({
           query: userMsg.content || userMsg.user_query || '',
           response: assistantMsg.content || ''
         })
-        
-        // Limit to last N queries to manage token usage
-        if (previousQueries.length >= maxQueries) break
       }
     }
-    
-    // Reverse to get most recent first (but we'll send oldest first for context)
-    return previousQueries.reverse()
+    return pairs.slice(-maxQueries)
   }, [])
 
   const sendMessage = useCallback(async (content) => {
@@ -92,11 +83,12 @@ function ChatContainer() {
 
     try {
       // Extract previous queries for context (before adding current message)
-      const previousQueries = getPreviousQueries(messages, 8)
+      const previousQueries = getPreviousQueries(messages)
       
       // Call backend API
       const response = await fetch(getApiUrl('/api/chat/query'), {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
         },
@@ -108,7 +100,12 @@ function ChatContainer() {
         })
       })
 
-      const data = await response.json()
+      if (response.status === 401) {
+        logout()
+        return
+      }
+
+      const data = await response.json().catch(() => ({}))
 
       if (!response.ok) {
         // Parse error response from backend
@@ -219,7 +216,7 @@ function ChatContainer() {
       setIsLoading(false)
       setLoadingStage('thinking')
     }
-  }, [isLoading, messages, getPreviousQueries])
+  }, [isLoading, messages, getPreviousQueries, logout])
 
   const handleSuggestionClick = (queryText) => {
     sendMessage(queryText)

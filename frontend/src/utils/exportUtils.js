@@ -1,5 +1,5 @@
 import jsPDF from 'jspdf'
-import 'jspdf-autotable'
+import autoTable from 'jspdf-autotable'
 
 export const exportToCSV = (data, filename = 'export.csv') => {
   if (!data || data.length === 0) {
@@ -39,7 +39,7 @@ export const exportToPDF = (content, filename = 'export.pdf') => {
     const headers = Object.keys(content[0])
     const rows = content.map(row => headers.map(header => row[header] ?? ''))
     
-    doc.autoTable({
+    autoTable(doc, {
       head: [headers],
       body: rows,
       theme: 'dark',

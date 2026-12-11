@@ -31,7 +31,7 @@ function SpendDetailsModal({ isOpen, onClose, year }) {
       setLoading(true)
       setError(null)
       const yearParam = yearToUse || year || new Date().getFullYear()
-      const response = await fetch(getApiUrl(`/api/dashboard/spend-details?year=${yearParam}`))
+      const response = await fetch(getApiUrl(`/api/dashboard/spend-details?year=${yearParam}`), { credentials: 'include' })
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
         throw new Error(errorData.detail || `Failed to fetch details: ${response.statusText}`)

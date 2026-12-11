@@ -25,11 +25,11 @@ This guide helps you test all 10 demo questions to evaluate the chatbot's perfor
 ### Option 1: Use the Python Test Script
 
 1. **Update passwords in the script:**
-   Edit `test_demo_questions.py` and update the `test_users` dictionary with correct passwords.
+   Edit `scripts/test_demo_questions.py` and update the `test_users` dictionary with correct passwords.
 
 2. **Run the test:**
    ```bash
-   python3 test_demo_questions.py
+   python3 scripts/test_demo_questions.py
    ```
 
 3. **Review results:**

@@ -17,24 +17,9 @@ services:
     networks:
       - procurement-network
 
-  # Redis for caching
-  redis:
-    image: redis:7-alpine
-    container_name: procurement-redis
-    volumes:
-      - redis_data:/data
-    command: redis-server --appendonly yes
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - procurement-network
-
   # Redis Stack (for vector search with RediSearch)
   redis-stack:
-    image: redis/redis-stack:latest
+    image: redis/redis-stack-server:latest
     container_name: procurement-redis-stack
     volumes:
       - redis_stack_data:/data
@@ -73,7 +58,9 @@ services:
         condition: service_healthy
       redis-stack:
         condition: service_healthy
-    command: sh -c "pip install --no-cache-dir -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    # Dev: source is bind-mounted, so code changes reload. Rebuild after requirements change:
+    #   docker compose up --build backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     networks:
       - procurement-network
     restart: unless-stopped
@@ -106,8 +93,8 @@ services:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards
     environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}  # change outside local dev
       - GF_USERS_ALLOW_SIGN_UP=false
       - GF_SERVER_ROOT_URL=http://localhost:3000
     depends_on:
@@ -118,7 +105,6 @@ services:
 
 volumes:
   postgres_data:
-  redis_data:
   redis_stack_data:
   prometheus_data:
   grafana_data:

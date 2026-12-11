@@ -31,7 +31,7 @@ DB_CONFIG = {
 }
 
 # Output directory
-OUTPUT_DIR = Path("database/exports")
+OUTPUT_DIR = Path(__file__).parent / "exports"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

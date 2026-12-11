@@ -1,237 +1,130 @@
-# Procurement Chatbot - Enhanced Architecture
+# Analytra — Procurement & Sales Chatbot
 
-A production-ready AI-powered chatbot for procurement data queries with comprehensive caching, error handling, observability, and streaming capabilities.
+Ask questions about a manufacturing ERP database in plain English. The backend turns the
+question into SQL with an LLM, runs it safely against PostgreSQL, and answers in natural
+language. Role-based access keeps sales and procurement data separate.
 
-## Features
-
-### 1. Semantic Caching (Critical)
-- **Redis-based semantic cache** using vector similarity search
-- Caches LLM responses based on semantic similarity (not exact matches)
-- Configurable TTL per query type
-- Cache statistics and hit rate tracking
-
-### 2. Error Handling Taxonomy
-- Comprehensive error exception hierarchy
-- User-friendly error messages
-- Global error handler middleware
-- Error recovery strategies with retry logic and fallbacks
-- Circuit breaker pattern for external services
-
-### 3. Observability & Monitoring
-- **Prometheus metrics** for:
-  - Query performance (latency, throughput)
-  - Calculation accuracy validation
-  - System health (DB connections, memory, CPU)
-  - LLM usage and costs
-  - Cache performance
-- **Structured JSON logging** with correlation IDs
-- **Health check endpoints** for all components
-- **Grafana dashboards** for visualization
-
-### 4. Streaming Support
-- **SQL query streaming** with row-by-row async generators
-- **WebSocket endpoints** for real-time streaming
-- **Frontend integration** with progress indicators
-- Backpressure handling for large result sets
-
-## Architecture
+## How a question is answered
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    Frontend Layer                            │
-│  React/Next.js SPA with WebSocket streaming                 │
-└───────────────────────┬─────────────────────────────────────┘
-                        │
-┌───────────────────────▼─────────────────────────────────────┐
-│                  API Gateway Layer                           │
-│  FastAPI with error handling, metrics, health checks        │
-└───────────────────────┬─────────────────────────────────────┘
-                        │
-┌───────────────────────▼─────────────────────────────────────┐
-│              AI/LLM Processing Layer                         │
-│  Query Router → LLM Service (with semantic cache)          │
-└───────────────────────┬─────────────────────────────────────┘
-                        │
-┌───────────────────────▼─────────────────────────────────────┐
-│          Calculation Engine                                 │
-│  SQL Calculator | Python Math Engine | Formula Parser        │
-└───────────────────────┬─────────────────────────────────────┘
-                        │
-┌───────────────────────▼─────────────────────────────────────┐
-│              Data Access Layer                               │
-│  mCP Postgres Server | Redis Cache | Vector DB             │
-└───────────────────────┬─────────────────────────────────────┘
-                        │
-┌───────────────────────▼─────────────────────────────────────┐
-│              Database Layer                                   │
-│  PostgreSQL (multiple instances)                            │
-└──────────────────────────────────────────────────────────────┘
+React (Vite) ──cookie session──▶ FastAPI  /api/chat/query
+                                   │
+                                   ├─ auth + permission check (query_data)
+                                   ├─ Vanna (ChromaDB-trained) generates SQL
+                                   │     └─ falls back to OpenAI text-to-SQL if Vanna fails
+                                   ├─ sql_safety.validate_readonly_sql   (parse with sqlglot)
+                                   ├─ QueryValidator                      (role → allowed tables)
+                                   ├─ sql_safety.fetch_readonly           (READ ONLY txn, timeout, row cap)
+                                   └─ LLM summarises the rows
 ```
 
-## Project Structure
+Generated SQL must be a single read-only `SELECT` over the business tables. Writes,
+DDL, data-modifying CTEs, system catalogs, `users`/`sessions`, and dangerous functions
+(`pg_read_file`, `pg_sleep`, `dblink`, …) are rejected, and execution happens in a
+read-only transaction so a validator miss still cannot change data.
+See `backend/app/services/sql_safety.py` and `backend/tests/test_sql_safety.py`.
+
+## Repository layout
 
 ```
-ajan_proj/
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   │   ├── routes/
-│   │   │   │   ├── health.py          # Health check endpoints
-│   │   │   │   ├── streaming.py       # WebSocket streaming
-│   │   │   │   └── metrics.py         # Prometheus metrics
-│   │   │   ├── middleware/
-│   │   │   │   └── error_handler.py  # Global error handling
-│   │   │   └── websocket/
-│   │   │       └── stream_handler.py  # WebSocket management
-│   │   ├── core/
-│   │   │   ├── config.py              # Application config
-│   │   │   ├── cache_config.py        # Cache configuration
-│   │   │   ├── exceptions.py          # Error taxonomy
-│   │   │   ├── metrics.py             # Prometheus metrics
-│   │   │   └── logging_config.py      # Structured logging
-│   │   ├── services/
-│   │   │   ├── cache/
-│   │   │   │   ├── semantic_cache.py  # Semantic caching
-│   │   │   │   └── cache_manager.py   # Cache management
-│   │   │   ├── streaming/
-│   │   │   │   └── sql_streamer.py    # SQL streaming
-│   │   │   ├── llm_service.py         # LLM with caching
-│   │   │   ├── query_router.py        # Query processing
-│   │   │   └── error_recovery.py      # Error recovery
-│   │   └── utils/
-│   │       └── logger.py              # Logging utilities
-│   ├── requirements.txt
-│   └── main.py
-│
-├── frontend/
-│   └── src/
-│       ├── services/
-│       │   └── streaming_api.ts        # WebSocket client
-│       └── components/
-│           └── Chat/
-│               └── StreamingMessage.tsx
-│
-└── monitoring/
-    ├── docker-compose.monitoring.yml
-    ├── prometheus/
-    │   ├── prometheus.yml
-    │   └── alerts.yml
-    └── grafana/
-        └── provisioning/
+backend/
+  app/
+    main.py                 app factory, lifespan (DB pool, Redis, services)
+    api/routes/             auth, users, chat, dashboard, health, metrics
+    api/middleware/         error handler, auth + permission dependencies
+    core/                   settings, cache config, exceptions, metrics, logging
+    services/
+      text_to_sql.py        OpenAI text-to-SQL + result formatting
+      vanna_processor.py    Vanna text-to-SQL (primary path)
+      sql_safety.py         SQL validation + read-only execution
+      query_validator.py    role-based table access
+      auth_service.py, user_service.py, rbac_service.py
+      cache/semantic_cache.py   Redis vector cache for generated SQL
+      metrics_calculator.py, scheduled_tasks.py   dashboard metrics
+  database/                 schema, migrations, data generation, Vanna training
+  tests/                    pytest unit tests
+frontend/                   React + Vite SPA
+monitoring/                 Prometheus + Grafana config
+scripts/                    end-to-end question runners against a live API
+docs/                       architecture notes, demo material, test reports
 ```
 
 ## Setup
 
-### 1. Backend Setup
+### 1. Configure
+
+```bash
+cp .env.example backend/.env
+# set OPENAI_API_KEY at minimum
+```
+
+### 2a. Run everything with Docker
+
+```bash
+docker compose up --build
+```
+
+Postgres, Redis Stack, the API (http://localhost:8000), Prometheus (:9090) and Grafana (:3000).
+
+### 2b. Or run the backend locally
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
-### 2. Environment Configuration
+Needs a reachable Postgres (`DATABASE_URL`) and Redis Stack (`REDIS_HOST`/`REDIS_PORT`).
+Without Redis the app still works, with no session cache or semantic cache.
 
-Create a `.env` file in the backend directory:
-
-```env
-# LLM
-OPENAI_API_KEY=your_key_here
-LLM_MODEL=gpt-4
-
-# Database
-DATABASE_URL=postgresql://user:password@localhost:5432/procurement_db
-
-# Redis
-REDIS_HOST=localhost
-REDIS_PORT=6379
-
-# Cache
-SEMANTIC_SIMILARITY_THRESHOLD=0.85
-CACHE_DEFAULT_TTL=3600
-```
-
-### 3. Start Backend
+### 3. Database and first admin
 
 ```bash
 cd backend
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+psql "$DATABASE_URL" -f database/schema.sql
+psql "$DATABASE_URL" -f database/migrations/001_add_auth_tables.sql
+psql "$DATABASE_URL" -f database/migrations/002_update_roles_for_sales_procurement.sql
+python database/init_admin_user.py      # prints a generated password unless DEFAULT_ADMIN_PASSWORD is set
+python database/train_vanna.py          # optional: train Vanna on the schema
 ```
 
-### 4. Start Monitoring (Optional)
+### 4. Frontend
 
 ```bash
-cd monitoring
-docker-compose -f docker-compose.monitoring.yml up -d
+cd frontend
+npm install
+npm run dev        # http://localhost:3001, proxies /api to :8000
 ```
 
-Access:
-- Prometheus: http://localhost:9090
-- Grafana: http://localhost:3000 (admin/admin)
+For a production build served from another origin, set `VITE_API_BASE_URL` at build time
+and add that origin to `CORS_ORIGINS`.
 
-## API Endpoints
+## Tests
 
-### Health Checks
-- `GET /api/health` - Full health check
-- `GET /api/health/liveness` - Liveness probe
-- `GET /api/health/readiness` - Readiness probe
-
-### Metrics
-- `GET /api/metrics` - Prometheus metrics
-
-### Streaming
-- `WS /api/stream/ws` - WebSocket streaming endpoint
-
-## Key Components
-
-### Semantic Cache
-- Uses Redis with RediSearch for vector similarity
-- Cosine similarity threshold: 0.85 (configurable)
-- TTL varies by query type (math: 30min, general: 2hr)
-
-### Error Handling
-- Comprehensive exception hierarchy
-- Automatic retry with exponential backoff
-- Circuit breaker for external services
-- Graceful degradation with cached fallbacks
-
-### Metrics
-- Query latency (p50, p95, p99)
-- Cache hit/miss rates
-- LLM token usage and costs
-- System resource usage
-- Calculation accuracy metrics
-
-### Streaming
-- Row-by-row SQL result streaming
-- WebSocket-based real-time updates
-- Progress indicators for long operations
-- Backpressure handling
-
-## Development
-
-### Running Tests
 ```bash
-pytest backend/tests/
+cd backend && pytest
 ```
 
-### Code Quality
-```bash
-black backend/
-flake8 backend/
-mypy backend/
-```
+`scripts/test_demo_questions.py` and `scripts/test_chatbot_batch.py` run real questions
+against a running API (they need valid user credentials).
 
-## Production Considerations
+## API
 
-1. **Security**: Configure CORS, authentication, and rate limiting
-2. **Scaling**: Use connection pooling, horizontal scaling
-3. **Monitoring**: Set up alerting rules in Prometheus
-4. **Caching**: Tune cache TTLs based on data freshness requirements
-5. **Error Handling**: Configure error notification systems
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/auth/login`, `/api/auth/logout` | cookie session |
+| GET | `/api/auth/me`, `/api/auth/permissions` | |
+| POST | `/api/chat/query` | needs `query_data` |
+| POST | `/api/chat/validate` | generate SQL without running it |
+| GET | `/api/dashboard/metrics`, `/spend-details`, `/sales-details`, `/savings-details` | needs `view_dashboard`, filtered by role |
+| GET/POST/PUT/DELETE | `/api/users…` | user management permissions |
+| GET | `/api/health`, `/api/health/liveness`, `/api/health/readiness` | |
+| GET | `/api/metrics` | Prometheus |
 
-## License
+## Before production
 
-[Your License Here]
-
+- Set `COOKIE_SECURE=true`, a real `CORS_ORIGINS`, and non-default Postgres and Grafana passwords.
+- Give the app a Postgres role that can only `SELECT` from the business tables, for a third
+  layer of protection under the validator and read-only transactions.
+- Add rate limiting on `/api/auth/login` and `/api/chat/query`.
